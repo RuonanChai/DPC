@@ -1,0 +1,16 @@
+== u1b: 16 conditions; gain range 1.75 to 3.74 dB, median 2.66
+   by scene: coit 2.38 (n=4), cozy 2.54 (n=4), hobbiton 2.87 (n=4), poland 2.78 (n=4)
+   by trace: burst_turn 2.54 (n=4), orbit 2.26 (n=4), random_walk 2.67 (n=4), stop_go 3.15 (n=4)
+   Spearman gain vs od_stranded_frac_2000  rho +0.11  p 0.693  n 16
+   Spearman gain vs od_first_child_s       rho -0.05  p 0.869  n 16
+   Spearman gain vs d_first_child_s        rho -0.08  p 0.763  n 16
+   Spearman gain vs d_first_visible_s      rho -0.11  p 0.692  n 16
+   Spearman gain vs n_chunks               rho -0.06  p 0.838  n 16
+== iv: 24 conditions; gain range 1.95 to 5.22 dB, median 3.06
+   by scene: coit 2.69 (n=6), cozy 2.46 (n=6), hobbiton 4.07 (n=6), poland 3.20 (n=6)
+   by trace: iv_dolly 3.00 (n=8), iv_figure8 3.10 (n=8), iv_spline 3.22 (n=8)
+   Spearman gain vs od_stranded_frac_2000  rho -0.32  p 0.130  n 24
+   Spearman gain vs od_first_child_s       rho +0.32  p 0.129  n 24
+   Spearman gain vs d_first_child_s        rho -0.35  p 0.091  n 24
+   Spearman gain vs d_first_visible_s      rho -0.35  p 0.091  n 24
+   Spearman gain vs n_chunks               rho +0.20  p 0.336  n 24

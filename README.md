@@ -38,6 +38,7 @@ Apart from the redactions listed in `REDACTIONS.md`, the files are byte-identica
 | `figures/v6_net/` | Scripts, plotted values and PDFs of Figs. 1–5 and 7 of the paper, and the layout audit (`FIGURE_LAYOUT_AUDIT.csv`) |
 | `figures/v5_net/` | Script of the locked Fig. 6 (`make_v5_stats.py`, `fig_baselines.pdf`) and the earlier versions of the other figures |
 | `FIGURE_DATA_MAP.md` | Each figure and table of the paper with its script and data files |
+| `analysis/same_asset_commit.py`, `analysis/heterogeneity.py` | Section V-B commit organization of DPC and PD-OD from the raw logs, and Section V-D condition-level heterogeneity (outputs in `results/SAME_ASSET_COMMIT.csv`, `results/HETEROGENEITY*.{csv,txt}`); the first needs the raw logs, the second runs on the published tables |
 | `repro/` | Reproduction scripts (below) |
 
 Main batches: `u1b` main results and same-asset control (Table I); `opt` optimized on-demand baseline; `u1` lookahead and
