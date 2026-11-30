@@ -31,7 +31,7 @@ def real_gains(runs):
     return np.array([np.median(x) for x in C.values()])
 
 # ---------------- Fig. 4 ----------------
-fig = plt.figure(figsize=(FULL, 1.85)); gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.08], wspace=0.24, left=0.055, right=0.995, top=0.895, bottom=0.21)
+fig = plt.figure(figsize=(FULL, 1.48)); gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.08], wspace=0.22, left=0.055, right=0.995, top=0.87, bottom=0.26)
 axs = [fig.add_subplot(gs[0, 0])]; axs.append(fig.add_subplot(gs[0, 1], sharey=axs[0])); axs.append(fig.add_subplot(gs[0, 2]))
 t = np.array(CPS) / 1000; D4 = {}
 for ax, S, title in ((axs[0], ORIG, '(a) Original asset'), (axs[1], REP, '(b) Repacked asset (PD-RAD)')):
@@ -43,19 +43,19 @@ for ax, S, title in ((axs[0], ORIG, '(a) Original asset'), (axs[1], REP, '(b) Re
                       label=('PD-OD' if a == 'rac4-od-noenh' else 'PD-OD+E' if a == 'rac4-od' else st['label']))
         H.append(ln)
     ax.set_title(title, loc='left'); ax.set_xlabel('Time (s)'); ax.set_xlim(0.2, 10.3); ax.set_ylim(2, 31.5); ax.set_xticks([0, 2, 4, 6, 8, 10]); box(ax)
-    ax.legend(handles=H, loc='lower right', ncol=2, fontsize=7.2, handlelength=1.5, columnspacing=0.5, handletextpad=0.3, borderaxespad=0.2, frameon=False)
+    ax.legend(handles=H, loc='lower right', ncol=2, fontsize=7.0, handlelength=1.1, columnspacing=0.35, handletextpad=0.25, labelspacing=0.15, borderaxespad=0.15, frameon=False)
 axs[0].set_ylabel('PSNR (dB)'); plt.setp(axs[1].get_yticklabels(), visible=True)
-G = [('Emulated', np.r_[cond_gains('u1b', 'od'), cond_gains('b4', 'od')], '#D55E00', '-'),
+G = [('Emul.', np.r_[cond_gains('u1b', 'od'), cond_gains('b4', 'od')], '#D55E00', '-'),
      ('Held-out', cond_gains('iv', 'od'), '#E69F00', '--'),
-     ('Real, thr.', real_gains({'rll', 'rlc'}), '#0072B2', '-'),
-     ('Real, unthr.', real_gains({'rn4', 'rn5', 'rne'}), '#56B4E9', '-.'),
+     ('Real thr.', real_gains({'rll', 'rlc'}), '#0072B2', '-'),
+     ('Real unthr.', real_gains({'rn4', 'rn5', 'rne'}), '#56B4E9', '-.'),
      ('Loopback', cond_gains('u0', 'od'), '#000000', ':')]
 for lab, g, col, ls in G:
     ecdf(axs[2], g, color=col, ls=ls, lw=1.4, label=f'{lab} ({len(g)})'); D4['cdf:' + lab] = sorted(round(float(x), 3) for x in g)
 allg = np.concatenate([g for _, g, _, _ in G])
 axs[2].set_xlim(np.floor(allg.min()) - 1.0, np.ceil(allg.max()) + 0.5); axs[2].axvline(0, color='#555555', lw=0.7); axs[2].set_ylim(0, 1.03); box(axs[2])
 axs[2].set_xlabel('PSNR gain over OD per condition (dB)'); axs[2].set_ylabel('CDF of conditions'); axs[2].set_title('(c) Across networks', loc='left')
-axs[2].legend(loc='upper left', fontsize=7.2, handlelength=1.5, handletextpad=0.3, borderaxespad=0.2, frameon=False)
+axs[2].legend(loc='upper left', fontsize=7.0, handlelength=1.2, handletextpad=0.25, labelspacing=0.15, borderaxespad=0.15, frameon=False)
 D4['cdf_samples'] = int(sum(len(g) for _, g, _, _ in G)); D4['cdf_outside_axis'] = int(sum(((g < axs[2].get_xlim()[0]) | (g > axs[2].get_xlim()[1])).sum() for _, g, _, _ in G))
 D4['psnr_outside_axis'] = int(sum(((np.array(v) < 2) | (np.array(v) > 31.5)).sum() for k, v in D4.items() if ':' in k and not k.startswith('cdf')))
 LOG['fig4'] = save(fig, 'fig_quality_time', data=D4); json.dump(D4, open(OUT + 'fig_quality_time.values.json', 'w'), indent=0); plt.close(fig)
@@ -81,8 +81,8 @@ for j, (lab, c, n) in enumerate(COLS):
     v = get('u1b' if c == 'H20' else c, n, 'od', 'dt_p95'); D7[f'p95:{c}:{n}'] = v
     if v: P95[j] = v[0]; PN[j] = int(v[4].split('/')[1])
 cm = LinearSegmentedColormap.from_list('div', ['#2166AC', '#F4F4F4', '#B35806']); norm = TwoSlopeNorm(0, -3.5, 4.5)
-fig = plt.figure(figsize=(3.4, 2.3))
-gs = fig.add_gridspec(5, 2, height_ratios=[len(ROWS), 1, 0.55, 0.22, 0.5], width_ratios=[1.0, 1.15], hspace=0.12, wspace=0.08, left=0.185, right=0.995, top=0.915, bottom=0.01)
+fig = plt.figure(figsize=(3.4, 2.0))
+gs = fig.add_gridspec(5, 2, height_ratios=[len(ROWS), 1, 0.55, 0.22, 0.5], width_ratios=[1.0, 1.15], hspace=0.1, wspace=0.08, left=0.185, right=0.995, top=0.905, bottom=0.01)
 ax = fig.add_subplot(gs[0, :]); ax2 = fig.add_subplot(gs[1, :], sharex=ax); cax = fig.add_subplot(gs[3, 0]); lax = fig.add_subplot(gs[3:, 1]); lax.axis('off')
 X = np.arange(len(COLS) + 1) - 0.5; ax.grid(False)
 qm = ax.pcolormesh(X, np.arange(len(ROWS) + 1) - 0.5, np.ma.masked_invalid(M), cmap=cm, norm=norm, edgecolors='white', linewidth=0.7); ax.set_ylim(len(ROWS) - 0.5, -0.5)
