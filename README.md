@@ -35,7 +35,9 @@ Apart from the redactions listed in `REDACTIONS.md`, the files are byte-identica
 | `results/` | Per-trial tables (`<batch>_TRIALS.csv`), paired differences (`PAIRS_*.csv`) and their summaries (`*_vs_*.txt`) |
 | `MASTER_ALL_TRIALS.csv`, `EXPERIMENT_TERMINAL_STATE.csv`, `ABSOLUTE_DELTA_ALL_BASELINES.csv` | Ledgers of every trial and of every baseline contrast |
 | `FINAL_CLAIM_EVIDENCE_MATRIX.csv` | Each number in the paper with its source file, statistic and sample size |
-| `figures/v5_net/` | Figure scripts, plotted values and the vector PDFs used in the paper |
+| `figures/v6_net/` | Scripts, plotted values and PDFs of Figs. 1–5 and 7 of the paper, and the layout audit (`FIGURE_LAYOUT_AUDIT.csv`) |
+| `figures/v5_net/` | Script of the locked Fig. 6 (`make_v5_stats.py`, `fig_baselines.pdf`) and the earlier versions of the other figures |
+| `FIGURE_DATA_MAP.md` | Each figure and table of the paper with its script and data files |
 | `repro/` | Reproduction scripts (below) |
 
 Main batches: `u1b` main results and same-asset control (Table I); `opt` optimized on-demand baseline; `u1` lookahead and
@@ -60,10 +62,10 @@ The script then
    condition-bootstrap intervals with the paper (Table I, Section V-B), reruns `analysis/window_sensitivity.py`, which
    produced the reported held-out intervals and the [3,10] s window (Section V-D, Table I), and reruns
    `analysis/laptop/lap_recheck.py` for Table II;
-3. regenerates Figs. 3, 4, 6 and 7 and compares them, rasterized, with the PDFs in `figures/v5_net/`.
+3. regenerates Figs. 3, 4, 6 and 7 and compares them, rasterized, with the PDFs in `figures/v6_net/` and `figures/v5_net/`.
 
 Figs. 1, 2 and 5 need the raw per-request logs and captured frames, which are not in this repository; their scripts
-(`make_v5_trace.py`, `make_fig_visual.py`) and the selection rules are included.
+(`figures/v6_net/make_v6_trace.py`, `make_fig_visual_v6.py`), plotted values and selection rules are included.
 
 ## Reproduce the experiments
 

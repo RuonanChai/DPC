@@ -20,8 +20,11 @@ OK   iv   ac4-od [3,10] s: +1.77 [1.64, 2.09]  paper +1.77  (V-D: held-out, firs
 OK   iv   ac4-rac4-od [0.5,10] s: +2.19 [1.77, 2.67]  paper +2.19 [1.77, 2.67]  (V-D: held-out, DPC vs PD-OD+E; analysis/window_sensitivity.py)
 OK   Table II: 22 entries recomputed by analysis/laptop/lap_recheck.py, identical to the published TABLE_II_RECHECK.json: True
 == figures
-OK   fig_quality_time (rasterized pages identical)
-OK   fig_baselines (rasterized pages identical)
-OK   fig_operating (rasterized pages identical)
-OK   fig_dpc_design (rasterized pages identical)
+OK   v6_net/fig_dpc_design (paper Fig. 3; rasterized pages identical)
+OK   v6_net/fig_quality_time (paper Fig. 4; rasterized pages identical)
+OK   v5_net/fig_baselines (paper Fig. 6; rasterized pages identical)
+OK   v6_net/fig_operating (paper Fig. 7; rasterized pages identical)
+OK   v5_net/fig_quality_time (earlier version; rasterized pages identical)
+OK   v5_net/fig_operating (earlier version; rasterized pages identical)
+OK   v5_net/fig_dpc_design (earlier version; rasterized pages identical)
 ALL CHECKS PASSED

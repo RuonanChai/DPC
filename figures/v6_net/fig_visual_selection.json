@@ -1,0 +1,127 @@
+{
+ "rule_zoom": "320x180 window on a 40-px grid maximizing mean gradient magnitude of the reference at 5 s; reference only",
+ "rows": [
+  {
+   "row": 1,
+   "batch": "u1b",
+   "scene": "cozy",
+   "trace": "orbit",
+   "net": "H20",
+   "cond_median_delta": 2.346,
+   "od": "u1b-cozy-orbit-r1-od",
+   "proposed": "u1b-cozy-orbit-r1-ac4",
+   "zoom_xywh": [
+    760,
+    320,
+    320,
+    180
+   ]
+  },
+  {
+   "row": 2,
+   "batch": "u1b",
+   "scene": "hobbiton",
+   "trace": "random_walk",
+   "net": "H20",
+   "cond_median_delta": 2.593,
+   "od": "u1b-hobbiton-random_walk-r1-od",
+   "proposed": "u1b-hobbiton-random_walk-r1-ac4",
+   "zoom_xywh": [
+    200,
+    280,
+    320,
+    180
+   ]
+  },
+  {
+   "row": 3,
+   "batch": "u1b",
+   "scene": "coit",
+   "trace": "stop_go",
+   "net": "H20",
+   "cond_median_delta": 2.225,
+   "od": "u1b-coit-stop_go-r1-od",
+   "proposed": "u1b-coit-stop_go-r1-ac4",
+   "zoom_xywh": [
+    200,
+    200,
+    320,
+    180
+   ]
+  },
+  {
+   "row": 4,
+   "batch": "u1b",
+   "scene": "poland",
+   "trace": "stop_go",
+   "net": "H20",
+   "cond_median_delta": 2.731,
+   "od": "u1b-poland-stop_go-r1-od",
+   "proposed": "u1b-poland-stop_go-r1-ac4",
+   "zoom_xywh": [
+    800,
+    360,
+    320,
+    180
+   ]
+  },
+  {
+   "row": 5,
+   "batch": "u0",
+   "scene": "cozy",
+   "trace": "stop_go",
+   "net": "N0",
+   "cond_median_delta": -12.615,
+   "od": "u0-cozy-stop_go-r1-od",
+   "proposed": "u0-cozy-stop_go-r1-ac4",
+   "zoom_xywh": [
+    760,
+    320,
+    320,
+    180
+   ]
+  }
+ ],
+ "tile_sha256": [
+  "9c06488935c4d265aa5388b5707a768a35530fa1b97ff6a6791344094cb79d18",
+  "f4e6d5278f59e5afae63718f7bf1fdd193e8d1151f7e41af1d69e801e2431930",
+  "01246009cff50c241b9f0026c43f4216fd268d26687495fc0b098f023dee44f7",
+  "e75cd01f9548366b81ed9256a72a8795232557e265efd31d84cc3aa0b7547761",
+  "dff5bf6f39dc07923f6a87b242537a00fc26b81f0f197e580972dda91c697fcf",
+  "5318f8f5fbbd6ab4649b9ad66965ae89a41da2e7042ccb65523d53321a3e6f7b",
+  "002a64c8a75b5bb014fcd59423ccbdc86437e6c18a695257356d1b39b4e60ac3",
+  "9462ec432e063e74f616a0bfda84e2d6d2b7d3634f87f4430ad5b4752b2dae97",
+  "2e78563362b6eecc0a487e7e0e2b3cff660f7c25d7bb4c47fb76a6df86343646",
+  "ed4d8066c7910319264fd4a6c79ad2b4fbcbe862a3a9b991fb9360951ba2b5fb",
+  "e908a6370f6cab9209d41c4c1896fccbe2397d349dea001e8fb2f0a70a7d1c93",
+  "7a5ef8e1176f01d8a1d2ee276dc9e375fa8978e363da6525b1c5da20c7c71a98",
+  "fdbe09e73721c6ba3423a95aeb1cdb7db2e63925576a5d088e93c66b5f18564a",
+  "0d3bcbfdea4a417a1807a2016b064cda525eb51d91f058e1916f844116712421",
+  "ea4020b2c1f1102f17edbe13cf3d41c78d0dcb4d8956ceb05c16231048ecfa60",
+  "8e5feecc216f16beecd4a3b7915df734cc445ea7c1edcf01569c885cce795e2b",
+  "c3b131c83384b7f4036370bf295deafc72ed39752396c2f86c0dcd12045294ae",
+  "2191884117581743e258e5ede9aba4187cad5f957c3308059dee90946f026479",
+  "e175ede79af7d899816bfa8419b3f587a82c3b6a3f836d85a20b7c47b4b83f07",
+  "a94fb006e4edfdb83d02c16105a8e842c7edfdfea748e4fcea74b1b9701ae3d0",
+  "065beeb5199f74a0ab4e697301086cce7b1c477196c3a6b8741df7d4e6481fbb",
+  "299a82feccc6f6f5de72ef1313f933b8a1d5f6c53b9d69178b38501f9cfb1925",
+  "54571b5793894dc246fe387bf07daf435f9811072b2317eba5b5dc3a1ee97db1",
+  "b0f286f3bea32262c056d1ff45493f7e38000abf46642ce7a70f21a4c12fa678",
+  "77a81f1a1a50e74e507d514033e3c24acb72a31fbe71af0e66d1010455fd26d7",
+  "e6807361eb4eaf35916b10c37cbedee720df375ed88ed982fb814ad566353516",
+  "3bb2660bc8062c076ff9a2508bee7d1b44e864dd5227309b57ca521ea4bbbde3",
+  "1aac8ccfbad7c0fd644b7a412a823712d4b967d0c2bb603f23a8003847d22158",
+  "381393cc86baaecbd57140f6e4375e9d09196496a9fd4a312d5660a2d7c17eac",
+  "2b5b19c62b9732475ef75ea9b6ff3290ca65e395cb5ff44b6d1d90dd0b093f76",
+  "af625bfcfa4783115b264fb5bf472e55a0a6e547e423c77d64b4397bf2f67b30",
+  "a9ad513aa9a3512d846c7c6a4e68d4b26508c8cbdf8500739b4007c118c7ef42",
+  "364082fd88418079101cc71c9e1ad84299fbd50669f107484c17eff65711dc58",
+  "8976ef3a13f18f15ca7204b89026d187b1439e3c6839daa5c4a32d20a7ca61fa",
+  "c6e696ef07fb4ac71e3495d19fcd46e1490e14b98cd318a2230de3622c50f43e",
+  "6dcf2cf71f20a1037915ad3654c587465cc64ae96d9fc71763b1108904e9feb6",
+  "81be1280857e6975190ecb4ee612342ea7b0b1f9187a97bb389b57449deeed45",
+  "61acff5f339f7ba19ed37455605429c72c30f8a18056220aca4d66568fa71225",
+  "6b1555c8d84f46da722e1df2a49840e08f6577b3ec4447713897d97bf25e4ad2",
+  "dbe4938411031a159c6aaf4c69ba424bf071f3f9d1777df27fe1cacf53da9387"
+ ]
+}

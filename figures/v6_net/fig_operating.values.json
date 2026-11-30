@@ -1,0 +1,508 @@
+{
+"heat:b4:H5:od": [
+4.4874,
+3.7294,
+6.7096,
+16,
+"8/8"
+],
+"heat:b4:H5:strict": [
+4.6762,
+3.9046,
+6.7096,
+16,
+"8/8"
+],
+"p95:b4:H5": [
+0.8575,
+0.7,
+1.0375,
+16,
+"0/8"
+],
+"heat:iv:IVM:od": [
+3.3973,
+2.8249,
+4.0576,
+24,
+"12/12"
+],
+"heat:iv:IVM:strict": [
+4.4417,
+3.4128,
+4.8152,
+24,
+"12/12"
+],
+"heat:iv:IVM:rac4-od": [
+2.3871,
+1.6993,
+3.1528,
+24,
+"12/12"
+],
+"p95:iv:IVM": [
+1.325,
+0.9975,
+1.8513,
+24,
+"1/12"
+],
+"heat:iv:IVV:od": [
+2.752,
+2.1678,
+3.3423,
+24,
+"12/12"
+],
+"heat:iv:IVV:strict": [
+3.4158,
+2.5833,
+3.7739,
+24,
+"12/12"
+],
+"heat:iv:IVV:rac4-od": [
+2.0962,
+1.608,
+2.9467,
+24,
+"12/12"
+],
+"p95:iv:IVV": [
+1.2,
+0.9,
+2.3,
+24,
+"1/12"
+],
+"heat:H20:H20:od": [
+2.6622,
+2.2594,
+3.0845,
+32,
+"16/16"
+],
+"heat:H20:H20:strict": [
+3.3036,
+2.8052,
+3.715,
+32,
+"16/16"
+],
+"heat:H20:H20:progs-adapt": [
+3.1288,
+2.6187,
+4.171,
+32,
+"16/16"
+],
+"heat:H20:H20:sgss-res": [
+3.6161,
+2.8849,
+3.8408,
+32,
+"16/16"
+],
+"heat:H20:H20:rac4-od": [
+2.1573,
+1.371,
+2.5501,
+32,
+"16/16"
+],
+"heat:H20:H20:rac4-od-noenh": [
+1.7749,
+1.2782,
+2.0507,
+32,
+"16/16"
+],
+"p95:H20:H20": [
+1.2812,
+1.0137,
+1.7812,
+32,
+"0/16"
+],
+"heat:bw:B30:od": [
+2.1735,
+1.3973,
+2.8697,
+6,
+"2/2"
+],
+"heat:bw:B30:rac4-od-noenh": [
+0.7473,
+0.3754,
+1.2786,
+6,
+"2/2"
+],
+"p95:bw:B30": [
+3.6575,
+1.5025,
+6.62,
+6,
+"0/2"
+],
+"heat:bw:B50:od": [
+0.5918,
+-1.1706,
+2.4408,
+6,
+"1/2"
+],
+"heat:bw:B50:rac4-od-noenh": [
+0.7173,
+0.307,
+1.1316,
+6,
+"2/2"
+],
+"p95:bw:B50": [
+10.3925,
+2.0775,
+18.8825,
+6,
+"0/2"
+],
+"heat:bw:B80:od": [
+0.2733,
+-0.9359,
+1.53,
+6,
+"1/2"
+],
+"heat:bw:B80:rac4-od-noenh": [
+1.0978,
+0.5093,
+2.2195,
+6,
+"2/2"
+],
+"p95:bw:B80": [
+11.3325,
+2.9325,
+19.805,
+6,
+"0/2"
+],
+"heat:u0:N0:od": [
+-2.1803,
+-4.0598,
+-1.2592,
+16,
+"0/8"
+],
+"heat:u0:N0:rac4-od": [
+-0.7776,
+-1.9871,
+-0.0023,
+16,
+"1/8"
+],
+"p95:u0:N0": [
+3.38,
+-11.395,
+7.4875,
+16,
+"2/8"
+],
+"heat:rll:LAN_ETH:od": [
+2.624,
+1.4287,
+3.99,
+12,
+"4/4"
+],
+"heat:rll:LAN_ETH:rac4-od-noenh": [
+0.9676,
+0.7355,
+2.015,
+12,
+"4/4"
+],
+"p95:rll:LAN_ETH": [
+2.255,
+0.28,
+4.2575,
+12,
+"0/4"
+],
+"heat:rne:LAN_ETH:od": [
+0.8825,
+-0.1614,
+1.6471,
+24,
+"6/8"
+],
+"heat:rne:LAN_ETH:strict": [
+0.4531,
+-0.3677,
+1.1831,
+24,
+"7/8"
+],
+"heat:rne:LAN_ETH:progs-adapt": [
+0.4194,
+-1.8122,
+1.2224,
+24,
+"5/8"
+],
+"heat:rne:LAN_ETH:sgss-res": [
+1.8755,
+0.3211,
+4.0637,
+24,
+"7/8"
+],
+"heat:rne:LAN_ETH:rac4-od": [
+0.5151,
+-0.308,
+1.5611,
+24,
+"6/8"
+],
+"p95:rne:LAN_ETH": [
+9.2425,
+5.56,
+18.7,
+24,
+"0/8"
+],
+"heat:rn4:LAN_WIFI:od": [
+-0.1025,
+-1.0674,
+0.378,
+18,
+"4/8"
+],
+"heat:rn4:LAN_WIFI:strict": [
+-0.379,
+-1.3291,
+0.7433,
+21,
+"3/8"
+],
+"heat:rn4:LAN_WIFI:progs-adapt": [
+-0.8705,
+-2.0492,
+0.3605,
+20,
+"3/8"
+],
+"heat:rn4:LAN_WIFI:sgss-res": [
+1.0305,
+-0.2288,
+3.1282,
+20,
+"7/8"
+],
+"heat:rn4:LAN_WIFI:rac4-od": [
+0.4081,
+-0.9801,
+3.2124,
+20,
+"5/8"
+],
+"p95:rn4:LAN_WIFI": [
+11.71,
+6.54,
+15.2112,
+18,
+"0/8"
+],
+"heat:rlc:COS_WIFI:od": [
+2.5134,
+0.9772,
+3.4392,
+12,
+"4/4"
+],
+"heat:rlc:COS_WIFI:rac4-od-noenh": [
+1.0013,
+0.5003,
+1.973,
+12,
+"4/4"
+],
+"p95:rlc:COS_WIFI": [
+2.6625,
+0.8575,
+6.1675,
+12,
+"0/4"
+],
+"heat:rne:COS_ETH:od": [
+1.2888,
+-0.4907,
+2.7421,
+24,
+"7/8"
+],
+"heat:rne:COS_ETH:strict": [
+2.1675,
+0.3024,
+3.0166,
+24,
+"7/8"
+],
+"heat:rne:COS_ETH:progs-adapt": [
+1.3369,
+-0.7968,
+2.1512,
+24,
+"6/8"
+],
+"heat:rne:COS_ETH:sgss-res": [
+2.2034,
+1.2133,
+4.1943,
+24,
+"8/8"
+],
+"heat:rne:COS_ETH:rac4-od": [
+1.0027,
+-0.8403,
+1.9523,
+24,
+"6/8"
+],
+"p95:rne:COS_ETH": [
+5.31,
+2.665,
+28.4934,
+24,
+"1/8"
+],
+"heat:rn5:COS_WIFI:od": [
+1.4215,
+-0.6168,
+2.3385,
+24,
+"7/8"
+],
+"heat:rn5:COS_WIFI:strict": [
+1.0172,
+-1.1301,
+2.9643,
+24,
+"5/8"
+],
+"heat:rn5:COS_WIFI:progs-adapt": [
+1.1452,
+-0.1597,
+2.4444,
+24,
+"6/8"
+],
+"heat:rn5:COS_WIFI:sgss-res": [
+3.2591,
+1.6749,
+4.7013,
+24,
+"8/8"
+],
+"heat:rn5:COS_WIFI:rac4-od": [
+1.3349,
+0.3774,
+2.4948,
+24,
+"8/8"
+],
+"p95:rn5:COS_WIFI": [
+7.91,
+4.7225,
+22.66,
+24,
+"0/8"
+],
+"status": {
+"od|b4:H5": "CI_EXCLUDES_ZERO n=8",
+"od|iv:IVM": "CI_EXCLUDES_ZERO n=12",
+"od|iv:IVV": "CI_EXCLUDES_ZERO n=12",
+"od|H20:H20": "CI_EXCLUDES_ZERO n=16",
+"od|bw:B30": "INSUFFICIENT_N n=2",
+"od|bw:B50": "INSUFFICIENT_N n=2",
+"od|bw:B80": "INSUFFICIENT_N n=2",
+"od|u0:N0": "CI_EXCLUDES_ZERO n=8",
+"od|rll:LAN_ETH": "INSUFFICIENT_N n=4",
+"od|rne:LAN_ETH": "CI_SPANS_ZERO n=8",
+"od|rn4:LAN_WIFI": "CI_SPANS_ZERO n=8",
+"od|rlc:COS_WIFI": "INSUFFICIENT_N n=4",
+"od|rne:COS_ETH": "CI_SPANS_ZERO n=8",
+"od|rn5:COS_WIFI": "CI_SPANS_ZERO n=8",
+"strict|b4:H5": "CI_EXCLUDES_ZERO n=8",
+"strict|iv:IVM": "CI_EXCLUDES_ZERO n=12",
+"strict|iv:IVV": "CI_EXCLUDES_ZERO n=12",
+"strict|H20:H20": "CI_EXCLUDES_ZERO n=16",
+"strict|bw:B30": "NOT_TESTED",
+"strict|bw:B50": "NOT_TESTED",
+"strict|bw:B80": "NOT_TESTED",
+"strict|u0:N0": "NOT_TESTED",
+"strict|rll:LAN_ETH": "NOT_TESTED",
+"strict|rne:LAN_ETH": "CI_SPANS_ZERO n=8",
+"strict|rn4:LAN_WIFI": "CI_SPANS_ZERO n=8",
+"strict|rlc:COS_WIFI": "NOT_TESTED",
+"strict|rne:COS_ETH": "CI_EXCLUDES_ZERO n=8",
+"strict|rn5:COS_WIFI": "CI_SPANS_ZERO n=8",
+"progs-adapt|b4:H5": "NOT_TESTED",
+"progs-adapt|iv:IVM": "NOT_TESTED",
+"progs-adapt|iv:IVV": "NOT_TESTED",
+"progs-adapt|H20:H20": "CI_EXCLUDES_ZERO n=16",
+"progs-adapt|bw:B30": "NOT_TESTED",
+"progs-adapt|bw:B50": "NOT_TESTED",
+"progs-adapt|bw:B80": "NOT_TESTED",
+"progs-adapt|u0:N0": "NOT_TESTED",
+"progs-adapt|rll:LAN_ETH": "NOT_TESTED",
+"progs-adapt|rne:LAN_ETH": "CI_SPANS_ZERO n=8",
+"progs-adapt|rn4:LAN_WIFI": "CI_SPANS_ZERO n=8",
+"progs-adapt|rlc:COS_WIFI": "NOT_TESTED",
+"progs-adapt|rne:COS_ETH": "CI_SPANS_ZERO n=8",
+"progs-adapt|rn5:COS_WIFI": "CI_SPANS_ZERO n=8",
+"sgss-res|b4:H5": "NOT_TESTED",
+"sgss-res|iv:IVM": "NOT_TESTED",
+"sgss-res|iv:IVV": "NOT_TESTED",
+"sgss-res|H20:H20": "CI_EXCLUDES_ZERO n=16",
+"sgss-res|bw:B30": "NOT_TESTED",
+"sgss-res|bw:B50": "NOT_TESTED",
+"sgss-res|bw:B80": "NOT_TESTED",
+"sgss-res|u0:N0": "NOT_TESTED",
+"sgss-res|rll:LAN_ETH": "NOT_TESTED",
+"sgss-res|rne:LAN_ETH": "CI_EXCLUDES_ZERO n=8",
+"sgss-res|rn4:LAN_WIFI": "CI_SPANS_ZERO n=8",
+"sgss-res|rlc:COS_WIFI": "NOT_TESTED",
+"sgss-res|rne:COS_ETH": "CI_EXCLUDES_ZERO n=8",
+"sgss-res|rn5:COS_WIFI": "CI_EXCLUDES_ZERO n=8",
+"rac4-od|b4:H5": "NOT_TESTED",
+"rac4-od|iv:IVM": "CI_EXCLUDES_ZERO n=12",
+"rac4-od|iv:IVV": "CI_EXCLUDES_ZERO n=12",
+"rac4-od|H20:H20": "CI_EXCLUDES_ZERO n=16",
+"rac4-od|bw:B30": "NOT_TESTED",
+"rac4-od|bw:B50": "NOT_TESTED",
+"rac4-od|bw:B80": "NOT_TESTED",
+"rac4-od|u0:N0": "CI_EXCLUDES_ZERO n=8",
+"rac4-od|rll:LAN_ETH": "NOT_TESTED",
+"rac4-od|rne:LAN_ETH": "CI_SPANS_ZERO n=8",
+"rac4-od|rn4:LAN_WIFI": "CI_SPANS_ZERO n=8",
+"rac4-od|rlc:COS_WIFI": "NOT_TESTED",
+"rac4-od|rne:COS_ETH": "CI_SPANS_ZERO n=8",
+"rac4-od|rn5:COS_WIFI": "CI_EXCLUDES_ZERO n=8",
+"rac4-od-noenh|b4:H5": "NOT_TESTED",
+"rac4-od-noenh|iv:IVM": "NOT_TESTED",
+"rac4-od-noenh|iv:IVV": "NOT_TESTED",
+"rac4-od-noenh|H20:H20": "CI_EXCLUDES_ZERO n=16",
+"rac4-od-noenh|bw:B30": "INSUFFICIENT_N n=2",
+"rac4-od-noenh|bw:B50": "INSUFFICIENT_N n=2",
+"rac4-od-noenh|bw:B80": "INSUFFICIENT_N n=2",
+"rac4-od-noenh|u0:N0": "NOT_TESTED",
+"rac4-od-noenh|rll:LAN_ETH": "INSUFFICIENT_N n=4",
+"rac4-od-noenh|rne:LAN_ETH": "NOT_TESTED",
+"rac4-od-noenh|rn4:LAN_WIFI": "NOT_TESTED",
+"rac4-od-noenh|rlc:COS_WIFI": "INSUFFICIENT_N n=4",
+"rac4-od-noenh|rne:COS_ETH": "NOT_TESTED",
+"rac4-od-noenh|rn5:COS_WIFI": "NOT_TESTED"
+}
+}
