@@ -3,7 +3,8 @@ Checked against the frozen code:
   analysis/repack_rac1.py, analysis/repack_rac4.py: chunk = RAC1 header (template, sub-block length table) + 4,096-splat sub-blocks,
     each with per-column lengths and raw-DEFLATE columns, base region first, enhancement region after it; base = center without its
     lowest byte, alpha 8 bit, rgb, scales, orientation, child_count, child_start; enhancement = center lowest byte, alpha f16, SH.
-    The manifest offset/bytes of a chunk cover only its base region (one Range request).
+    The manifest offset/bytes of a chunk cover only its base region (one Range request; chunk 0's prefix rides on the header request).
+    The enhancement region is fetched by a separate Range request (acEnhance), only when no visible demand waits.
   fork/build_ac41.py fetchDecodeChunkAC / acCommit / consumeLodTreeUpdates, fork/ac4_core.js AcLod: a sub-block is parsed once its
     bytes are in, decoded in a worker in chunk order, uploaded at page offset 4,096*k; the chunk watermark advances; a parent whose
     children lie in a partially committed chunk has its child count set to 0 until the watermark passes its last child; changed tree
@@ -45,7 +46,8 @@ for k, l in ((0, 'b1'), (2, 'bk'), (5, '…'), (8, 'b16')): txt(ax, 1.1 + (k + 0
 xb = 1.1 + 9 * bw
 for k in range(4): rect(ax, xb + k * 1.8, yb, 1.8, 1.8, fc=ENH_L, ec=ENH)
 for k, l in ((0, 'e1'), (1, '…'), (3, 'e16')): txt(ax, xb + (k + 0.5) * 1.8, yb + 0.9, l, color=ENH)
-brace(ax, 0.1, xb, yb + 1.85, 'transfer unit: one Range request', color=NET)
+brace(ax, 0.1, xb, yb + 1.85, 'base layer: one Range request', color=NET)
+brace(ax, xb + 0.15, xb + 7.2, yb + 1.85, 'later, separately', color=ENH)
 ZS = 1.3; zr = 0.1 + 15.5 * ZS
 ax.plot([1.1 + 2 * bw, 0.1], [yb, 5.85], color=GR, lw=0.5, ls=(0, (2, 1.5))); ax.plot([1.1 + 3 * bw, zr], [yb, 5.85], color=GR, lw=0.5, ls=(0, (2, 1.5)))
 txt(ax, 0.1, 6.65, 'bk: 4,096 splats, decode and commit unit', ha='left', color=COM, bbox=dict(fc='white', ec='none', pad=0.4))
@@ -61,8 +63,8 @@ for name, x, c in LN:
     txt(ax, x, 16.25, name, color=c, weight='bold'); ax.plot([x, x], [15.6, 0.8], color=GR, lw=0.6, ls=(0, (2, 1.5)))
 def msg(y, a, b, label, color=INK, ls='-'):
     xa, xb_ = LN[a][1], LN[b][1]; arr(ax, (xa, y), (xb_, y), color=color, ls=ls); txt(ax, (xa + xb_) / 2, y + 0.55, label, color=color)
-rect(ax, 2.6, 6.3, 0.6, 14.8 - 6.3, fc=NET_L, ec=NET, lw=0.6); txt(ax, 2.25, 10.5, 'one chunk transfer', color=NET, rotation=90, ha='right')
-msg(14.8, 3, 0, 'Range request for a chunk')
+rect(ax, 2.6, 6.3, 0.6, 14.8 - 6.3, fc=NET_L, ec=NET, lw=0.6); txt(ax, 2.25, 10.5, 'one base transfer', color=NET, rotation=90, ha='right')
+msg(14.8, 3, 0, 'Range request, base layer')
 for y0, k in ((13.15, 1), (9.15, 2)):
     msg(y0, 0, 1, f'bytes of b{k}', color=NET); rect(ax, 8.3, y0 - 1.2, 0.6, 1.2, fc='white', ec=INK, lw=0.6)
     msg(y0 - 1.2, 1, 2, f'decoded b{k}'); rect(ax, 14.0, y0 - 2.1, 0.6, 0.9, fc=COM_L, ec=COM, lw=0.6)
