@@ -1,0 +1,7 @@
+contrast,batch,net,n_cond,dpsnr_med,cond_favoring,dlogA_pred,dlogA_meas,proxy_sign_matches_psnr
+od16k-ns - od,nets,WANS,8,0.273,5,-0.043,-0.068,False
+ac4 - ac4-noprefix,u0,N0,8,0.421,5,-0.26,-0.008,False
+ac4-s2048 - ac4,b3,H20,4,-0.022,2,0.004,-0.003,True
+rac4-od-noenh - od,bw,B50,2,-0.211,1,0.331,0.266,False
+rac4-od-noenh - od,bw,B80,2,-0.78,1,0.219,0.149,False
+ac4 - rac4-od-noenh,bw,B80,2,1.098,2,-0.195,0.189,True

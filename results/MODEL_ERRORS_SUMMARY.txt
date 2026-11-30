@@ -1,0 +1,39 @@
+cells 48; sign errors 6; cells with |dPSNR|>0.3: 40, sign errors among them 3
+  contrast=od16k-ns - od, batch=nets, net=WANS, n_cond=8, dpsnr_med=0.273, cond_favoring=5, dlogA_pred=-0.043, dlogA_meas=-0.068, proxy_sign_matches_psnr=False
+  contrast=ac4 - ac4-noprefix, batch=u0, net=N0, n_cond=8, dpsnr_med=0.421, cond_favoring=5, dlogA_pred=-0.26, dlogA_meas=-0.008, proxy_sign_matches_psnr=False
+  contrast=ac4-s2048 - ac4, batch=b3, net=H20, n_cond=4, dpsnr_med=-0.022, cond_favoring=2, dlogA_pred=0.004, dlogA_meas=-0.003, proxy_sign_matches_psnr=True
+  contrast=rac4-od-noenh - od, batch=bw, net=B50, n_cond=2, dpsnr_med=-0.211, cond_favoring=1, dlogA_pred=0.331, dlogA_meas=0.266, proxy_sign_matches_psnr=False
+  contrast=rac4-od-noenh - od, batch=bw, net=B80, n_cond=2, dpsnr_med=-0.78, cond_favoring=1, dlogA_pred=0.219, dlogA_meas=0.149, proxy_sign_matches_psnr=False
+  contrast=ac4 - rac4-od-noenh, batch=bw, net=B80, n_cond=2, dpsnr_med=1.098, cond_favoring=2, dlogA_pred=-0.195, dlogA_meas=0.189, proxy_sign_matches_psnr=True
+bw cells, per condition (median over 3 repetitions):
+  B30 coit  ac4            psnr5  23.31 psnr10  22.89 tavg  19.17 drawn10  1156949.0 enh_mb_10 0.0  per-rep psnr10 [23.0, 21.4, 22.9]
+  B30 coit  od             psnr5  21.88 psnr10  22.34 tavg   17.6 drawn10   746242.0 enh_mb_10 0.0  per-rep psnr10 [20.4, 22.3, 22.3]
+  B30 coit  rac4-od-noenh  psnr5  22.84 psnr10  22.99 tavg  18.58 drawn10  1109302.0 enh_mb_10 0.0  per-rep psnr10 [23.0, 21.3, 23.0]
+  B30 cozy  ac4            psnr5  37.63 psnr10  55.66 tavg  42.18 drawn10  1180495.0 enh_mb_10 0.0  per-rep psnr10 [55.7, 55.7, 55.9]
+  B30 cozy  od             psnr5   38.2 psnr10  47.54 tavg  39.44 drawn10   886615.0 enh_mb_10 0.0  per-rep psnr10 [62.2, 47.5, 47.5]
+  B30 cozy  rac4-od-noenh  psnr5  37.52 psnr10  55.35 tavg   41.1 drawn10  1100237.0 enh_mb_10 0.0  per-rep psnr10 [55.4, 55.3, 51.3]
+  B50 coit  ac4            psnr5  24.57 psnr10  23.97 tavg  20.95 drawn10  1852118.0 enh_mb_10 0.0  per-rep psnr10 [23.8, 24.6, 24.0]
+  B50 coit  od             psnr5  23.41 psnr10  22.72 tavg  18.59 drawn10  1096570.0 enh_mb_10 0.0  per-rep psnr10 [22.7, 22.6, 23.0]
+  B50 coit  rac4-od-noenh  psnr5  24.57 psnr10  23.66 tavg  20.47 drawn10  1604545.0 enh_mb_10 0.0  per-rep psnr10 [23.3, 23.7, 23.9]
+  B50 cozy  ac4            psnr5  39.76 psnr10  56.17 tavg  43.63 drawn10  1377629.0 enh_mb_10 0.0  per-rep psnr10 [56.1, 56.2, 56.2]
+  B50 cozy  od             psnr5  39.78 psnr10  66.92 tavg  44.81 drawn10  1167937.0 enh_mb_10 0.0  per-rep psnr10 [67.3, 65.1, 66.9]
+  B50 cozy  rac4-od-noenh  psnr5  39.73 psnr10  56.14 tavg  42.52 drawn10  1284101.0 enh_mb_10 0.0  per-rep psnr10 [56.1, 56.1, 56.2]
+  B80 coit  ac4            psnr5   25.0 psnr10  25.37 tavg  21.99 drawn10  2400194.0 enh_mb_10 0.0  per-rep psnr10 [26.2, 25.4, 22.3]
+  B80 coit  od             psnr5  24.96 psnr10  24.29 tavg  20.51 drawn10  1501015.0 enh_mb_10 0.0  per-rep psnr10 [23.9, 24.6, 24.3]
+  B80 coit  rac4-od-noenh  psnr5  24.76 psnr10  25.25 tavg  21.33 drawn10  1870463.0 enh_mb_10 0.0  per-rep psnr10 [25.3, 25.3, 25.3]
+  B80 cozy  ac4            psnr5  44.58 psnr10  56.21 tavg  44.96 drawn10  1914128.0 enh_mb_10 0.0  per-rep psnr10 [56.2, 56.2, 56.2]
+  B80 cozy  od             psnr5  39.76 psnr10  75.09 tavg  46.01 drawn10  1427056.0 enh_mb_10 0.0  per-rep psnr10 [75.1, 75.1, 73.1]
+  B80 cozy  rac4-od-noenh  psnr5  41.97 psnr10  56.18 tavg  43.33 drawn10  1534458.0 enh_mb_10 0.0  per-rep psnr10 [56.2, 56.2, 56.2]
+laptop, 80 Mb/s (median over 3 repetitions):
+  coit  orbit    ac4            n 3 psnr5 25.35 psnr10 23.13 tavg 21.12
+  coit  orbit    od             n 3 psnr5 24.3 psnr10 21.15 tavg 19.63
+  coit  orbit    rac4-od-noenh  n 2 psnr5 25.8 psnr10 22.55 tavg 20.8
+  coit  stop_go  ac4            n 3 psnr5 25.05 psnr10 24.05 tavg 21.55
+  coit  stop_go  od             n 3 psnr5 24.96 psnr10 24.69 tavg 20.06
+  coit  stop_go  rac4-od-noenh  n 1 psnr5 24.76 psnr10 23.98 tavg 20.97
+  cozy  orbit    ac4            n 3 psnr5 41.44 psnr10 49.7 tavg 42.22
+  cozy  orbit    od             n 3 psnr5 40.84 psnr10 46.35 tavg 39.58
+  cozy  orbit    rac4-od-noenh  n 3 psnr5 41.39 psnr10 49.63 tavg 40.31
+  cozy  stop_go  ac4            n 3 psnr5 45.77 psnr10 63.7 tavg 49.73
+  cozy  stop_go  od             n 3 psnr5 42.4 psnr10 73.3 tavg 47.04
+  cozy  stop_go  rac4-od-noenh  n 3 psnr5 42.61 psnr10 63.58 tavg 46.72
