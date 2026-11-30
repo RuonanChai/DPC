@@ -81,9 +81,15 @@ for j, (lab, c, n) in enumerate(COLS):
     v = get('u1b' if c == 'H20' else c, n, 'od', 'dt_p95'); D7[f'p95:{c}:{n}'] = v
     if v: P95[j] = v[0]; PN[j] = int(v[4].split('/')[1])
 cm = LinearSegmentedColormap.from_list('div', ['#2166AC', '#F4F4F4', '#B35806']); norm = TwoSlopeNorm(0, -3.5, 4.5)
-fig = plt.figure(figsize=(3.4, 2.0))
-gs = fig.add_gridspec(5, 2, height_ratios=[len(ROWS), 1, 0.55, 0.22, 0.5], width_ratios=[1.0, 1.15], hspace=0.1, wspace=0.08, left=0.185, right=0.995, top=0.905, bottom=0.01)
-ax = fig.add_subplot(gs[0, :]); ax2 = fig.add_subplot(gs[1, :], sharex=ax); cax = fig.add_subplot(gs[3, 0]); lax = fig.add_subplot(gs[3:, 1]); lax.axis('off')
+import os
+S7 = float(os.environ.get('FIG7_SCALE', '0.9'))   # height relative to the 2.09-in version; layout in absolute inches
+WI = 3.4; HEAD, TICK, LEG, GAP, BOT = 0.2, 0.17, 0.43, 0.05, 0.02
+r = (2.09 * S7 - HEAD - GAP - TICK - LEG - BOT) / 7.0          # row height of the heat map and the p95 row
+HI = HEAD + 6 * r + GAP + r + TICK + LEG + BOT
+fig = plt.figure(figsize=(WI, HI)); L0 = 0.63 / WI
+def box_(y_top_in, h_in, x0=L0, x1=1 - 0.005): return [x0, 1 - (y_top_in + h_in) / HI, x1 - x0, h_in / HI]
+ax = fig.add_axes(box_(HEAD, 6 * r)); ax2 = fig.add_axes(box_(HEAD + 6 * r + GAP, r), sharex=ax)
+cax = fig.add_axes(box_(HI - LEG + 0.07, 0.08, 0.04, 0.44)); lax = fig.add_axes(box_(HI - LEG - 0.02, LEG, 0.47, 1.0)); lax.axis('off')
 X = np.arange(len(COLS) + 1) - 0.5; ax.grid(False)
 qm = ax.pcolormesh(X, np.arange(len(ROWS) + 1) - 0.5, np.ma.masked_invalid(M), cmap=cm, norm=norm, edgecolors='white', linewidth=0.7); ax.set_ylim(len(ROWS) - 0.5, -0.5)
 def mark(a, i, j, nc, z, v, dark=None):
@@ -115,5 +121,5 @@ cb.set_label('PSNR gain of DPC (dB)', fontsize=7.5, labelpad=1)
 lax.legend(handles=[Patch(fc='white', ec='#8a8a8a', hatch='//////', lw=0.4, label='Fewer than 6 conditions'), Patch(fc='white', ec='#111111', ls=(0, (1.2, 1.2)), lw=0.7, label='95% CI includes 0 (italic)'),
                     Patch(fc='#e4e4e4', ec='#e4e4e4', label='NT: not tested')], loc='center', ncol=1, fontsize=7, handlelength=1.4, borderaxespad=0, frameon=False)
 D7['status'] = STATUS
-LOG['fig7'] = save(fig, 'fig_operating', data_axes=[], data=D7); json.dump(D7, open(OUT + 'fig_operating.values.json', 'w'), indent=0, default=str); plt.close(fig)
+LOG['fig7'] = save(fig, os.environ.get('FIG7_NAME', 'fig_operating'), data_axes=[], data=D7); json.dump(D7, open(OUT + 'fig_operating.values.json', 'w'), indent=0, default=str); plt.close(fig)
 print(json.dumps({k: {kk: v[kk] for kk in ('min_font_pt', 'text_overlaps', 'legend_over_data')} for k, v in LOG.items()}), 'outside', D4['cdf_outside_axis'], D4['psnr_outside_axis'])

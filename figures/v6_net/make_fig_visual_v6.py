@@ -47,8 +47,8 @@ def zoom_box(ref):
             v = g[y:y + 179, x:x + 319].mean()
             if best is None or v > best[0]: best = (v, x, y)
     return best[1], best[2]
-NC = 8; fig = plt.figure(figsize=(7.16, 0.585 * len(sel) + 0.2))
-gs = fig.add_gridspec(len(sel), NC + 1, width_ratios=[1] * 5 + [0.07] + [1] * 3, wspace=0.02, hspace=0.27, left=0.03, right=0.999, top=0.958, bottom=0.03)
+NC = 8; fig = plt.figure(figsize=(7.16, 0.565 * len(sel) + 0.2))
+gs = fig.add_gridspec(len(sel), NC + 1, width_ratios=[1] * 5 + [0.07] + [1] * 3, wspace=0.02, hspace=0.24, left=0.03, right=0.999, top=0.958, bottom=0.03)
 cols = ['OD, 2 s', 'DPC, 2 s', 'OD, 5 s', 'DPC, 5 s', 'Reference, 5 s', 'OD, 5 s, zoom', 'DPC, 5 s, zoom', 'Ref., zoom']
 log = []; HASH = []
 for i, (batch, k, med, v) in enumerate(sel):
