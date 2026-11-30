@@ -1,0 +1,23 @@
+{
+ "stage": "NETS + held-out trace",
+ "written_before": "any main-matrix result was scored",
+ "arms": [
+  "od",
+  "od16k-ns",
+  "ac4"
+ ],
+ "design": "scenes 4 x traces {orbit, stop_go} x nets {N0, WANS 80ms/50Mbps, VAR synthetic variable link, H5 150ms/5Mbps}, 3 reps; plus held-out smooth_walk on H20, 4 scenes, 3 reps",
+ "primary": "same as MAIN, reported per net; N0 is not shaped (loopback), so it tests the no-network-bottleneck regime",
+ "note": "no real WiFi: no second host and no write access to the COS bucket; VAR is synthetic and labelled as such",
+ "epoch": "dls-v5-anytime-20261125",
+ "written": "2026-11-25T08:43:19.137971+08:00",
+ "ac4": "c11d0ec7bcb5ae30b9dda924b4a36cba1f729579f3e99c06f8f478955177841c",
+ "sha": {
+  "run_dyn.mjs": "ab4935d1b1d512b04e583f2cf43812a3fe3afea86e322aa992a17be7fbf9de26",
+  "server_dyn.mjs": "d2cf94ce27c4de045706ca5ecc4232e0a8cd4d08eaf358c422a7b483b0e9243c",
+  "page.mjs": "6c128f4f7034807549bad77e34950ab76685417d5e21075378a7f85b14cafadb",
+  "traces.mjs": "b0dcc1c6cd19e33eb050150c9da17c3fe6d7926f9b70fe2fc8cdaa17483337b9",
+  "arms_ext.json": "c6a1a9ad348e34e8489d93885b0301e11b0bbda6e8cb1f4603ff5b119e1fced6",
+  "nets_ext.json": "41671c3ead71990a078c72d7d722cd20355a6a964abbdc0a2c85065372e9696e"
+ }
+}

@@ -1,0 +1,50 @@
+ac4 - strict: pairs 48 conditions 24
+auc_psnr             base_med    20.925 | cross-cond median    3.688 CI[3.323,4.272] worst-cond    2.344 | cond better 24/24 | pairs better 48/48
+psnr_5000            base_med    23.878 | cross-cond median    3.217 CI[2.498,3.571] worst-cond   -0.329 | cond better 23/24 | pairs better 46/48
+auc_psnr_5           base_med    16.527 | cross-cond median    5.127 CI[4.119,5.865] worst-cond    2.754 | cond better 24/24 | pairs better 48/48
+min_psnr             base_med     4.521 | cross-cond median    7.932 CI[3.312,12.330] worst-cond    0.000 | cond better 20/24 | pairs better 38/48
+psnr_1000            base_med     5.155 | cross-cond median   11.880 CI[8.845,14.047] worst-cond    5.924 | cond better 24/24 | pairs better 48/48
+psnr_2000            base_med    20.038 | cross-cond median    1.874 CI[1.241,2.595] worst-cond    0.504 | cond better 24/24 | pairs better 48/48
+psnr_3000            base_med    20.370 | cross-cond median    2.175 CI[1.807,2.719] worst-cond    1.287 | cond better 24/24 | pairs better 48/48
+psnr_10000           base_med    26.273 | cross-cond median    1.837 CI[1.541,2.266] worst-cond    0.326 | cond better 24/24 | pairs better 47/48
+auc_ssim             base_med     0.626 | cross-cond median    0.084 CI[0.074,0.090] worst-cond    0.045 | cond better 24/24 | pairs better 48/48
+auc_lpips            base_med     0.430 | cross-cond median   -0.108 CI[-0.122,-0.094] worst-cond   -0.061 | cond better 24/24 | pairs better 48/48
+ssim_5000            base_med     0.693 | cross-cond median    0.072 CI[0.056,0.094] worst-cond    0.008 | cond better 24/24 | pairs better 48/48
+lpips_5000           base_med     0.362 | cross-cond median   -0.111 CI[-0.135,-0.090] worst-cond   -0.015 | cond better 24/24 | pairs better 48/48
+fv_ms                base_med  1705.950 | cross-cond median -1250.225 CI[-1369.855,-1085.825] worst-cond -755.200 | cond better 24/24 | pairs better 48/48
+q5                   base_med 189164.000 | cross-cond median 51662.000 CI[38439.325,58134.000] worst-cond -31638.000 | cond better 23/24 | pairs better 46/48
+q10                  base_med 337965.000 | cross-cond median 171658.000 CI[137877.500,196436.250] worst-cond 85135.000 | cond better 24/24 | pairs better 48/48
+dt_p95               base_med    18.935 | cross-cond median    1.393 CI[1.099,1.751] worst-cond    3.315 | cond better 1/24 | pairs better 4/48
+dt_p99               base_med    29.343 | cross-cond median   -1.884 CI[-2.993,-1.202] worst-cond    0.523 | cond better 23/24 | pairs better 41/48
+dt_max               base_med   230.950 | cross-cond median   -8.625 CI[-22.650,4.150] worst-cond   36.200 | cond better 15/24 | pairs better 31/48
+jank50               base_med     1.000 | cross-cond median    0.000 CI[0.000,0.000] worst-cond    0.000 | cond better 1/24 | pairs better 1/48
+mb_5s                base_med     6.754 | cross-cond median    0.664 CI[0.514,0.733] worst-cond    0.469 | cond better 24/24 | pairs better 48/48
+mb_10s               base_med    14.634 | cross-cond median    0.669 CI[0.514,0.747] worst-cond    0.448 | cond better 24/24 | pairs better 48/48
+aborted_bytes        base_med 117214.000 | cross-cond median -114224.000 CI[-143635.250,-84505.500] worst-cond -67059.500 | cond better 24/24 | pairs better 48/48
+incomplete_mb_5000   base_med     2.291 | cross-cond median   -1.283 CI[-1.488,-0.351] worst-cond    0.278 | cond better 23/24 | pairs better 47/48
+idle5_frac           base_med     0.132 | cross-cond median   -0.082 CI[-0.091,-0.078] worst-cond   -0.071 | cond better 24/24 | pairs better 48/48
+per-condition median (auc_psnr, psnr_5000, fv_ms, min_psnr):
+   ('coit', 'iv_dolly', 'IVM') [3.05, 2.8, -1648.35, 3.23, -0.09] n 2
+   ('coit', 'iv_dolly', 'IVV') [2.38, 1.35, -1107.95, 2.49, -0.09] n 2
+   ('coit', 'iv_figure8', 'IVM') [3.14, 3.28, -1641.6, 0.0, -0.12] n 2
+   ('coit', 'iv_figure8', 'IVV') [2.34, 1.25, -1049.8, 0.0, -0.1] n 2
+   ('coit', 'iv_spline', 'IVM') [3.67, 3.7, -1615.7, 0.0, -0.15] n 2
+   ('coit', 'iv_spline', 'IVV') [2.73, 1.69, -1105.55, 0.0, -0.13] n 2
+   ('cozy', 'iv_dolly', 'IVM') [4.62, 6.35, -1318.65, 5.19, -0.12] n 2
+   ('cozy', 'iv_dolly', 'IVV') [3.45, 5.39, -795.0, 4.09, -0.09] n 2
+   ('cozy', 'iv_figure8', 'IVM') [3.58, 5.06, -1314.1, 6.77, -0.08] n 2
+   ('cozy', 'iv_figure8', 'IVV') [3.35, 1.78, -755.2, 8.08, -0.07] n 2
+   ('cozy', 'iv_spline', 'IVM') [3.23, 3.35, -1301.95, 8.22, -0.08] n 2
+   ('cozy', 'iv_spline', 'IVV') [2.44, -0.33, -768.0, 3.34, -0.06] n 2
+   ('hobbiton', 'iv_dolly', 'IVM') [4.36, 1.61, -1354.8, 17.36, -0.15] n 2
+   ('hobbiton', 'iv_dolly', 'IVV') [3.7, 2.38, -842.6, 18.21, -0.14] n 2
+   ('hobbiton', 'iv_figure8', 'IVM') [5.38, 3.61, -1369.5, 17.14, -0.13] n 2
+   ('hobbiton', 'iv_figure8', 'IVV') [4.04, 6.05, -772.85, 8.85, -0.11] n 2
+   ('hobbiton', 'iv_spline', 'IVM') [5.09, 4.78, -1376.1, 15.51, -0.1] n 2
+   ('hobbiton', 'iv_spline', 'IVV') [4.23, 4.79, -889.75, 15.83, -0.07] n 2
+   ('poland', 'iv_dolly', 'IVM') [4.52, 3.15, -1546.35, 7.78, -0.13] n 2
+   ('poland', 'iv_dolly', 'IVV') [3.38, 2.41, -1158.75, 13.74, -0.1] n 2
+   ('poland', 'iv_figure8', 'IVM') [4.59, 3.38, -1525.25, 6.01, -0.12] n 2
+   ('poland', 'iv_figure8', 'IVV') [3.78, 2.86, -1157.3, 12.43, -0.1] n 2
+   ('poland', 'iv_spline', 'IVM') [4.91, 3.36, -1554.85, 11.46, -0.13] n 2
+   ('poland', 'iv_spline', 'IVV') [3.7, 2.93, -1198.5, 12.33, -0.11] n 2

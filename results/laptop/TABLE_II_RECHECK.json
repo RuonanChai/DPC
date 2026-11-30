@@ -1,0 +1,90 @@
+{
+ "H20|dPSNR_OD|laptop": [
+  2.33,
+  "4/4"
+ ],
+ "H20|dPSNR_OD|thor": [
+  2.2,
+  "4/4"
+ ],
+ "H20|dPSNR_PDOD|laptop": [
+  1.11,
+  "4/4"
+ ],
+ "H20|dPSNR_PDOD|thor": [
+  1.1,
+  "4/4"
+ ],
+ "H20|dPSNR_OPT|laptop": [
+  1.9,
+  "4/4"
+ ],
+ "H20|dPSNR_OPT|thor": [
+  1.84,
+  "4/4"
+ ],
+ "H20|FV_s|laptop": [
+  -0.89,
+  "0/4"
+ ],
+ "H20|FV_s|thor": [
+  -0.94,
+  "0/4"
+ ],
+ "H20|p95_ms|laptop": [
+  0.45,
+  "4/4"
+ ],
+ "H20|p95_ms|thor": [
+  1.85,
+  "4/4"
+ ],
+ "B80|dPSNR_OD|laptop": [
+  1.26,
+  "2/2"
+ ],
+ "B80|dPSNR_OD|thor": [
+  0.27,
+  "1/2"
+ ],
+ "B80|dPSNR_PDOD|laptop": [
+  1.56,
+  "2/2"
+ ],
+ "B80|dPSNR_PDOD|thor": [
+  1.1,
+  "2/2"
+ ],
+ "B80|FV_s|laptop": [
+  -0.28,
+  "0/2"
+ ],
+ "B80|FV_s|thor": [
+  -0.34,
+  "0/2"
+ ],
+ "B80|p95_ms|laptop": [
+  3.02,
+  "2/2"
+ ],
+ "B80|p95_ms|thor": [
+  11.33,
+  "2/2"
+ ],
+ "B80all|dPSNR_OD|laptop": [
+  1.41,
+  "4/4"
+ ],
+ "B80all|dPSNR_PDOD|laptop": [
+  1.56,
+  "4/4"
+ ],
+ "B80all|FV_s|laptop": [
+  -0.28,
+  "0/4"
+ ],
+ "B80all|p95_ms|laptop": [
+  2.45,
+  "4/4"
+ ]
+}

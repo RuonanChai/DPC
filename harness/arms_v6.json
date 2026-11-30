@@ -1,0 +1,199 @@
+{
+ "od": {
+  "module": "FROZEN",
+  "asset_dir": "native",
+  "init": ""
+ },
+ "strict": {
+  "module": "FROZEN",
+  "asset_dir": "native",
+  "init": "window.__sparkSdlK=4;window.__sparkSdlGate='strict';"
+ },
+ "od-ns": {
+  "module": "spark.od-nostore.module.js",
+  "asset_dir": "native",
+  "init": ""
+ },
+ "ac1": {
+  "module": "spark.dls-v5-ac1.module.js",
+  "asset_dir": "rac1",
+  "init": ""
+ },
+ "od16k": {
+  "module": "FROZEN",
+  "asset_dir": "fine16k",
+  "init": ""
+ },
+ "od16k-ns": {
+  "module": "spark.od-nostore.module.js",
+  "asset_dir": "fine16k",
+  "init": ""
+ },
+ "ac2": {
+  "module": "spark.dls-v5-ac2.module.js",
+  "asset_dir": "rac1",
+  "init": ""
+ },
+ "ac3": {
+  "module": "spark.dls-v5-ac3.module.js",
+  "asset_dir": "rac3",
+  "init": ""
+ },
+ "ac3c": {
+  "module": "spark.dls-v5-ac3c.module.js",
+  "asset_dir": "rac3",
+  "init": ""
+ },
+ "ac4": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": ""
+ },
+ "v3": {
+  "module": "spark.dls-next-v3.module.js",
+  "asset_dir": "native",
+  "init": "",
+  "sidecar_json": true
+ },
+ "ac4-noprefix": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"prefix\": false};"
+ },
+ "ac4-nopace": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"fastMs\": 1000000000.0};"
+ },
+ "ac4-nohead": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"headStream\": false};"
+ },
+ "ac4-cache": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"noStore\": false};"
+ },
+ "ac4-nowarm": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"warm\": false};"
+ },
+ "ac4-lateslot": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"earlySlot\": false};"
+ },
+ "ac5": {
+  "module": "spark.dls-v5-ac5.module.js",
+  "asset_dir": "rac4",
+  "init": ""
+ },
+ "ac5-d1": {
+  "module": "spark.dls-v5-ac5.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={decDepth:1};"
+ },
+ "ac52": {
+  "module": "spark.dls-v5-ac52.module.js",
+  "asset_dir": "rac4",
+  "init": ""
+ },
+ "ac4-s2048": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4s2048",
+  "init": ""
+ },
+ "ac4-s8192": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4s8192",
+  "init": ""
+ },
+ "ac4-s16384": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4s16384",
+  "init": ""
+ },
+ "rac4-od": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"prefix\":false,\"headStream\":false,\"noStore\":false,\"warm\":false,\"earlySlot\":false,\"fastMs\":1e9,\"pipeline\":false};"
+ },
+ "rac4-strict": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"prefix\":false,\"headStream\":false,\"noStore\":false,\"warm\":false,\"earlySlot\":false,\"fastMs\":1e9,\"pipeline\":false};window.__sparkSdlK=4;window.__sparkSdlGate='strict';"
+ },
+ "rac4-partial": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"prefix\":false,\"headStream\":false,\"noStore\":false,\"warm\":false,\"earlySlot\":false,\"fastMs\":1e9,\"pipeline\":false};window.__sparkSdlK=4;window.__sparkSdlGate='partial_idle';"
+ },
+ "partial": {
+  "module": "FROZEN",
+  "asset_dir": "native",
+  "init": "window.__sparkSdlK=4;window.__sparkSdlGate='partial_idle';"
+ },
+ "progs-adapt": {
+  "module": "spark.rank-native.module.js",
+  "asset_dir": "native",
+  "init": "window.__sparkSdlK=4;window.__sparkSdlGate='partial_idle';"
+ },
+ "rac4-progs-adapt": {
+  "module": "spark.rank-rac4.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"prefix\":false,\"headStream\":false,\"noStore\":false,\"warm\":false,\"earlySlot\":false,\"fastMs\":1e9,\"pipeline\":false};window.__sparkSdlK=4;window.__sparkSdlGate='partial_idle';"
+ },
+ "ac4-orig": {
+  "module": "spark.dls-v5-ac4.module.frozen-main.js",
+  "asset_dir": "rac4",
+  "init": ""
+ },
+ "rac4-od-noenh": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"prefix\":false,\"headStream\":false,\"noStore\":false,\"warm\":false,\"earlySlot\":false,\"fastMs\":1e9,\"pipeline\":false,\"enh\":false};"
+ },
+ "sgss-adapt": {
+  "module": "spark.sgss-native.module.js",
+  "asset_dir": "native",
+  "init": "",
+  "sidecar_json": true
+ },
+ "rac4-sgss-adapt": {
+  "module": "spark.sgss-rac4.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"prefix\":false,\"headStream\":false,\"noStore\":false,\"warm\":false,\"earlySlot\":false,\"fastMs\":1e9,\"pipeline\":false};",
+  "sidecar_json": true
+ },
+ "sgss-dep": {
+  "module": "spark.sgss-dep-native.module.js",
+  "asset_dir": "native",
+  "init": "",
+  "sidecar_json": true
+ },
+ "rac4-sgss-dep": {
+  "module": "spark.sgss-dep-rac4.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"prefix\":false,\"headStream\":false,\"noStore\":false,\"warm\":false,\"earlySlot\":false,\"fastMs\":1e9,\"pipeline\":false};",
+  "sidecar_json": true
+ },
+ "sgss-res": {
+  "module": "spark.sgss-dep-native.module.js",
+  "asset_dir": "native",
+  "init": "window.__sgssResidentOnly=true;",
+  "sidecar_json": true
+ },
+ "rac4-sgss-res": {
+  "module": "spark.sgss-dep-rac4.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"prefix\":false,\"headStream\":false,\"noStore\":false,\"warm\":false,\"earlySlot\":false,\"fastMs\":1e9,\"pipeline\":false};window.__sgssResidentOnly=true;",
+  "sidecar_json": true
+ },
+ "od-opt": {
+  "module": "spark.od-opt.module.js",
+  "asset_dir": "native",
+  "init": "window.__optCfg={\"headStream\":true,\"noStore\":true,\"warm\":true,\"headBytes\":1048576};"
+ }
+}

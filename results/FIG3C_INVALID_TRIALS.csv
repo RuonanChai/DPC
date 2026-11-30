@@ -1,0 +1,7 @@
+id,arm,valid,reasons,FV_measure_ms,no_first_visible,auc_psnr,n_req,failed_or_cancelled
+rn4-LAN_WIFI-cozy-random_walk-r1-od,od,False,load_failure(no first visible; net::ERR_CONNECTION_REFUSED),nan,True,23.11905717869455,1,1
+rn4-LAN_WIFI-cozy-random_walk-r3-od,od,False,load_failure(no first visible; net::ERR_CONNECTION_REFUSED),nan,True,23.11905717869455,1,1
+rn4-LAN_WIFI-hobbiton-random_walk-r1-ac4,ac4,False,load_failure(no first visible; net::ERR_CONNECTION_REFUSED),nan,True,4.477317801930664,2,2
+rn4-LAN_WIFI-hobbiton-random_walk-r2-ac4,ac4,False,load_failure(no first visible; net::ERR_CONNECTION_REFUSED),nan,True,4.477317801930664,2,2
+rn4-LAN_WIFI-hobbiton-stop_go-r1-od,od,False,load_failure(no first visible; net::ERR_CONNECTION_RESET),nan,True,3.9229511663805074,1,1
+rn4-LAN_WIFI-poland-stop_go-r3-ac4,ac4,False,load_failure(no first visible; net::ERR_CONNECTION_REFUSED),nan,True,3.9611079293729814,2,2

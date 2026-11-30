@@ -1,0 +1,13 @@
+{
+ "written": "2026-11-26T14:04:42.835807+08:00",
+ "purpose": "RAC4 correctness (RAC4_FORMAT_SPEC Q9): fully loaded RAC4 via AC4.1 vs fully loaded native RAD reference, same poses (orbit checkpoints), N0, reference-capture mode",
+ "compare_to": "runs/refs/ref-a|ref-c-<scene>-orbit (native, frozen Spark)",
+ "metric": "PSNR/SSIM per checkpoint and max abs pixel difference; report whether the enhancement layer completed (R.ac.enhanced vs chunk count)",
+ "not_a_performance_claim": true,
+ "trials": 4,
+ "sha": {
+  "harness/run_v6.mjs": "37b1c34845822cd9beff77c7e8dd6008524cdcf9a15eac9c4431285af3e9f304",
+  "harness/page_v4.mjs": "58f31f0299e5c3252dec9b1420789bbfa494a92fcb7648965105d8a4266b066c",
+  "fork/spark.dls-v5-ac41.module.js": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6"
+ }
+}

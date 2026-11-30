@@ -1,0 +1,44 @@
+eq2-coit-rac4-p256 vs eq2-coit-native-p256: median 33.8 dB; <60 dB at 10/10; all low ones have differing drawn counts: False; enhanced 1
+   cp 500 psnr 33.2 drawn 3749996 3750000 pages 256 256
+   cp 1000 psnr 33.8 drawn 3749999 3749999 pages 256 256
+   cp 1500 psnr 33.8 drawn 3750000 3749999 pages 256 256
+   cp 2000 psnr 33.7 drawn 3749993 3749999 pages 256 256
+   cp 3000 psnr 34.1 drawn 3749998 3750000 pages 256 256
+   cp 4000 psnr 34.6 drawn 3750000 3749999 pages 256 256
+   cp 5000 psnr 35.6 drawn 3749999 3749999 pages 256 256
+   cp 6500 psnr 33.4 drawn 3749993 3749998 pages 256 256
+   cp 8000 psnr 32.6 drawn 3749997 3749999 pages 256 256
+   cp 10000 psnr 33.6 drawn 3749997 3750000 pages 256 256
+eq2-cozy-native-1 vs eq2-cozy-native-2: median 140.3 dB; <60 dB at 2/10; all low ones have differing drawn counts: False; enhanced None
+   cp 500 psnr 112.5 drawn 2499999 2499999 pages 119 119
+   cp 1000 psnr 107.8 drawn 2499999 2499999 pages 119 119
+   cp 1500 psnr 56.9 drawn 2499999 2500000 pages 119 120
+   cp 2000 psnr 55.7 drawn 2500000 2500000 pages 120 120
+   cp 3000 psnr 109.5 drawn 2500000 2500000 pages 120 120
+   cp 4000 psnr 168.1 drawn 2500000 2500000 pages 120 120
+   cp 5000 psnr 168.1 drawn 2389945 2389945 pages 120 120
+   cp 6500 psnr 168.1 drawn 2409906 2409906 pages 120 120
+   cp 8000 psnr 168.1 drawn 2499998 2499998 pages 120 120
+   cp 10000 psnr 168.1 drawn 2499998 2499998 pages 120 120
+eq2-cozy-rac4 vs eq2-cozy-native-1: median 62.2 dB; <60 dB at 5/10; all low ones have differing drawn counts: False; enhanced 120
+   cp 500 psnr 168.1 drawn 2499999 2499999 pages 119 119
+   cp 1000 psnr 55.8 drawn 2499999 2499999 pages 119 119
+   cp 1500 psnr 56.9 drawn 2500000 2499999 pages 120 119
+   cp 2000 psnr 100.8 drawn 2500000 2500000 pages 120 120
+   cp 3000 psnr 45.8 drawn 2500000 2500000 pages 120 120
+   cp 4000 psnr 59.5 drawn 2499995 2500000 pages 120 120
+   cp 5000 psnr 168.1 drawn 2389945 2389945 pages 120 120
+   cp 6500 psnr 65.0 drawn 2389945 2409906 pages 120 120
+   cp 8000 psnr 56.4 drawn 2409906 2499998 pages 120 120
+   cp 10000 psnr 168.1 drawn 2499998 2499998 pages 120 120
+eq2-cozy-rac4 vs eq2-cozy-native-2: median 62.2 dB; <60 dB at 5/10; all low ones have differing drawn counts: False; enhanced 120
+   cp 500 psnr 112.5 drawn 2499999 2499999 pages 119 119
+   cp 1000 psnr 55.8 drawn 2499999 2499999 pages 119 119
+   cp 1500 psnr 109.5 drawn 2500000 2500000 pages 120 120
+   cp 2000 psnr 55.7 drawn 2500000 2500000 pages 120 120
+   cp 3000 psnr 45.8 drawn 2500000 2500000 pages 120 120
+   cp 4000 psnr 59.5 drawn 2499995 2500000 pages 120 120
+   cp 5000 psnr 168.1 drawn 2389945 2389945 pages 120 120
+   cp 6500 psnr 65.0 drawn 2389945 2409906 pages 120 120
+   cp 8000 psnr 56.4 drawn 2409906 2499998 pages 120 120
+   cp 10000 psnr 168.1 drawn 2499998 2499998 pages 120 120

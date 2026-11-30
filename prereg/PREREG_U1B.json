@@ -1,0 +1,14 @@
+{
+ "written": "2026-11-25T20:54:15.124522+08:00",
+ "why": "U1 showed rac4-od fetched an enhancement chunk in 32/32 trials (median 1 chunk, 0.3 MB) while ac4 did 0; rac4-od - od and ac4 - rac4-od were confounded by it",
+ "design": "4 scenes x 4 traces x 2 reps x {od, rac4-od, rac4-od-noenh, ac4} = 128 trials, H20, 20 s, page_v3 (same harness as U1)",
+ "primary": "AUC-PSNR 0.5-10 s: (1) rac4-od-noenh - rac4-od, (2) ac4 - rac4-od-noenh; per-condition medians, condition bootstrap",
+ "note": "rac4-od-noenh differs from rac4-od ONLY by enh:false (enhancement queue never served); no other code or asset change. Fetch count and bytes of both arms are also reported. A/A noise floor taken from U1 ac4-orig vs ac4 (AUC median -0.09 dB, worst condition -0.70 dB)",
+ "stop": "no further iterations on this control",
+ "sha": {
+  "run_v3.mjs": "14cca675481e611aa4bb466cba7ebc4ca0c32f853ecb2976c17de40d22d0bc2f",
+  "page_v3.mjs": "5b0a5c0c98e3b013400b1a74882c60409f9bfe7c10a12c8c1349bb1c22f76032",
+  "arms_ext.json": "1fb91aa5670c84a711b1e63c25995389c6f3f3c214186791ad1d7295c4ceaaa4",
+  "module": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6"
+ }
+}

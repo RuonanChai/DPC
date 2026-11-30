@@ -1,0 +1,57 @@
+{
+ "old_filter": "error == ''",
+ "new_filter": "valid == 'True' (frozen rule of metrics/score_real.py)",
+ "trials_old": 192,
+ "trials_new": 186,
+ "dropped": [
+  "rn4-LAN_WIFI-cozy-random_walk-r1-od",
+  "rn4-LAN_WIFI-cozy-random_walk-r3-od",
+  "rn4-LAN_WIFI-hobbiton-random_walk-r1-ac4",
+  "rn4-LAN_WIFI-hobbiton-random_walk-r2-ac4",
+  "rn4-LAN_WIFI-hobbiton-stop_go-r1-od",
+  "rn4-LAN_WIFI-poland-stop_go-r3-ac4"
+ ],
+ "valid_trials_dropped": [],
+ "conditions_changed": {
+  "rn4|cozy|random_walk|LAN_WIFI": {
+   "old": [
+    18.8,
+    3
+   ],
+   "new": [
+    -1.05,
+    1
+   ]
+  },
+  "rn4|poland|stop_go|LAN_WIFI": {
+   "old": [
+    -0.42,
+    3
+   ],
+   "new": [
+    0.14,
+    2
+   ]
+  },
+  "rn4|hobbiton|stop_go|LAN_WIFI": {
+   "old": [
+    1.55,
+    3
+   ],
+   "new": [
+    -1.07,
+    2
+   ]
+  },
+  "rn4|hobbiton|random_walk|LAN_WIFI": {
+   "old": [
+    -31.42,
+    3
+   ],
+   "new": [
+    0.23,
+    1
+   ]
+  }
+ }
+}

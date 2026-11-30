@@ -1,0 +1,4 @@
+# AMENDMENT U1-A2 (after U1 was scored; written before U1b was read)
+1. A1 said the mechanism share is a lower bound. U1 showed rac4-od fetched one enhancement chunk in 32/32 trials (median 0.3 MB), ac4/rac4-strict/rac4-partial 0/32 each. Reason (from code, not proven by events): after the root, the first idle moment in rac4-od serves the enhancement queue; in the other arms that slot is occupied. So rac4-od - od is asset + streamed decode + one idle enhancement fetch, and ac4 - rac4-od is not a strict lower bound. U1b adds rac4-od-noenh.
+2. A/A: ac4 and ac4-orig had 0/64 trials with enhancement on H20, so their diff (one slot line) is inactive; their paired difference is the noise floor of this design. AUC-PSNR median -0.09 dB [-0.42,+0.10], worst condition -0.70; 10 s PSNR: single conditions up to -3.76 dB with n=2. Rule: single-condition 10 s PSNR numbers with n=2 are not interpreted anywhere.
+3. Not changed: primary endpoint AUC-PSNR; arms; seeds.

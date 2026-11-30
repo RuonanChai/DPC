@@ -1,0 +1,13 @@
+{
+ "written": "2026-11-25T15:03:44.924878+08:00",
+ "B4": "H5 and VAR, 20 s captures, 4 scenes x {orbit,stop_go} x {od,strict,ac4.1} x 2 reps (96); Q10/T1M with censoring; no value substituted",
+ "B5": "MVCR hold matrix: orbit_hold, 4 scenes x {od,strict,ac4.1} x 3 reps (36) + 4 oracle references; MVCR per contract section 9",
+ "gate": "both start only if canary cn7 (page_v3) has zero hard failures",
+ "sha": {
+  "run_v3.mjs": "14cca675481e611aa4bb466cba7ebc4ca0c32f853ecb2976c17de40d22d0bc2f",
+  "page_v3.mjs": "5b0a5c0c98e3b013400b1a74882c60409f9bfe7c10a12c8c1349bb1c22f76032",
+  "traces_v2.mjs": "f5524dc0ca34ce79f9d6164347f0d60cf3c6e610f714acac88b13ca3181ccd5c",
+  "mvcr.py": "89739ed1c598f537a19ffec32bd5a5b8666d8793d8c69a23bfeee1b24b10447d",
+  "tests": "ea416aa5caaed7d5bf881932be53fdbdbf267d75317893df22741fb35c90ce74"
+ }
+}

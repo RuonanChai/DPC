@@ -1,0 +1,21 @@
+{
+ "written": "2026-11-25T22:00:16.405442+08:00",
+ "U2": "SGSS-style adapted arm (reorders waiting demanded chunks by log10(rho*V/(z+eps)), no prefetch, no abort) vs od, and on RAC4 vs rac4-od, with ac4; H20 16 conditions x 2 reps; primary AUC-PSNR",
+ "U3": "AC4.1 vs AC4 (and od) at N0 and WANS, where enhancement fetches can occur (slot-accounting path); orbit/stop_go, 4 scenes x 2 reps; equivalence margin +-0.5 dB on AUC-PSNR condition-median CI (frozen now); also report wire peak <=3 and enhancement counts",
+ "IV": "INDEPENDENT VALIDATION: 3 new traces (traces_v3, never used before) and 2 new networks (IVM, IVV) frozen here before any trial; arms od/strict/rac4-od/ac4, 4 scenes x 3 traces x 2 nets x 2 reps = 192; primary AUC-PSNR (paired, per-condition median, condition bootstrap). Mechanism and parameters are frozen at AC4.1 sha d61af34e; no tuning on IV results. Scenes are the same four (NOT new-scene generalisation; hobbiton/poland assets were touched offline on orbit by sim_vs.py/frustum.py)",
+ "RN3": "real Wi-Fi, no shaping: LAN (only if verify_rac4_origin LAN is DEPLOYABLE) 7 arms x 8 conditions x 3 reps; COS native arms only (RAC4 not deployed there): 4 arms. Interleaved in random order per condition; COS and LAN reported separately; no pooling with RN2",
+ "canary": "uc2 arms, cn9 full canary on page_v4; batches start only if cn9 has zero hard failures and uc2 passes",
+ "sha": {
+  "harness/run_v4.mjs": "5f4133b92d4578c702a988243852d39c51eba77e122e2be2caa9ff13ad88653b",
+  "harness/page_v4.mjs": "58f31f0299e5c3252dec9b1420789bbfa494a92fcb7648965105d8a4266b066c",
+  "harness/traces_v3.mjs": "5fff6a5b4391c1cad71ad1f3f3c2b0b3ae8dfc32fa18db9322c746ccec001550",
+  "harness/arms_v4.json": "59a5bd8448cc6f217679cfb0d7e91a85e8847b5b7339f62eb0cd1c8d66b081b8",
+  "harness/nets_v4.json": "bc7341cc34e623db206fa2e3a2f1a80e2bdf91a723e5c40f97a2160417434943",
+  "harness/origins_v2.json": "bc2532e7e8299114f56c7e71f5794f733198f7c82199d41749be32f6b799046d",
+  "harness/run_real_v2.mjs": "1bcb4f08799df544a6d053c2665eb3b6bebcdf170154a0fb9b18c5a4526dadb0",
+  "fork/spark.sgss-native.module.js": "4770dcb0501d3d1b03a8096951973c45f68521d3a36226b6c8ce0b54c6637299",
+  "fork/spark.sgss-rac4.module.js": "1f916e88854701816667e4f30463cdc9f7b771aaef9f19e93764c74137c57bca",
+  "fork/spark.dls-v5-ac41.module.js": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6",
+  "fork/spark.dls-v5-ac4.module.frozen-main.js": "c11d0ec7bcb5ae30b9dda924b4a36cba1f729579f3e99c06f8f478955177841c"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "COS_WIFI": {
+  "name": "Tencent COS ap-guangzhou over campus Wi-Fi, no shaping",
+  "asset_dirs": {
+   "native": "https://CLOUD-BUCKET.example.com",
+   "rac4": "https://CLOUD-BUCKET.example.com/rac4"
+  },
+  "ss_dst": "CLOUD-PREFIX/24"
+ },
+ "LAN_WIFI": {
+  "name": "LAN host LAN-HOST:8080 (existing read-only HTTPS range service of another project) over campus Wi-Fi, no shaping",
+  "asset_dirs": {
+   "native": "https://LAN-HOST:8080/models",
+   "rac4": "https://LAN-HOST:8080/models/rac4"
+  },
+  "ss_dst": "LAN-HOST",
+  "insecure": true
+ },
+ "LAN_ETH": {
+  "name": "LAN host LAN-HOST:8080 over wired Ethernet, no shaping",
+  "asset_dirs": {
+   "native": "https://LAN-HOST:8080/models",
+   "rac4": "https://LAN-HOST:8080/models/rac4"
+  },
+  "ss_dst": "LAN-HOST",
+  "insecure": true
+ },
+ "COS_ETH": {
+  "name": "Tencent COS ap-guangzhou over wired Ethernet, no shaping",
+  "asset_dirs": {
+   "native": "https://CLOUD-BUCKET.example.com",
+   "rac4": "https://CLOUD-BUCKET.example.com/rac4"
+  },
+  "ss_dst": "CLOUD-PREFIX/24"
+ }
+}

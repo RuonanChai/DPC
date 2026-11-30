@@ -1,0 +1,15 @@
+{
+ "per_scene_median": {
+  "coit": 1.797,
+  "cozy": 2.814,
+  "hobbiton": 3.846,
+  "poland": 2.239
+ },
+ "loso_median": {
+  "coit": 2.281,
+  "cozy": 2.248,
+  "hobbiton": 2.215,
+  "poland": 2.264
+ },
+ "all": 2.248
+}

@@ -1,0 +1,22 @@
+{
+ "od": {
+  "module": "FROZEN",
+  "asset_dir": "native",
+  "init": ""
+ },
+ "rac4-od-noenh": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": "window.__acCfg={\"prefix\":false,\"headStream\":false,\"noStore\":false,\"warm\":false,\"earlySlot\":false,\"fastMs\":1e9,\"pipeline\":false,\"enh\":false};"
+ },
+ "ac4": {
+  "module": "spark.dls-v5-ac41.module.js",
+  "asset_dir": "rac4",
+  "init": ""
+ },
+ "od-opt": {
+  "module": "spark.od-opt.module.js",
+  "asset_dir": "native",
+  "init": "window.__optCfg={\"headStream\":true,\"noStore\":true,\"warm\":true,\"headBytes\":1048576};"
+ }
+}

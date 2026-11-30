@@ -1,0 +1,30 @@
+ac4-nopace - ac4: pairs 12 conditions 4
+auc_psnr             base_med    25.668 | cross-cond median   -0.083 CI[-0.181,0.084] worst-cond   -0.134 | cond better 1/4 | pairs better 5/12
+psnr_5000            base_med    28.526 | cross-cond median    0.024 CI[-0.066,0.055] worst-cond   -0.066 | cond better 2/4 | pairs better 7/12
+auc_psnr_5           base_med    23.713 | cross-cond median   -0.009 CI[-0.045,0.153] worst-cond   -0.033 | cond better 1/4 | pairs better 6/12
+min_psnr             base_med    17.644 | cross-cond median    0.000 CI[-2.787,0.000] worst-cond    0.000 | cond better 0/4 | pairs better 0/12
+psnr_1000            base_med    19.870 | cross-cond median    0.002 CI[-0.017,0.303] worst-cond    0.000 | cond better 2/4 | pairs better 7/12
+psnr_2000            base_med    20.975 | cross-cond median    0.132 CI[0.012,0.362] worst-cond    0.054 | cond better 4/4 | pairs better 10/12
+psnr_3000            base_med    22.185 | cross-cond median    0.073 CI[-0.092,0.221] worst-cond    0.000 | cond better 3/4 | pairs better 7/12
+psnr_10000           base_med    26.898 | cross-cond median    0.085 CI[-0.096,0.738] worst-cond    0.000 | cond better 4/4 | pairs better 9/12
+auc_ssim             base_med     0.663 | cross-cond median    0.001 CI[-0.004,0.004] worst-cond   -0.004 | cond better 2/4 | pairs better 7/12
+auc_lpips            base_med     0.368 | cross-cond median   -0.002 CI[-0.006,0.003] worst-cond    0.002 | cond better 2/4 | pairs better 7/12
+ssim_5000            base_med     0.792 | cross-cond median    0.001 CI[-0.001,0.002] worst-cond   -0.001 | cond better 2/4 | pairs better 6/12
+lpips_5000           base_med     0.238 | cross-cond median   -0.001 CI[-0.002,0.002] worst-cond    0.001 | cond better 3/4 | pairs better 7/12
+fv_ms                base_med   477.300 | cross-cond median    2.700 CI[-11.400,23.500] worst-cond   24.000 | cond better 2/4 | pairs better 6/12
+q5                   base_med 408457.500 | cross-cond median 20093.500 CI[-1159.125,46855.500] worst-cond  708.000 | cond better 4/4 | pairs better 10/12
+q10                  base_med 837191.000 | cross-cond median -8593.500 CI[-71458.000,23742.500] worst-cond -71458.000 | cond better 1/4 | pairs better 5/12
+dt_p95               base_med    21.222 | cross-cond median   -0.323 CI[-1.075,0.325] worst-cond    0.120 | cond better 2/4 | pairs better 8/12
+dt_p99               base_med    28.280 | cross-cond median   -0.706 CI[-2.372,1.264] worst-cond    0.384 | cond better 3/4 | pairs better 8/12
+dt_max               base_med   225.500 | cross-cond median    9.000 CI[-48.450,41.900] worst-cond   41.900 | cond better 1/4 | pairs better 4/12
+jank50               base_med     1.000 | cross-cond median    0.000 CI[0.000,0.000] worst-cond    0.000 | cond better 0/4 | pairs better 1/12
+mb_5s                base_med    11.721 | cross-cond median   -0.002 CI[-0.010,0.027] worst-cond   -0.009 | cond better 1/4 | pairs better 4/12
+mb_10s               base_med    24.213 | cross-cond median   -0.004 CI[-0.051,0.051] worst-cond   -0.007 | cond better 1/4 | pairs better 5/12
+aborted_bytes        base_med     0.000 | cross-cond median    0.000 CI[0.000,0.000] worst-cond    0.000 | cond better 0/4 | pairs better 0/12
+incomplete_mb_5000   base_med     1.849 | cross-cond median   -0.002 CI[-0.010,0.027] worst-cond    0.027 | cond better 3/4 | pairs better 8/12
+idle5_frac           base_med     0.062 | cross-cond median    0.000 CI[-0.002,0.001] worst-cond    0.000 | cond better 1/4 | pairs better 3/12
+per-condition median (auc_psnr, psnr_5000, fv_ms, min_psnr):
+   ('coit', 'orbit', 'H20') [0.08, 0.05, -11.4, 0.0, -0.01] n 3
+   ('cozy', 'orbit', 'H20') [-0.13, -0.0, -3.3, 0.0, 0.0] n 3
+   ('hobbiton', 'stop_go', 'H20') [-0.1, -0.07, 24.0, 0.0, 0.0] n 3
+   ('poland', 'burst_turn', 'H20') [-0.06, 0.05, 8.7, 0.0, -0.01] n 3

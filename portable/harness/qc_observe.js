@@ -1,0 +1,8 @@
+// Observation only (QC trials): range/decode/upload/residency/draw chain per chunk + partial-residency invariant.
+(() => { const obs = (window.__obs = { events: {}, idx: [], violations: 0, checked: 0, uploads: 0, upload_complete: 0, errors: [] }); let wrapped = false;
+  window.__sparkExpEvent = (e) => { obs.events[e.type] = (obs.events[e.type] || 0) + 1; if (e.type === "upload_complete") obs.upload_complete += 1; };
+  const tick = () => { const s = window.__spark; if (s && s.pager && !wrapped) { wrapped = true; const o = s.updateLodIndices; s.updateLodIndices = function (m, k) { const r = o.apply(this, arguments); try { const p = s.pager; const h = {};
+      const lods = p.acLods ? [...p.acLods.values()] : []; const st = {}; for (const l of lods) { if (l.partial) for (const [c, wm] of l.partial) { const P = l.pages.get(c); if (P) st[P.page] = (x) => x < wm; } if (l.status) for (const [c, P] of l.pages) { const s = l.status.get(c); st[P.page] = (x) => s[l.blockOf(c, x)] === 2; } }
+      for (const key of Object.keys(k)) { const { numSplats, indices } = k[key]; for (let i = 0; i < numSplats; i += 1) { const pg = indices[i] >>> 16; h[pg] = (h[pg] || 0) + 1; if (st[pg] !== undefined) { obs.checked += 1; if (!st[pg](indices[i] & 0xffff)) obs.violations += 1; } } }
+      const hc = {}; for (const pg of Object.keys(h)) { const sc = p.pageToSplatsChunk[pg]; hc[sc ? sc.chunk : "none" + pg] = h[pg]; } obs.idx.push([performance.now(), hc]); if (Object.keys(hc).some((z) => z.startsWith("none"))) obs.violations += 1; } catch (e) { obs.errors.push(String(e)); } return r; }; } requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); })();

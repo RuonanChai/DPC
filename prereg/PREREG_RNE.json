@@ -1,0 +1,11 @@
+{
+ "written": "2026-11-26T06:37:10.082902+08:00",
+ "design": "identical to RN4 (LAN, 7 arms) and RN3-COS (native 4 arms, sgss-res replaces the withdrawn v1) but over wired Ethernet; 168 + 96 trials",
+ "gate": "realnet/eth_preflight.sh <IF> must print ETH_PREFLIGHT_PASS; every trial records `ip route get` for LAN and COS and is marked ROUTE_MISMATCH (error) if either does not leave via DLS_IF",
+ "primary": "paired AUC-PSNR ac4 - od and ac4 - rac4-od on LAN_ETH; secondary FV, dt_p95, goodput; COS: native arms only (RAC4 not on COS)",
+ "sha": {
+  "run_real_v4.mjs": "5160fc00fda2eb624335c0a515fa00dcc672e5471e67de764c42ade2730f1b86",
+  "origins_v3.json": "df05da84f85af165b530c6a155e890922d6205ba0fbf9efefb92f187a64f6bf9",
+  "arms_v5.json": "402e6b212f15b1653bc8c57aedcd69f49fe1b50fb62ca12cc9cd4cbd417b23f3"
+ }
+}

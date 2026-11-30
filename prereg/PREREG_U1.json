@@ -1,0 +1,21 @@
+{
+ "written": "2026-11-25T15:22:51.904240+08:00",
+ "U1": "unified platform, identical harness/net/window/reference/statistics; 4 scenes x 4 traces x 10 arms x 2 reps, H20, 20 s captures; arms: native {od, strict K4, partial_idle K4, progs-adapt}, RAC4 asset with every AC feature off {rac4-od, rac4-strict, rac4-partial, rac4-progs-adapt}, DLS-AC 4.1 (ac4), AC4 original (ac4-orig)",
+ "separation": "asset gain = rac4-od - od; mechanism gain = ac4 - rac4-od; scheduler effects on same asset = rac4-strict/partial/progs-adapt - rac4-od; equivalence = ac4 - ac4-orig",
+ "fairness": [
+  "all share Spark's 3 fetchers",
+  "PRoGS/SGSS historical code reduces to manifest order (professors/progs_sgss_audit.py) and uses a separate prefetch pool: not reproduced; progs-adapt is our adaptation (opacity x area proxy, no training views); SGSS view-adaptive tiling needs a different representation: NOT ADAPTED"
+ ],
+ "N0": "u0: N0 regression mechanism (od, rac4-od, ac4, ac4-noprefix), exploration only",
+ "RN2": "COS/LAN Wi-Fi native arms {od, strict, partial}, 4 conditions x 3 reps x 2 paths; DLS-AC/RAC4-OD BLOCKED until RAC4 is deployed",
+ "primary": "paired AUC-PSNR 0.5-10 s and Q10 (FV window) and E2E_Q10; per-condition medians, condition bootstrap, all results kept",
+ "sha": {
+  "run_v3.mjs": "14cca675481e611aa4bb466cba7ebc4ca0c32f853ecb2976c17de40d22d0bc2f",
+  "page_v3.mjs": "5b0a5c0c98e3b013400b1a74882c60409f9bfe7c10a12c8c1349bb1c22f76032",
+  "arms_ext.json": "81889c49072dbe44d4cb7e271e8ae288af370cb257be390dd4b9d8e396d8cf78",
+  "fork/spark.rank-native.module.js": "729b67c7e1feb8d8acd3a94531bcb0c57bdf4f128ce599ce49408d40bd688caf",
+  "fork/spark.rank-rac4.module.js": "7820ec303b74ad0f68dc6db9f8434e8592cfb6755adbae33763f9f68a1abb0bd",
+  "fork/spark.dls-v5-ac41.module.js": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6",
+  "fork/spark.dls-v5-ac4.module.frozen-main.js": "c11d0ec7bcb5ae30b9dda924b4a36cba1f729579f3e99c06f8f478955177841c"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "epoch": "dls-v5-anytime-20261125",
+ "stage": "MAIN_H20",
+ "written": "2026-11-25T08:41:30.928957+08:00",
+ "frozen_mechanism": {
+  "ac4": "c11d0ec7bcb5ae30b9dda924b4a36cba1f729579f3e99c06f8f478955177841c",
+  "asset": "rac4"
+ },
+ "arms": {
+  "od": "frozen Spark, native RAD",
+  "ac4": "DLS-AC",
+  "od-ns": "OD + no-store ranges (removes Chrome same-URL cache conflict aborts)",
+  "strict": "frozen Spark Strict K=4",
+  "v3": "DLS-NEXT v3 LoD consensus (frozen SHA 8d8aafa9)",
+  "od16k-ns": "OD + no-store on lossless 16k-splat chunks (strong fine-granularity baseline)"
+ },
+ "design": "4 scenes x 4 traces x H20; reps 1-3 all six arms, reps 4-5 od+ac4; arm order randomized per (condition,rep) with seed 20261125; condition order randomized per rep",
+ "primary": "AUC-PSNR 0.5-10 s paired delta ac4-od; per-condition median over 5 reps; cross-condition median with condition-cluster bootstrap CI (pairs.py, seed 20261125)",
+ "gate": "cross-condition median >+0.5 dB and CI low >0; conditions>=0 in >=14/16",
+ "secondary": [
+  "psnr_5000",
+  "fv",
+  "min_psnr",
+  "ssim/lpips AUC",
+  "q5/q10/t1m",
+  "dt p50/p95/p99, jank50",
+  "wire bytes",
+  "vs each strong baseline (same statistics, reps 1-3)"
+ ],
+ "held_out": {
+  "scenes": [
+   "hobbiton",
+   "poland"
+  ],
+  "traces": [
+   "stop_go",
+   "burst_turn"
+  ],
+  "note": "no tuning used these; reported separately from dev scenes"
+ },
+ "trials": 352,
+ "invalid_rule": "no reruns except harness error (DONE.error); every attempt kept",
+ "sha": {
+  "run.mjs": "b6b943f0b30e075234de51dcd54c076e3bcebfe27ba0d5094b77a5ff158e2259",
+  "server.mjs": "a1140dff70fe0b498ae46fe876c41f8e0b31d32d851d61ba7e18b84de94fdd3b",
+  "page.mjs": "6c128f4f7034807549bad77e34950ab76685417d5e21075378a7f85b14cafadb",
+  "traces.mjs": "b0dcc1c6cd19e33eb050150c9da17c3fe6d7926f9b70fe2fc8cdaa17483337b9",
+  "arms.json": "e9760d39de64773807362c11264da3ec3f300843209a7dbc4807e64ab06add4b",
+  "nets.json": "14e5b54254fdff3b70bd7d6d96885b688f1798e6757ca15baf0a81d8ebb64e1b",
+  "score.py": "a9d27020a248538246e2fbf07e42fd7ff27e74b76b9c7419fb527072e63f6fd3"
+ }
+}

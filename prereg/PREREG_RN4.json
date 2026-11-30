@@ -1,0 +1,12 @@
+{
+ "written": "2026-11-26T05:12:18.115087+08:00",
+ "why": "RN3-LAN overlapped for its whole length with an offline single-core job I started (ERROR_LEDGER entry written before RN3 was scored); RN4 is a clean repeat with the same design",
+ "deviation": "sgss arm = sgss-res (the stronger of the two dependency-closed variants on U2b AUC; v1 excluded); scenes/traces identical to RN3 LAN; different RNG",
+ "primary": "paired AUC-PSNR ac4 - od, ac4 - rac4-od, ac4 - each baseline, per-condition medians and condition bootstrap; RN3 is kept and reported as CONTAMINATED; RN3 and RN4 are not pooled; no exclusion by outcome; load failures (no first visible) reported by arm",
+ "rule": "no CPU-heavy work on this host while RN4 runs",
+ "sha": {
+  "run_real_v3.mjs": "edaa2b0ecf792a16fe64c6240467c65b226ff9cfa7ed6011a460d485ca87c51b",
+  "arms_v5.json": "402e6b212f15b1653bc8c57aedcd69f49fe1b50fb62ca12cc9cd4cbd417b23f3",
+  "origins_v2.json": "bc2532e7e8299114f56c7e71f5794f733198f7c82199d41749be32f6b799046d"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "epoch": "dls-v5-anytime-20261125",
+ "stage": "SMOKE2",
+ "written": "2026-11-25T08:24:26.026649+08:00",
+ "mechanism": "DLS-AC (AC4): anytime chunks = layered prefix-decodable blocks + LoD-consistent partial residency + display-ack-clocked commits + one-RTT header+root stream + no-store ranges + RTT-shadow warm-up",
+ "iterations": "H-AC: AC1 (smoke1), AC2 (paced commits), AC4 adds H-LB layering. H-VS (AC3, AC3 link fix, AC3c) 3 iterations used, mixed, not adopted.",
+ "disclosure": "dev diagnostics diag2-diag6 on the same four conditions were seen; AC4 rebuilt afterwards only to add the ablation flag __acCfg.prefix (default unchanged).",
+ "conditions": [
+  "cozy orbit",
+  "cozy random_walk",
+  "coit orbit",
+  "coit random_walk"
+ ],
+ "reps": 3,
+ "trials": 24,
+ "primary": "AUC-PSNR 0.5-10 s, per-condition median paired delta, cross-condition median",
+ "gate": {
+  "primary": ">+0.5 dB",
+  "conditions_nonneg": ">=3/4",
+  "psnr5s_cross_median": ">=0",
+  "fv": "lower in all",
+  "dt_p99_cross_median_delta": "<=+5 ms"
+ },
+ "sha": {
+  "ac4": "c11d0ec7bcb5ae30b9dda924b4a36cba1f729579f3e99c06f8f478955177841c",
+  "rac4": {
+   "cozy": "f004e1c7ab935ffe3d065ecfc691b3ef017d001bc5d814f2f6ae6809efab08ef",
+   "coit": "b8cd56e036b26b97926951eb250399e8f5e5afa8fbb1e4af789d06697eb19eba"
+  },
+  "run.mjs": "b6b943f0b30e075234de51dcd54c076e3bcebfe27ba0d5094b77a5ff158e2259",
+  "server.mjs": "a1140dff70fe0b498ae46fe876c41f8e0b31d32d851d61ba7e18b84de94fdd3b",
+  "page.mjs": "6c128f4f7034807549bad77e34950ab76685417d5e21075378a7f85b14cafadb",
+  "traces.mjs": "b0dcc1c6cd19e33eb050150c9da17c3fe6d7926f9b70fe2fc8cdaa17483337b9",
+  "arms.json": "e9760d39de64773807362c11264da3ec3f300843209a7dbc4807e64ab06add4b",
+  "nets.json": "14e5b54254fdff3b70bd7d6d96885b688f1798e6757ca15baf0a81d8ebb64e1b",
+  "score.py": "a9d27020a248538246e2fbf07e42fd7ff27e74b76b9c7419fb527072e63f6fd3"
+ }
+}

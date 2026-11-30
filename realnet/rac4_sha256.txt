@@ -1,0 +1,4 @@
+b8cd56e036b26b97926951eb250399e8f5e5afa8fbb1e4af789d06697eb19eba  assets/rac4/coit-40m-sh1-lod.rad
+f004e1c7ab935ffe3d065ecfc691b3ef017d001bc5d814f2f6ae6809efab08ef  assets/rac4/cozy-spaceship_2-lod.rad
+76b33db9595178d38369baf04a45f4dac8cdfe240ff515963d41bde3a66191dd  assets/rac4/poland-lod.rad
+1eb0720c200c95ccbafeec0a8a7f63c1686736b27d3d2752c9c48947d09a866f  assets/rac4/tijerin_w6_hobbiton-lod.rad

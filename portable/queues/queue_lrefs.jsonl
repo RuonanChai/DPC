@@ -1,0 +1,4 @@
+{"id": "ref-a-cozy-orbit", "arm": "od", "scene": "cozy", "trace": "orbit", "net": "N0", "mode": "ref"}
+{"id": "ref-a-cozy-stop_go", "arm": "od", "scene": "cozy", "trace": "stop_go", "net": "N0", "mode": "ref"}
+{"id": "ref-c-coit-orbit", "arm": "od", "scene": "coit", "trace": "orbit", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-coit-stop_go", "arm": "od", "scene": "coit", "trace": "stop_go", "net": "N0", "mode": "ref", "max_pages": 512}

@@ -1,0 +1,8 @@
+{
+ "playwright_package_json": "D:\\path\\to\\spark-main\\package.json",
+ "frozen_module": "D:\\path\\to\\spark-main\\dist\\spark.module.js",
+ "three_dir": "D:\\path\\to\\spark-main\\node_modules\\three\\build",
+ "assets_native": "D:\\path\\to\\models",
+ "assets_rac4": "D:\\path\\to\\models\\rac4",
+ "cos_base": "https://CLOUD-BUCKET.example.com"
+}

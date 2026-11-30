@@ -1,0 +1,16 @@
+{
+ "written": "2026-11-25T13:40:26.155182+08:00",
+ "B1": "which early bytes matter: page ablation of every drawn page (and every Strict lookahead page) at the 5 s frame, OD/Strict/AC4.1, 4 scenes x 3 traces x 2 reps; endpoint: share of drawn splats and of delivered bytes on pages whose removal changes PSNR by >=0.05 dB (frozen), pixel-change share >1 grey",
+ "B2": ">=20 s capture for Q10/T1M (4x4 conditions x 4 arms x 2 reps)",
+ "B3": "sub-block size sensitivity 2048/4096/8192/16384 (AC4.1), 4 conditions x 3 reps; no size will be adopted from this sweep (4096 stays frozen)",
+ "RN": "real-network OD baseline only (od, od-ns), COS/Wi-Fi and LAN/Wi-Fi, no shaping; DLS-AC arm BLOCKED because the repacked assets are not on either origin and upload/placement is not authorised",
+ "sha": {
+  "run_v2.mjs": "faa8d5fdccd3396a656feba9b1975d0f5c0acb8fe69bb3df9dc4d8b357c21113",
+  "run_real.mjs": "137b36a553778024b34b4640ac8bce0dbfc67b73bff5db1eedf087fb05cccabb",
+  "page_v2.mjs": "bae20b61968b8918ddeaaee1c3d9a55918c156a9616b5e5980af09cf19a487f0",
+  "traces_v2.mjs": "f5524dc0ca34ce79f9d6164347f0d60cf3c6e610f714acac88b13ca3181ccd5c",
+  "arms_ext.json": "4dc78c8b9ddc52e7da626d6ead6d7163dbb44cf33534623a8755da122acf7d51",
+  "origins.json": "5c8fc1bb8b2e07efaf95afe927befb43602d28ab4d03dd581a956806bf8d777b"
+ },
+ "ac41": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6"
+}

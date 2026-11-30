@@ -1,0 +1,74 @@
+{
+ "id": "PREREG_LAPTOP",
+ "written": "2026-11-27T13:29:46.255395+08:00",
+ "status": "written before any laptop trial; approved by the author (chat, 2026-11-27)",
+ "purpose": "Second client class for DPC (answer the single-client limitation) and test of the model prediction that a client with higher processing capacity extends the DPC gain to higher bandwidth. Results are reported separately; never pooled or paired with the Jetson Thor campaigns.",
+ "client": "Windows laptop, NVIDIA RTX 4070 Laptop GPU, Chrome (channel chrome; version recorded per trial), ANGLE D3D11, 1280x720, fresh profile per trial",
+ "frozen": {
+  "fork/spark.frozen.module.js": "5e273c4ef22fea45e91b289d1afd989b25ed61efee96623c0be7f0ea32fd4515",
+  "fork/spark.dls-v5-ac41.module.js": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6",
+  "fork/spark.od-opt.module.js": "f3bbbe3ae49130a85e394ac35ce7bfd03fbcc3a5fa318c746f68fa469e44b88a",
+  "harness/run_laptop.mjs": "f7d018719aff06aa946f9033dd52f546cd8f048750a773bb6c8265d5bd11dc7f",
+  "harness/server_dyn.mjs": "d2cf94ce27c4de045706ca5ecc4232e0a8cd4d08eaf358c422a7b483b0e9243c",
+  "harness/page_v4.mjs": "58f31f0299e5c3252dec9b1420789bbfa494a92fcb7648965105d8a4266b066c",
+  "harness/traces_v3.mjs": "5fff6a5b4391c1cad71ad1f3f3c2b0b3ae8dfc32fa18db9322c746ccec001550",
+  "harness/nets_v5.json": "a4c4fff2f8473d30703a3bb7e694d286b555b17d9e37d9cfb4d2f6f195e01631",
+  "harness/arms_laptop.json": "b3135274e6114bf022f6cf3ea0d3e298c11aedcc1224839d9735a428d82ea8a9",
+  "three/three.module.js": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+  "three/three.core.js": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
+  "analysis/score_portable.py": "71decd5e0a147a3ecb1e3ce23be6cf90989b375adbd4e0bf7a0e48298e979661",
+  "analysis/pairs_portable.py": "b2c9ebb9a97147b33693888de36a96162e563af27f92923a9c31257277937feb",
+  "assets_sha256": {
+   "native/cozy-spaceship_2-lod.rad": "713c58cdf53d1cf89ed9795bfdb75ef8945972f55feafdfd9876b75582e2d7cc",
+   "rac4/cozy-spaceship_2-lod.rad": "f004e1c7ab935ffe3d065ecfc691b3ef017d001bc5d814f2f6ae6809efab08ef",
+   "native/coit-40m-sh1-lod.rad": "3909e7f3eb897ba8197775e9ae7041115b860ad773c5d975cdb5befd3cdaa738",
+   "rac4/coit-40m-sh1-lod.rad": "b8cd56e036b26b97926951eb250399e8f5e5afa8fbb1e4af789d06697eb19eba"
+  }
+ },
+ "arms": {
+  "od": "Spark-OD, frozen renderer, original asset",
+  "rac4-od-noenh": "PD-OD, same-asset control",
+  "ac4": "DPC",
+  "od-opt": "OD-Opt (H20 only)"
+ },
+ "design": {
+  "nets": {
+   "H20": "150 ms / 20 Mb/s (user-space shaper, as on Thor)",
+   "B80": "80 ms / 80 Mb/s"
+  },
+  "scenes": [
+   "cozy",
+   "coit"
+  ],
+  "traces": [
+   "orbit",
+   "stop_go"
+  ],
+  "reps": 3,
+  "main_trials": 84,
+  "canary_trials": 8,
+  "references": 4,
+  "optional_cos_trials": 12,
+  "order": "per repetition, 8 (scene, trace, net) blocks in seeded random order (seed 20261127); arms of one block consecutive in seeded random order"
+ },
+ "references": "rendered on the laptop with the frozen native renderer in reference mode: ref-a for cozy (default pages), ref-c for coit (512 pages), as on Thor",
+ "endpoints": {
+  "primary": "time-averaged PSNR [0.5,10] s, DPC \u2212 OD at H20 (8 conditions, 3 reps), condition-median with condition bootstrap",
+  "secondary": [
+   "DPC \u2212 PD-OD at H20",
+   "DPC \u2212 OD-Opt at H20",
+   "DPC \u2212 OD at B80 (model prediction: positive, i.e. the reversal point lies above 80 Mb/s on this client)",
+   "frame-interval p95 and FV per arm"
+  ],
+  "statistics": "analysis/pairs_portable.py (identical estimator to Thor), no pooling with Thor"
+ },
+ "canary_gates": "all 8 canary trials: no harness error, module SHA equals frozen SHA, renderer string contains NVIDIA, first visible reached, server-side max concurrency <= 3 excluding aborted requests, od-opt head request = 1 MiB single request; canary image metrics are not inspected",
+ "validity": "score_portable.py valid==True (same rule as Thor); invalid trials recorded, a whole block may be re-run once; no extra repetitions",
+ "stop": "stop after the main queue (and the optional COS queue only if the main queue finished cleanly within the session); no added trials based on results",
+ "optional_cos": "cloud object store over the laptop Wi-Fi with per-tab browser throttling 20 Mb/s and +100 ms, scenes cozy and coit, stop_go, 2 reps, arms od, PD-OD, DPC (as Thor RLC); descriptive only",
+ "frozen_locations": {
+  "fork/spark.frozen.module.js": "laptop copy D:\\path\\to\\spark-main\\dist\\spark.module.js (identical SHA, verified from Thor 2026-11-27)",
+  "three/*": "laptop copy D:\\path\\to\\spark-main\\node_modules\\three\\build (identical SHA)",
+  "assets": "D:\\path\\to\\models and models\\rac4 (served read-only by the HMD service; present, verified by Range request)"
+ }
+}

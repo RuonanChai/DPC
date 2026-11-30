@@ -1,0 +1,366 @@
+== S1 network abstraction check (MEASURED vs config) ==
+ TTFB reused socket / R : median 1.006 IQR [1.004 1.008]
+ TTFB new socket / 2R   : median 1.003 IQR [1.002 1.004]
+ per-flow rate x mean bodies / B (processor sharing): median 0.991 IQR [0.969 1.009] n=1212
+
+== S2 granularity wait W_intra = S_commit * n_body / (2B)  (no fitted parameter) ==
+ trials 468  log-log slope 0.973  R^2 0.995  median meas/pred 0.994  IQR [0.98 1.01]
+                          unit_bytes_med  n_body_mean  Wi_pred  W_intra_ms
+batch net  arm                                                            
+b2    H20  od                  1371272.0          2.1    587.9       589.0
+           od16k-ns             347078.0          2.1    139.4       144.3
+           strict              1372274.0          2.1    588.5       590.3
+b4    H5   ac4                   73811.5          2.6    153.7       159.6
+           od                  1425686.0          2.2   2567.2      2175.9
+           strict              1419228.0          2.3   2566.1      2116.6
+bw    B30  ac4                   69256.0          2.6     24.3        23.8
+           od                  1532598.0          2.3    471.9       463.4
+           rac4-od-noenh       1108484.0          2.2    328.5       322.1
+      B50  ac4                   65515.0          2.5     13.0        13.2
+           od                  1476722.0          1.9    232.0       230.4
+           rac4-od-noenh       1062692.0          1.8    155.4       154.6
+      B80  ac4                   64474.0          2.2      7.1         7.3
+           od                  1432408.0          1.7    121.3       121.3
+           rac4-od-noenh       1040984.0          1.7     91.4        90.2
+iv    IVM  ac4                   72016.5          2.7     78.9        79.9
+           od                  1403020.0          2.5   1385.3      1383.7
+           rac4-od             1158794.0          2.5   1165.0      1148.3
+           strict              1403456.0          2.5   1390.4      1396.0
+u1b   H20  ac4                   71421.0          2.6     36.7        36.6
+           od                  1371592.0          2.1    588.8       592.5
+           rac4-od             1144508.0          2.1    485.0       490.8
+           rac4-od-noenh       1143748.0          2.1    478.8       475.2
+u3    WANS ac4                   69030.5          2.5     13.8        13.7
+           ac4-orig              70023.5          2.5     13.8        13.8
+           od                  1351970.0          1.9    205.1       202.9
+ N0 (unshaped): measured W_intra median by arm: {'ac4': 0.26, 'ac4-noprefix': 5.58, 'ac4-orig': 0.28, 'od': 29.16, 'rac4-od': 1.38} (model: -> 0 as B -> inf)
+
+== S3 per-chunk latency: L = R(1+new_socket) + S_unit/b + c_class ; c fitted on u1b (H20) only ==
+ --- rate variant: cfg (b = B/n_bodies(during transfer): config + measured concurrency)
+ first sub-block (prefix arms): c_fit(u1b)=16.7 ms [FITTED]; test chunks=11480 median|err|=11 ms  median err=1 ms  R^2=0.921
+    B30   n=  208 meas med     146  pred med     147  med|err|      7
+    B50   n=  342 meas med     123  pred med     125  med|err|      8
+    B80   n=  541 meas med     124  pred med     112  med|err|     14
+    H20   n= 5805 meas med     247  pred med     246  med|err|     10
+    H5    n=  192 meas med     518  pred med     519  med|err|     11
+    IVM   n=  249 meas med     288  pred med     286  med|err|      7
+    IVV   n=  393 meas med     249  pred med     246  med|err|     37
+    VAR   n=  764 meas med     147  pred med     175  med|err|     33
+    WANS  n= 2986 meas med     130  pred med     126  med|err|     10
+ whole chunk, prefix arms (last sub-block): c_fit(u1b)=-16.9 ms [FITTED]; test chunks=10340 median|err|=23 ms  median err=6 ms  R^2=0.960
+    B30   n=  192 meas med     866  pred med     870  med|err|     17
+    B50   n=  327 meas med     520  pred med     509  med|err|     22
+    B80   n=  535 meas med     329  pred med     306  med|err|     29
+    H20   n= 5107 meas med    1368  pred med    1396  med|err|     15
+    H5    n=  120 meas med    5422  pred med    5426  med|err|     19
+    IVM   n=  198 meas med    2710  pred med    2720  med|err|     16
+    IVV   n=  331 meas med    1765  pred med    1851  med|err|    320
+    VAR   n=  664 meas med    1567  pred med    1604  med|err|    239
+    WANS  n= 2866 meas med     544  pred med     530  med|err|     26
+ whole chunk, staged RAC4 arms: c_fit(u1b)=-16.8 ms [FITTED]; test chunks=1579 median|err|=30 ms  median err=19 ms  R^2=0.938
+    B30   n=  182 meas med     803  pred med     801  med|err|     19
+    B50   n=  307 meas med     453  pred med     431  med|err|     24
+    B80   n=  394 meas med     324  pred med     290  med|err|     31
+    H20   n=  220 meas med    1393  pred med    1389  med|err|     19
+    IVM   n=  172 meas med    2690  pred med    2742  med|err|     23
+    IVV   n=  304 meas med    1702  pred med    1764  med|err|    388
+ whole chunk, native arms: c_fit(u1b)=290.1 ms [FITTED]; test chunks=4478 median|err|=204 ms  median err=-92 ms  R^2=0.725
+    B30   n=  107 meas med    1659  pred med    1319  med|err|    226
+    B50   n=  167 meas med    1477  pred med     837  med|err|    514
+    B80   n=  228 meas med    1545  pred med     661  med|err|    869
+    H20   n= 2456 meas med     754  pred med     815  med|err|    173
+    H5    n=   30 meas med    5730  pred med    6590  med|err|    847
+    IVM   n=  252 meas med    3448  pred med    3555  med|err|    186
+    IVV   n=  435 meas med    2435  pred med    2398  med|err|    316
+    VAR   n=  322 meas med    2248  pred med    2185  med|err|    397
+    WANS  n=  481 meas med    1401  pred med     859  med|err|    521
+ --- rate variant: meas (b = measured rate of this transfer (tests only the client-side offset))
+ first sub-block (prefix arms): c_fit(u1b)=19.7 ms [FITTED]; test chunks=11480 median|err|=12 ms  median err=1 ms  R^2=0.913
+    B30   n=  208 meas med     146  pred med     148  med|err|      8
+    B50   n=  342 meas med     123  pred med     126  med|err|      8
+    B80   n=  541 meas med     124  pred med     113  med|err|     13
+    H20   n= 5805 meas med     247  pred med     246  med|err|     12
+    H5    n=  192 meas med     518  pred med     514  med|err|     12
+    IVM   n=  249 meas med     288  pred med     284  med|err|      7
+    IVV   n=  393 meas med     249  pred med     247  med|err|     41
+    VAR   n=  764 meas med     147  pred med     170  med|err|     29
+    WANS  n= 2986 meas med     130  pred med     127  med|err|     10
+ whole chunk, prefix arms (last sub-block): c_fit(u1b)=20.3 ms [FITTED]; test chunks=10340 median|err|=7 ms  median err=2 ms  R^2=1.000
+    B30   n=  192 meas med     866  pred med     868  med|err|      7
+    B50   n=  327 meas med     520  pred med     516  med|err|      8
+    B80   n=  535 meas med     329  pred med     323  med|err|     11
+    H20   n= 5107 meas med    1368  pred med    1367  med|err|      6
+    H5    n=  120 meas med    5422  pred med    5422  med|err|      7
+    IVM   n=  198 meas med    2710  pred med    2713  med|err|      6
+    IVV   n=  331 meas med    1765  pred med    1770  med|err|      5
+    VAR   n=  664 meas med    1567  pred med    1570  med|err|      6
+    WANS  n= 2866 meas med     544  pred med     536  med|err|      9
+ whole chunk, staged RAC4 arms: c_fit(u1b)=34.0 ms [FITTED]; test chunks=1579 median|err|=7 ms  median err=-2 ms  R^2=1.000
+    B30   n=  182 meas med     803  pred med     808  med|err|     10
+    B50   n=  307 meas med     453  pred med     462  med|err|      8
+    B80   n=  394 meas med     324  pred med     325  med|err|      8
+    H20   n=  220 meas med    1393  pred med    1388  med|err|      8
+    IVM   n=  172 meas med    2690  pred med    2691  med|err|      7
+    IVV   n=  304 meas med    1702  pred med    1698  med|err|      6
+ whole chunk, native arms: c_fit(u1b)=350.9 ms [FITTED]; test chunks=4478 median|err|=195 ms  median err=-99 ms  R^2=0.772
+    B30   n=  107 meas med    1659  pred med    1347  med|err|    221
+    B50   n=  167 meas med    1477  pred med     882  med|err|    482
+    B80   n=  228 meas med    1545  pred med     701  med|err|    835
+    H20   n= 2456 meas med     754  pred med     848  med|err|    187
+    H5    n=   30 meas med    5730  pred med    5966  med|err|    227
+    IVM   n=  252 meas med    3448  pred med    3537  med|err|    171
+    IVV   n=  435 meas med    2435  pred med    2387  med|err|    140
+    VAR   n=  322 meas med    2248  pred med    2270  med|err|    159
+    WANS  n=  481 meas med    1401  pred med     887  med|err|    481
+ ratio median L_first(prefix) / median L_whole(native OD), measured vs predicted, by net:
+    H5    meas 0.090  pred 0.079  (n 192/18)
+    H20   meas 0.130  pred 0.137  (n 4231/810)
+    VAR   meas 0.065  pred 0.080  (n 764/159)
+    IVM   meas 0.084  pred 0.081  (n 249/126)
+    IVV   meas 0.102  pred 0.104  (n 393/217)
+    B30   meas 0.088  pred 0.112  (n 208/107)
+    B50   meas 0.084  pred 0.149  (n 342/167)
+    B80   meas 0.080  pred 0.169  (n 541/228)
+    WANS  meas 0.093  pred 0.146  (n 2216/481)
+ N0 (model without queue term fails): median L_first-commit by arm (ms): {'ac4': 3288.0, 'ac4-noprefix': 3304.0, 'ac4-orig': 3800.0, 'od': 3004.0, 'rac4-od': 138.0}
+
+== S4 closed-loop link utilisation: exact MVA, N=3 slots, PS link demand D=S/B, delay Z=(R(1+nu)+H)(1+a) ==
+ slot hold after last byte H [MEASURED at H20, reused elsewhere]: native 63.6 ms, fine16k 30.2 ms, staged RAC4 35.6 ms, prefix arms 0 (early slot release)
+ trials 1212  median err 0.006  median|err| 0.017  Spearman(pred,meas) 0.263
+                           D        Z  U_pred  util_3_10  slots_free_mean
+net  arm                                                                 
+B30  ac4             279.167   86.410   0.996      1.000            0.057
+     od              394.804  261.531   0.971      0.998            0.376
+     rac4-od-noenh   283.570  219.499   0.964      1.000            0.270
+B50  ac4             163.516   84.078   0.986      0.980            0.105
+     od              229.030  267.887   0.907      0.982            0.465
+     rac4-od-noenh   165.109  221.506   0.892      0.969            0.348
+B80  ac4             100.111   82.583   0.958      0.950            0.175
+     od              141.428  259.802   0.805      0.881            0.638
+     rac4-od-noenh   102.667  217.832   0.777      0.763            0.545
+H20  ac2             551.726  172.500   0.996      1.000            0.041
+     ac4             446.384  168.750   0.994      1.000            0.047
+     ac4-cache       454.286  312.522   0.973      1.000            0.065
+     ac4-lateslot    453.139  168.750   0.994      1.000            0.070
+     ac4-nohead      455.850  169.565   0.994      0.975            0.091
+     ac4-nopace      452.850  168.750   0.994      1.000            0.046
+     ac4-noprefix    454.899  204.376   0.990      0.996            0.142
+     ac4-nowarm      453.139  168.750   0.994      1.000            0.054
+     ac4-s16384      440.227  168.750   0.994      0.996            0.055
+     ac4-s2048       452.394  168.750   0.994      1.000            0.045
+     ac4-s8192       443.270  168.750   0.994      1.000            0.050
+     od              546.440  413.307   0.967      1.000            0.425
+     od-ns           547.651  237.302   0.991      1.000            0.352
+     od16k-ns        138.680  187.647   0.888      0.889            0.367
+     rac4-od         456.010  336.523   0.966      0.994            0.339
+     rac4-od-noenh   455.797  372.189   0.960      1.000            0.345
+     strict          547.525  415.617   0.967      1.000            0.398
+     v3              546.440  411.867   0.967      1.000            0.425
+H5   ac4            1860.128  275.000   1.000      1.000            0.255
+     od             2245.069  506.030   0.998      0.959            0.699
+     od16k-ns        575.021  206.114   0.995      1.000            0.417
+     strict         2234.979  459.746   0.999      0.966            0.680
+IVM  ac4             915.344  122.253   1.000      1.000            0.113
+     od             1103.794  310.717   0.997      1.000            0.416
+     rac4-od         921.965  267.453   0.997      1.000            0.324
+     strict         1106.578  310.717   0.997      1.000            0.405
+WANS ac4             172.444   84.211   0.988      0.983            0.100
+     ac4-orig        175.117   84.211   0.989      0.993            0.111
+     od              214.902  262.486   0.907      0.998            0.468
+     od16k-ns         54.728  111.987   0.783      0.750            0.596
+  od16k-ns vs od nets/H5: util pred 0.995 vs 0.998 (ratio 0.997); meas 1.000 vs 0.959 (ratio 1.043)
+  od16k-ns vs od nets/H20: util pred 0.887 vs 0.965 (ratio 0.919); meas 0.904 vs 1.000 (ratio 0.904)
+  od16k-ns vs od main/H20: util pred 0.888 vs 0.967 (ratio 0.918); meas 0.882 vs 1.000 (ratio 0.882)
+  od16k-ns vs od b2/H20: util pred 0.888 vs 0.966 (ratio 0.919); meas 0.892 vs 1.000 (ratio 0.892)
+  od16k-ns vs od nets/WANS: util pred 0.783 vs 0.907 (ratio 0.863); meas 0.750 vs 0.998 (ratio 0.752)
+
+== S5 client capacity mu (committed rate on N0, 1-5 s) and load factor rho = goodput/mu ==
+ [MEASURED, N0]
+              mu_MBs  mu_Ms
+arm                        
+ac4            6.566  0.379
+ac4-noprefix   7.226  0.418
+ac4-orig       6.612  0.391
+od            14.053  0.664
+rac4-od        8.352  0.492
+   ac4: mu = 53 Mbps of committed bytes; 95% CI (47.0, 57.0)
+   ac4-noprefix: mu = 58 Mbps of committed bytes; 95% CI (52.0, 60.0)
+   ac4-orig: mu = 53 Mbps of committed bytes; 95% CI (49.0, 56.0)
+   od: mu = 112 Mbps of committed bytes; 95% CI (83.0, 160.0)
+   rac4-od: mu = 67 Mbps of committed bytes; 95% CI (55.0, 73.0)
+                    goodput_mbps_3_10   rho  W_proc_ms  stranded_mb_2000  stranded_mb_5000  backlog_growth_mb  dt_p95
+net  arm                                                                                                             
+B30  ac4                        30.00  0.57     752.44              1.26              3.55               2.27   25.30
+     od                         29.93  0.27     582.23              2.50              3.23               0.77   21.50
+     rac4-od-noenh              30.00  0.45     746.74              1.82              4.04               2.28   26.66
+B50  ac4                        49.00  0.93    1221.41              2.28              9.31               6.97   32.86
+     od                         49.08  0.44     818.34              3.22              5.87               2.80   24.97
+     rac4-od-noenh              48.44  0.73    1106.68              2.31              7.78               6.09   33.99
+B80  ac4                        76.04  1.45    1696.07              5.65             17.27               9.76   40.35
+     od                         70.44  0.63    1122.42              4.24             11.49               6.57   29.36
+     rac4-od-noenh              61.06  0.91    1322.74              3.00             10.35               6.99   36.77
+H20  ac4                        20.00  0.38     561.52              0.55              1.18               0.60   22.53
+     od                         20.00  0.18     351.06              1.13              2.51               1.70   21.19
+     rac4-od                    19.88  0.30     419.14              1.33              1.90               0.58   24.39
+     rac4-od-noenh              20.00  0.30     434.95              0.40              1.86               1.42   25.03
+     strict                     20.00  0.18     298.59              1.26              2.03               0.64   21.20
+H5   ac4                         5.00  0.10     311.63              0.38              0.19              -0.19   18.38
+     od                          4.79  0.04     169.37              0.91              0.98               0.17   17.50
+     strict                      4.83  0.04     175.44              0.91              1.01               0.20   17.50
+IVM  ac4                        10.00  0.19     309.82              0.30              0.49               0.19   20.24
+     od                         10.00  0.09     226.46              0.23              2.54               2.28   18.84
+     rac4-od                    10.00  0.15     185.32              0.16              1.40               1.24   20.00
+     strict                     10.00  0.09     208.91              0.29              2.63               2.30   18.89
+WANS ac4                        49.05  0.93    1193.93              2.92              7.94               5.25   31.09
+     ac4-orig                   49.67  0.95    1158.42              2.70              6.90               4.03   30.89
+     od                         49.95  0.44     923.80              2.65              5.77               3.23   24.99
+  prefix: Spearman(rho, W_proc) = 0.910  Spearman(rho, dt_p95) = 0.924  n=120
+  native: Spearman(rho, W_proc) = 0.740  Spearman(rho, dt_p95) = 0.853  n=210
+  staged: Spearman(rho, W_proc) = 0.705  Spearman(rho, dt_p95) = 0.799  n=106
+  NOTE: stranded bytes include partially received in-flight units (~n*S/2), so they rise with B in every regime; they are not a clean backlog signal.
+  predicted client-bound threshold B* ~ mu: AC4.1 53 Mbps, RAC4 staged 67 Mbps, native OD 112 Mbps (lower bounds: N0 also loads the CPU with 200 Mbps of network I/O) [INFERRED]
+
+== S6 per-sub-block decode latency c(S)=c0+c1*S (b3, H20, 4 sub-block sizes) ==
+ c0 = 13.33 ms [FITTED; 95% CI [11.79 14.93]], c1 = 1.350 us/splat [CI [1.193 1.538]]
+ per-S medians (ms): {2048: 12.38, 4096: 20.37, 8192: 28.26, 16384: 33.23} ; fixed share at 4096 = 0.71
+ native whole-chunk parse (65,536 splats) median 48.0 ms = 0.73 us/splat; RAC4 4096 sub-block: 4.60 us/splat (decode latency, includes worker messaging; not throughput: workers run in parallel)
+ NOTE: decode_ms is a latency (post->result) and may include worker queueing; c0 is therefore an upper bound on the pure fixed cost. Main-thread upload/LoD-mask cost per commit is NOT decomposed (unknown).
+
+== S7 serial start-up chain: time of first child-chunk request (header -> root -> exposure) ==
+ client exposure cost c_start [FITTED on u1b]: {'head': 55.1, 'native': 256.8, 'nohead': 212.9}
+ test trials 1084: median|err| 49 ms, median err 7 ms, Spearman 0.950
+                      pred  t_first_child_req
+net  arm                                     
+B30  ac4             239.0              415.0
+     od              926.0             1058.0
+     rac4-od-noenh   773.0              765.0
+B50  ac4             230.0              481.0
+     od              755.0              872.0
+     rac4-od-noenh   645.0              658.0
+B80  ac4             224.0              415.0
+     od              658.0              782.0
+     rac4-od-noenh   573.0              640.0
+H20  ac2             395.0              418.0
+     ac4             393.0              410.0
+     ac4-cache       395.0              441.0
+     ac4-lateslot    395.0              412.0
+     ac4-nohead      703.0              613.0
+     ac4-nopace      395.0              408.0
+     ac4-noprefix   1148.0              925.0
+     ac4-nowarm      395.0              515.0
+     ac4-s16384      393.0              509.0
+     ac4-s2048       393.0              403.0
+     ac4-s8192       393.0              431.0
+     od             1362.0             1382.0
+     od-ns          1362.0             1398.0
+     od16k-ns       1056.0             1138.0
+     strict         1362.0             1302.0
+     v3             1362.0             1383.0
+H5   ac4             514.0              559.0
+     od             3227.0             3222.0
+     od16k-ns       1653.0             2015.0
+     strict         3227.0             3174.0
+IVM  ac4             335.0              384.0
+     od             1829.0             1828.0
+     rac4-od        1483.0             1469.0
+     strict         1829.0             1781.0
+WANS ac4             231.0              417.0
+     ac4-orig        232.0              453.0
+     od              759.0              859.0
+     od16k-ns        656.0              762.0
+ LoD nodes exposable after s serial stages (ASSET_DEPTH, exact from the LoD tree):
+   cozy      native [65536, 310813, 1196250, 3428627, 6325326, 7959775]  fine16k [16382, 70668, 251819, 742943, 1795408, 3487534]  ratio [4.0, 4.4, 4.75, 4.61, 3.52, 2.28]
+   hobbiton  native [65536, 295337, 1227872, 4797769, 13738719, 25311377]  fine16k [16381, 59013, 187072, 536853, 1507338, 3867715]  ratio [4.0, 5.0, 6.56, 8.94, 9.11, 6.54]
+   coit      native [65536, 207319, 403630, 810541, 1902555, 4942393]  fine16k [16383, 41827, 88037, 167572, 306300, 588907]  ratio [4.0, 4.96, 4.58, 4.84, 6.21, 8.39]
+   poland    native [65536, 311406, 1213167, 4226030, 12817922, 32121057]  fine16k [16384, 69867, 251921, 805860, 2322638, 5974150]  ratio [4.0, 4.46, 4.82, 5.24, 5.52, 5.38]
+
+== S8 outcome proxy: N(t) = r_s (t - t0)+,  r_s = min(U B / beta, mu_s),  t0 = start-up chain + W_intra + W_proc ==
+ W_proc constant per class [FITTED on u1b/b2 H20]: {'native': 397.0, 'prefix': 561.5, 'staged': 423.8, 'fine16k': 184.4}
+ mu_s (Msplat/s) [MEASURED N0 commits; fine16k INFERRED = native x N0 goodput ratio]: {'native': 0.664, 'prefix': 0.379, 'staged': 0.492, 'fine16k': 0.298}
+               contrast                           family batch   net  n_cond  n_pairs  dpsnr_med  dpsnr_pos  dlogA_meas  dlogA_pred
+0         od16k-ns - od           transfer unit 65k->16k    b2   H20      16       32      0.416         10       0.001       0.151
+1         od16k-ns - od           transfer unit 65k->16k  main   H20      16       48      0.115          8      -0.007       0.150
+2         od16k-ns - od           transfer unit 65k->16k  nets   H20       4       12      0.003          2      -0.023       0.152
+3         od16k-ns - od           transfer unit 65k->16k  nets    H5       8       24      1.771          8       0.422       1.296
+4         od16k-ns - od           transfer unit 65k->16k  nets    N0       8       24     -0.610          3      -0.143      -0.801
+5         od16k-ns - od           transfer unit 65k->16k  nets   VAR       8       24      0.907          6       0.175       0.286
+6         od16k-ns - od           transfer unit 65k->16k  nets  WANS       8       24      0.273          5      -0.068      -0.043
+7    ac4 - ac4-noprefix              commit unit 65k->4k  abl2   H20       4       12      1.298          4       0.184       0.279
+8    ac4 - ac4-noprefix              commit unit 65k->4k    u0    N0       8       16      0.421          5      -0.008      -0.260
+9       ac4-s2048 - ac4             decode+commit 4k->2k    b3   H20       4       12     -0.022          2      -0.003       0.004
+10      ac4-s8192 - ac4             decode+commit 4k->8k    b3   H20       4       12     -0.125          0      -0.008      -0.008
+11     ac4-s16384 - ac4            decode+commit 4k->16k    b3   H20       4       12     -0.300          0      -0.011      -0.024
+12   rac4-od-noenh - od  asset+decode unit (RAC4 staged)    bw   B30       2        6      1.136          2       0.310       0.368
+13   rac4-od-noenh - od  asset+decode unit (RAC4 staged)    bw   B50       2        6     -0.211          1       0.266       0.331
+14   rac4-od-noenh - od  asset+decode unit (RAC4 staged)    bw   B80       2        6     -0.780          1       0.149       0.219
+15   rac4-od-noenh - od  asset+decode unit (RAC4 staged)   u1b   H20      16       32      1.069         15       0.189       0.260
+16         rac4-od - od  asset+decode unit (RAC4 staged)    iv   IVM      12       24      1.034         12       0.175       0.335
+17         rac4-od - od  asset+decode unit (RAC4 staged)    iv   IVV      12       24      0.501         12       0.148       0.288
+18         rac4-od - od  asset+decode unit (RAC4 staged)    u0    N0       8       16     -1.579          2      -0.245      -0.300
+19         rac4-od - od  asset+decode unit (RAC4 staged)   u1b   H20      16       32      0.908         13       0.133       0.263
+20  ac4 - rac4-od-noenh                 commit+scheduler    bw   B30       2        6      0.747          2       0.133       0.189
+21  ac4 - rac4-od-noenh                 commit+scheduler    bw   B50       2        6      0.717          2       0.080       0.087
+22  ac4 - rac4-od-noenh                 commit+scheduler    bw   B80       2        6      1.098          2       0.189      -0.195
+23  ac4 - rac4-od-noenh                 commit+scheduler   u1b   H20      16       32      1.775         16       0.216       0.285
+24        ac4 - rac4-od                 commit+scheduler    iv   IVM      12       24      2.387         12       0.384       0.531
+25        ac4 - rac4-od                 commit+scheduler    iv   IVV      12       24      2.096         12       0.306       0.351
+26        ac4 - rac4-od                 commit+scheduler    u0    N0       8       16     -0.778          1      -0.086      -0.260
+27        ac4 - rac4-od                 commit+scheduler   u1b   H20      16       32      2.157         16       0.237       0.279
+28             ac4 - od                      full system   abl   H20       4       12      2.702          4       0.425       0.566
+29             ac4 - od                      full system  abl2   H20       4       12      2.525          4       0.437       0.565
+30             ac4 - od                      full system    b2   H20      16       32      2.907         16       0.414       0.566
+31             ac4 - od                      full system    b4    H5       8       16      4.487          8       0.997       1.847
+32             ac4 - od                      full system    b4   VAR       8       16      2.918          8       0.461       0.583
+33             ac4 - od                      full system    bw   B30       2        6      2.173          2       0.452       0.558
+34             ac4 - od                      full system    bw   B50       2        6      0.592          1       0.346       0.423
+35             ac4 - od                      full system    bw   B80       2        6      0.273          1       0.347       0.023
+36             ac4 - od                      full system    iv   IVM      12       24      3.397         12       0.558       0.889
+37             ac4 - od                      full system    iv   IVV      12       24      2.752         12       0.459       0.658
+38             ac4 - od                      full system  main   H20      16       80      2.861         16       0.407       0.566
+39             ac4 - od                      full system  nets   H20       4       12      2.883          4       0.427       0.565
+40             ac4 - od                      full system  nets    H5       8       24      4.477          8       1.002       1.848
+41             ac4 - od                      full system  nets    N0       8       24     -1.924          0      -0.292      -0.560
+42             ac4 - od                      full system  nets   VAR       8       24      2.587          8       0.454       0.583
+43             ac4 - od                      full system  nets  WANS       8       24      1.957          7       0.270       0.333
+44             ac4 - od                      full system    u0    N0       8       16     -2.180          0      -0.334      -0.560
+45             ac4 - od                      full system   u1b   H20      16       32      2.662         16       0.413       0.566
+46             ac4 - od                      full system    u3    N0       8       16     -2.039          1      -0.346      -0.560
+47             ac4 - od                      full system    u3  WANS       8       16      1.398          7       0.278       0.329
+ cells 48: Spearman(dlogA_pred, dPSNR) = 0.885; Spearman(dlogA_pred, dlogA_meas) = 0.933; Spearman(dlogA_meas, dPSNR) = 0.908
+ sign agreement pred vs dPSNR: 42/48 all cells; 37/40 cells with |dPSNR|>0.3 dB
+ unit-refinement cells only (transfer/commit/decode/asset, n=17): Spearman 0.676; sign 13/17
+ full-system cells (AC4.1-OD, n=20): Spearman 0.908; sign 20/20
+ term ablation of the outcome model (same cells):
+   no client cap (mu=inf)           Spearman 0.837  sign 37/48
+   no delay terms (t0 const)        Spearman 0.688  sign 35/48
+   no per-request overhead (U=1)    Spearman 0.856  sign 41/48
+   no bytes/splat term              Spearman 0.899  sign 42/48
+ sign misses:
+               contrast batch   net  dpsnr_med  dlogA_pred  dlogA_meas
+6         od16k-ns - od  nets  WANS      0.273      -0.043      -0.068
+8    ac4 - ac4-noprefix    u0    N0      0.421      -0.260      -0.008
+9       ac4-s2048 - ac4    b3   H20     -0.022       0.004      -0.003
+13   rac4-od-noenh - od    bw   B50     -0.211       0.331       0.266
+14   rac4-od-noenh - od    bw   B80     -0.780       0.219       0.149
+22  ac4 - rac4-od-noenh    bw   B80      1.098      -0.195       0.189
+
+== S9 closed-form crossover: refining the commit/decode unit from S_c to S_m pays iff n(S_c - S_m)/(2B) > dW_proc ==
+ (a) RAC4-staged vs native (unit 1.14 MB vs 1.37 MB: decode unit differs, commit unit similar): dW_proc(H20) = 38 ms [MEASURED]
+ (b) sub-block commit (AC4.1) vs native chunk commit: S_c=1.37 MB, S_m=71 kB, n=2.14, dW_proc(H20)=165 ms [MEASURED]
+     => predicted delay crossover B* = n(S_c-S_m)/(2 dW_proc) = 68 Mbps (if dW_proc stayed at its H20 value) [PRED]
+ measured byte-to-commit delay decomposition (arm minus OD; trial medians) and paired dPSNR (condition median):
+   ac4            H5    dW_intra meas  -2016 (pred  -2396)  dW_proc   +142  total  -1874 ms   dPSNR +4.49 dB
+   ac4            H20   dW_intra meas   -556 (pred   -551)  dW_proc   +165  total   -391 ms   dPSNR +2.66 dB
+   ac4            IVM   dW_intra meas  -1304 (pred  -1319)  dW_proc    +83  total  -1220 ms   dPSNR +3.40 dB
+   ac4            B30   dW_intra meas   -440 (pred   -446)  dW_proc   +170  total   -269 ms   dPSNR +2.17 dB
+   ac4            B50   dW_intra meas   -217 (pred   -216)  dW_proc   +403  total   +186 ms   dPSNR +0.59 dB
+   ac4            B80   dW_intra meas   -114 (pred   -114)  dW_proc   +574  total   +460 ms   dPSNR +0.27 dB
+   ac4            WANS  dW_intra meas   -189 (pred   -192)  dW_proc   +270  total    +81 ms   dPSNR +1.40 dB
+   ac4            N0    dW_intra meas    -29 (pred     +0)  dW_proc  +1829  total  +1800 ms   dPSNR -2.18 dB
+   rac4-od-noenh  H20   dW_intra meas   -117 (pred   -108)  dW_proc    +38  total    -79 ms   dPSNR +1.07 dB
+   rac4-od-noenh  B30   dW_intra meas   -141 (pred   -142)  dW_proc   +165  total    +23 ms   dPSNR +1.14 dB
+   rac4-od-noenh  B50   dW_intra meas    -76 (pred    -73)  dW_proc   +288  total   +213 ms   dPSNR -0.21 dB
+   rac4-od-noenh  B80   dW_intra meas    -31 (pred    -30)  dW_proc   +200  total   +169 ms   dPSNR -0.78 dB
+   rac4-od        H20   dW_intra meas   -102 (pred    -98)  dW_proc    +22  total    -79 ms   dPSNR +0.91 dB
+   rac4-od        IVM   dW_intra meas   -235 (pred   -232)  dW_proc    -41  total   -277 ms   dPSNR +1.03 dB
+   rac4-od        N0    dW_intra meas    -28 (pred     +0)  dW_proc   -341  total   -369 ms   dPSNR -1.58 dB

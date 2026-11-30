@@ -1,0 +1,16 @@
+{
+ "written": "2026-11-26T07:34:23.394136+08:00",
+ "contract": "user FINAL GOAL 2026-11-26, Phase 2.3/4.1/10",
+ "A_PRoGS": "no new trials: U1 already contains progs-adapt, rac4-progs-adapt and ac4 interleaved in the same pairs at H20 (16 conditions x 2); analysed offline after physical runs end",
+ "B_real_throttled": "real server paths with per-tab browser throttling (Chrome CDP Network.emulateNetworkConditions: +100 ms latency, 20 Mbps download cap; affects only the test tab, not the system): COS+Wi-Fi (36) and LAN+Ethernet (36, after the cable); arms od, rac4-od-noenh, ac4; cozy/coit x stop_go/random_walk x 3 reps. Measured RTT/goodput reported, not the label",
+ "C_bandwidth": "local shaper, RTT fixed 80 ms, 30/50/80 Mbps; od, rac4-od-noenh, ac4; cozy/coit x stop_go x 3 reps = 54",
+ "budget": "A 0 + B 72 + C 54 = 126 <= 200",
+ "primary": "paired time-averaged PSNR [0.5,10] s; per-condition medians; no reps added after seeing results",
+ "sha": {
+  "harness/run_real_v5.mjs": "3c3785b4ab111ac26c8c7ce3399bffb064d04eea48e3107f9d8354b07bf5227b",
+  "harness/run_v6.mjs": "37b1c34845822cd9beff77c7e8dd6008524cdcf9a15eac9c4431285af3e9f304",
+  "harness/nets_v5.json": "a4c4fff2f8473d30703a3bb7e694d286b555b17d9e37d9cfb4d2f6f195e01631",
+  "harness/arms_v5.json": "402e6b212f15b1653bc8c57aedcd69f49fe1b50fb62ca12cc9cd4cbd417b23f3",
+  "harness/origins_v3.json": "b262c6faf15913fee5b6deecdcf37be61bb32b660e1c133d0e3f1c6ab0bf6c03"
+ }
+}

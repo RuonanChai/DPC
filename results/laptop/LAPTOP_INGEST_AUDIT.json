@@ -1,0 +1,409 @@
+{
+ "files": [
+  {
+   "path": "CANARY_QC_REPORT.md",
+   "bytes": 2696,
+   "sha256": "260c1e4f95016a51cc43db61742349b96fd87cdfee6f58552630821ec4bbdf44"
+  },
+  {
+   "path": "CLAUDE_TASK.md",
+   "bytes": 4148,
+   "sha256": "9f01f794d1a8aae516ab70165a105a10ce871cf2cbb9536de9241adef0667588"
+  },
+  {
+   "path": "HANDOFF_READY.txt",
+   "bytes": 2605,
+   "sha256": "e487878618e1ade8478079b282765b2783deed8ee5fb0907b38459af818b8ce3"
+  },
+  {
+   "path": "LAPTOP_AUDIT.json",
+   "bytes": 7963,
+   "sha256": "af12c99cfceb76b0613c104b9135d4aad4c1c089e80380b960a835a2bc60368f"
+  },
+  {
+   "path": "LAPTOP_EXPERIMENT_MATRIX.csv",
+   "bytes": 44564,
+   "sha256": "0dba2ad8d8c897627a384481fa3a790f07b297eb10981c56b022559ab8e09b1e"
+  },
+  {
+   "path": "LAPTOP_METRIC_AVAILABILITY.csv",
+   "bytes": 2974,
+   "sha256": "e463664601a9359a9355333bbe8da709a0d1465d8b59f983882022fe6ac02e75"
+  },
+  {
+   "path": "LAPTOP_TRIAL_LEDGER.csv",
+   "bytes": 156134,
+   "sha256": "455334a0af3949af7b43486f6f58b12f7557fedac8b643ebf73b89a7b6ce8ea9"
+  },
+  {
+   "path": "PACK_REPORT.json",
+   "bytes": 1127,
+   "sha256": "171c3dd586c7c62f3441a2c0479b213cb6e911ef825e57c0f13bf1d1323c6924"
+  },
+  {
+   "path": "READY_FOR_ANALYSIS",
+   "bytes": 1928,
+   "sha256": "e75130ace9a098bc5a3f8ba365ebf2557d8b8d8e457dde873df851f861383087"
+  },
+  {
+   "path": "SETUP_CHECK.json",
+   "bytes": 2748,
+   "sha256": "12b250644efab1a9d4ea4c87566d24f4286ccee917760d12472883fa2ce4deea"
+  },
+  {
+   "path": "SHA256SUMS",
+   "bytes": 1903,
+   "sha256": "d0fe94f1d96c30eea38719375d0770004272dc6c2ba92f3b85fb83a362dd8df2"
+  },
+  {
+   "path": "STATUS.md",
+   "bytes": 7916,
+   "sha256": "acf82f1543e764c1703ebd0800b58f0308092be9f8285ab257b9a8b636083298"
+  },
+  {
+   "path": "laptop_frames.zip",
+   "bytes": 1295391667,
+   "sha256": "693f204592c0c81cf44e30253daeb8bf3811e887b87b522c41bf91d2f7ab652a"
+  },
+  {
+   "path": "laptop_logs.zip",
+   "bytes": 87998874,
+   "sha256": "2a01e9d05673391cb8a1ac58fce62d37c46c837c30a08ac5863d514cef76d480"
+  },
+  {
+   "path": "patches__20261127_qc_observe__LAPTOP_HARNESS_FIX.md",
+   "bytes": 3646,
+   "sha256": "d6f913d8cc7744038231fb1d13b353c92468432e78716d94698f66c11e1b87f4"
+  },
+  {
+   "path": "prereg__PREREG_LAPTOP.json",
+   "bytes": 4829,
+   "sha256": "f377ad331f3f115a0b7284d069d106beade0e34b9954f711ed1b0d98db62b82b"
+  },
+  {
+   "path": "prereg__PREREG_LAPTOP.sha256",
+   "bytes": 85,
+   "sha256": "517934deb53aeb934a0ca51f3b098d8512597e0a73a776a9edd6830d4b1eb953"
+  },
+  {
+   "path": "runs__ENV_SNAPSHOTS.txt",
+   "bytes": 1854,
+   "sha256": "7f69923381d8b1a23769a2bb70952423f0b138ede8b0ca670edd94df4f4027a2"
+  },
+  {
+   "path": "runs__env_power_samples.csv",
+   "bytes": 14900,
+   "sha256": "1e51b6991a3578ed191119c8206f394dc95340d45399f6b84d05a037a39c69a1"
+  },
+  {
+   "path": "runs__lcanary_GATES.FAILED_SETUP_20261127T184511.json",
+   "bytes": 1539,
+   "sha256": "9c3793f727440c6945ef42d2dbdaffa7ac555077d1d2493e1c4a13ed7514054a"
+  },
+  {
+   "path": "runs__lcanary_GATES.json",
+   "bytes": 1547,
+   "sha256": "d51ab12b7f68137044ea9b291959713c3fbed7f78bd28141fdef79c86f820753"
+  },
+  {
+   "path": "runs__lcos_GATES.json",
+   "bytes": 2247,
+   "sha256": "3c03d977b3b119107b00561045fbdb80d3a86ad90cd066f8a9face6c3802da4f"
+  },
+  {
+   "path": "runs__lmain_GATES.json",
+   "bytes": 15951,
+   "sha256": "80004a5e7e818133e75e2024b0bdb9f0c76f15451aff5d63a84030cdf065dd8d"
+  }
+ ],
+ "zips": [
+  {
+   "zip": "laptop_frames.zip",
+   "entries": 1080,
+   "testzip_ok": true
+  },
+  {
+   "zip": "laptop_logs.zip",
+   "entries": 526,
+   "testzip_ok": true
+  }
+ ],
+ "manifest_check": [
+  {
+   "file": "CANARY_QC_REPORT.md",
+   "expected": "260c1e4f95016a51cc43db61742349b96fd87cdfee6f58552630821ec4bbdf44",
+   "actual": "260c1e4f95016a51cc43db61742349b96fd87cdfee6f58552630821ec4bbdf44",
+   "ok": true
+  },
+  {
+   "file": "CLAUDE_TASK.md",
+   "expected": "9f01f794d1a8aae516ab70165a105a10ce871cf2cbb9536de9241adef0667588",
+   "actual": "9f01f794d1a8aae516ab70165a105a10ce871cf2cbb9536de9241adef0667588",
+   "ok": true
+  },
+  {
+   "file": "HANDOFF_READY.txt",
+   "expected": "e487878618e1ade8478079b282765b2783deed8ee5fb0907b38459af818b8ce3",
+   "actual": "e487878618e1ade8478079b282765b2783deed8ee5fb0907b38459af818b8ce3",
+   "ok": true
+  },
+  {
+   "file": "LAPTOP_AUDIT.json",
+   "expected": "af12c99cfceb76b0613c104b9135d4aad4c1c089e80380b960a835a2bc60368f",
+   "actual": "af12c99cfceb76b0613c104b9135d4aad4c1c089e80380b960a835a2bc60368f",
+   "ok": true
+  },
+  {
+   "file": "LAPTOP_EXPERIMENT_MATRIX.csv",
+   "expected": "0dba2ad8d8c897627a384481fa3a790f07b297eb10981c56b022559ab8e09b1e",
+   "actual": "0dba2ad8d8c897627a384481fa3a790f07b297eb10981c56b022559ab8e09b1e",
+   "ok": true
+  },
+  {
+   "file": "LAPTOP_METRIC_AVAILABILITY.csv",
+   "expected": "e463664601a9359a9355333bbe8da709a0d1465d8b59f983882022fe6ac02e75",
+   "actual": "e463664601a9359a9355333bbe8da709a0d1465d8b59f983882022fe6ac02e75",
+   "ok": true
+  },
+  {
+   "file": "LAPTOP_TRIAL_LEDGER.csv",
+   "expected": "455334a0af3949af7b43486f6f58b12f7557fedac8b643ebf73b89a7b6ce8ea9",
+   "actual": "455334a0af3949af7b43486f6f58b12f7557fedac8b643ebf73b89a7b6ce8ea9",
+   "ok": true
+  },
+  {
+   "file": "PACK_REPORT.json",
+   "expected": "171c3dd586c7c62f3441a2c0479b213cb6e911ef825e57c0f13bf1d1323c6924",
+   "actual": "171c3dd586c7c62f3441a2c0479b213cb6e911ef825e57c0f13bf1d1323c6924",
+   "ok": true
+  },
+  {
+   "file": "SETUP_CHECK.json",
+   "expected": "12b250644efab1a9d4ea4c87566d24f4286ccee917760d12472883fa2ce4deea",
+   "actual": "12b250644efab1a9d4ea4c87566d24f4286ccee917760d12472883fa2ce4deea",
+   "ok": true
+  },
+  {
+   "file": "STATUS.md",
+   "expected": "acf82f1543e764c1703ebd0800b58f0308092be9f8285ab257b9a8b636083298",
+   "actual": "acf82f1543e764c1703ebd0800b58f0308092be9f8285ab257b9a8b636083298",
+   "ok": true
+  },
+  {
+   "file": "laptop_frames.zip",
+   "expected": "693f204592c0c81cf44e30253daeb8bf3811e887b87b522c41bf91d2f7ab652a",
+   "actual": "693f204592c0c81cf44e30253daeb8bf3811e887b87b522c41bf91d2f7ab652a",
+   "ok": true
+  },
+  {
+   "file": "laptop_logs.zip",
+   "expected": "2a01e9d05673391cb8a1ac58fce62d37c46c837c30a08ac5863d514cef76d480",
+   "actual": "2a01e9d05673391cb8a1ac58fce62d37c46c837c30a08ac5863d514cef76d480",
+   "ok": true
+  },
+  {
+   "file": "patches__20261127_qc_observe__LAPTOP_HARNESS_FIX.md",
+   "expected": "d6f913d8cc7744038231fb1d13b353c92468432e78716d94698f66c11e1b87f4",
+   "actual": "d6f913d8cc7744038231fb1d13b353c92468432e78716d94698f66c11e1b87f4",
+   "ok": true
+  },
+  {
+   "file": "prereg__PREREG_LAPTOP.json",
+   "expected": "f377ad331f3f115a0b7284d069d106beade0e34b9954f711ed1b0d98db62b82b",
+   "actual": "f377ad331f3f115a0b7284d069d106beade0e34b9954f711ed1b0d98db62b82b",
+   "ok": true
+  },
+  {
+   "file": "runs__ENV_SNAPSHOTS.txt",
+   "expected": "7f69923381d8b1a23769a2bb70952423f0b138ede8b0ca670edd94df4f4027a2",
+   "actual": "7f69923381d8b1a23769a2bb70952423f0b138ede8b0ca670edd94df4f4027a2",
+   "ok": true
+  },
+  {
+   "file": "runs__env_power_samples.csv",
+   "expected": "1e51b6991a3578ed191119c8206f394dc95340d45399f6b84d05a037a39c69a1",
+   "actual": "1e51b6991a3578ed191119c8206f394dc95340d45399f6b84d05a037a39c69a1",
+   "ok": true
+  },
+  {
+   "file": "runs__lcanary_GATES.FAILED_SETUP_20261127T184511.json",
+   "expected": "9c3793f727440c6945ef42d2dbdaffa7ac555077d1d2493e1c4a13ed7514054a",
+   "actual": "9c3793f727440c6945ef42d2dbdaffa7ac555077d1d2493e1c4a13ed7514054a",
+   "ok": true
+  },
+  {
+   "file": "runs__lcanary_GATES.json",
+   "expected": "d51ab12b7f68137044ea9b291959713c3fbed7f78bd28141fdef79c86f820753",
+   "actual": "d51ab12b7f68137044ea9b291959713c3fbed7f78bd28141fdef79c86f820753",
+   "ok": true
+  },
+  {
+   "file": "runs__lcos_GATES.json",
+   "expected": "3c03d977b3b119107b00561045fbdb80d3a86ad90cd066f8a9face6c3802da4f",
+   "actual": "3c03d977b3b119107b00561045fbdb80d3a86ad90cd066f8a9face6c3802da4f",
+   "ok": true
+  },
+  {
+   "file": "runs__lmain_GATES.json",
+   "expected": "80004a5e7e818133e75e2024b0bdb9f0c76f15451aff5d63a84030cdf065dd8d",
+   "actual": "80004a5e7e818133e75e2024b0bdb9f0c76f15451aff5d63a84030cdf065dd8d",
+   "ok": true
+  }
+ ],
+ "issues": [],
+ "ledger": {
+  "refs": {
+   "DONE": 4
+  },
+  "lcanary": {
+   "DONE": 8
+  },
+  "lmain": {
+   "DONE": 84
+  },
+  "lcos": {
+   "DONE": 12
+  }
+ },
+ "extra_trial_dirs": [
+  "lcanary.FAILED_SETUP_20261127T184511/lc-B80-coit-stop_go-r0-ac4",
+  "lcanary.FAILED_SETUP_20261127T184511/lc-B80-coit-stop_go-r0-od",
+  "lcanary.FAILED_SETUP_20261127T184511/lc-B80-coit-stop_go-r0-od-opt",
+  "lcanary.FAILED_SETUP_20261127T184511/lc-B80-coit-stop_go-r0-rac4-od-noenh",
+  "lcanary.FAILED_SETUP_20261127T184511/lc-H20-cozy-orbit-r0-ac4",
+  "lcanary.FAILED_SETUP_20261127T184511/lc-H20-cozy-orbit-r0-od",
+  "lcanary.FAILED_SETUP_20261127T184511/lc-H20-cozy-orbit-r0-od-opt",
+  "lcanary.FAILED_SETUP_20261127T184511/lc-H20-cozy-orbit-r0-rac4-od-noenh",
+  "refs.EFFICIENCY_MODE_20261127T184029/ref-a-cozy-orbit",
+  "refs.EFFICIENCY_MODE_20261127T184029/ref-a-cozy-stop_go",
+  "refs.EFFICIENCY_MODE_20261127T184029/ref-c-coit-orbit",
+  "refs.EFFICIENCY_MODE_20261127T184029/ref-c-coit-stop_go"
+ ],
+ "module_mismatch": [],
+ "qc": {
+  "requested": 8,
+  "present": 8,
+  "absent": [],
+  "violations": 0,
+  "errors": 0,
+  "checked": 2035777
+ },
+ "gpu_strings": {
+  "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)": 108
+ },
+ "platforms": {
+  "win32": 108
+ },
+ "prereg_copies": [
+  {
+   "path": "laptop_handoff/work/extract/laptop_logs/prereg/PREREG_LAPTOP.json",
+   "sha256": "f377ad331f3f115a0b7284d069d106beade0e34b9954f711ed1b0d98db62b82b",
+   "matches_thor": true
+  },
+  {
+   "path": "laptop_handoff/work/extract/laptop_logs/prereg/PREREG_LAPTOP.json",
+   "sha256": "f377ad331f3f115a0b7284d069d106beade0e34b9954f711ed1b0d98db62b82b",
+   "matches_thor": true
+  }
+ ],
+ "setup_checks": [
+  {
+   "ok": true,
+   "checks": [
+    {
+     "name": "config",
+     "ok": true,
+     "info": {
+      "playwright_package_json": "D:\\path\\to\\spark-main\\package.json",
+      "frozen_module": "D:\\path\\to\\spark-main\\dist\\spark.module.js",
+      "three_dir": "D:\\path\\to\\spark-main\\node_modules\\three\\build",
+      "assets_native": "D:\\path\\to\\models",
+      "assets_rac4": "D:\\path\\to\\models\\rac4",
+      "cos_base": "https://CLOUD-BUCKET.example.com"
+     }
+    },
+    {
+     "name": "node",
+     "ok": true,
+     "info": "v24.18.0"
+    },
+    {
+     "name": "sha fork/spark.frozen.module.js",
+     "ok": true,
+     "info": "D:\\path\\to\\spark-main\\dist\\spark.module.js"
+    },
+    {
+     "name": "sha fork/spark.dls-v5-ac41.module.js",
+     "ok": true,
+     "info": "D:\\Program\\DLS\\DLS_V5_LAPTOP_20261127\\fork\\spark.dls-v5-ac41.module.js"
+    },
+    {
+     "name": "sha fork/spark.od-opt.module.js",
+     "ok": true,
+     "info": "D:\\Program\\DLS\\DLS_V5_LAPTOP_20261127\\fork\\spark.od-opt.module.js"
+    },
+    {
+     "name": "sha harness/run_laptop.mjs",
+     "ok": true,
+     "info": "D:\\Program\\DLS\\DLS_V5_LAPTOP_20261127\\harness\\run_laptop.mjs"
+    },
+    {
+     "name": "sha harness/page_v4.mjs",
+     "ok": true,
+     "info": "D:\\Program\\DLS\\DLS_V5_LAPTOP_20261127\\harness\\page_v4.mjs"
+    },
+    {
+     "name": "sha harness/server_dyn.mjs",
+     "ok": true,
+     "info": "D:\\Program\\DLS\\DLS_V5_LAPTOP_20261127\\harness\\server_dyn.mjs"
+    },
+    {
+     "name": "sha three/three.module.js",
+     "ok": true,
+     "info": "D:\\path\\to\\spark-main\\node_modules\\three\\build\\three.module.js"
+    },
+    {
+     "name": "sha three/three.core.js",
+     "ok": true,
+     "info": "D:\\path\\to\\spark-main\\node_modules\\three\\build\\three.core.js"
+    },
+    {
+     "name": "asset native/cozy-spaceship_2-lod.rad",
+     "ok": true,
+     "info": "D:\\path\\to\\models\\cozy-spaceship_2-lod.rad"
+    },
+    {
+     "name": "asset rac4/cozy-spaceship_2-lod.rad",
+     "ok": true,
+     "info": "D:\\path\\to\\models\\rac4\\cozy-spaceship_2-lod.rad"
+    },
+    {
+     "name": "asset native/coit-40m-sh1-lod.rad",
+     "ok": true,
+     "info": "D:\\path\\to\\models\\coit-40m-sh1-lod.rad"
+    },
+    {
+     "name": "asset rac4/coit-40m-sh1-lod.rad",
+     "ok": true,
+     "info": "D:\\path\\to\\models\\rac4\\coit-40m-sh1-lod.rad"
+    },
+    {
+     "name": "playwright",
+     "ok": true,
+     "info": "1.59.1"
+    },
+    {
+     "name": "chrome+webgl2",
+     "ok": true,
+     "info": {
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+     }
+    }
+   ]
+  }
+ ],
+ "status_md": [
+  "laptop_handoff/work/extract/laptop_logs/STATUS.md"
+ ]
+}

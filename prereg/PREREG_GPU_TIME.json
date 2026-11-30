@@ -1,0 +1,93 @@
+{
+ "id": "PREREG_GPU_TIME",
+ "written": "2026-11-26T16:22:15.948887+08:00",
+ "status": "written before any GPU-timing trial",
+ "purpose": "Diagnose client compute cost and the high-bandwidth reversal (TMM). Not a mechanism change; AC4.1/RAC4 frozen.",
+ "frozen": {
+  "ac41_module": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6",
+  "spark_frozen": "5e273c4ef22fea45e91b289d1afd989b25ed61efee96623c0be7f0ea32fd4515",
+  "page_gpu.mjs": "a0e2e0d4db1f3e1fdba235d96f01ff7b786d93c12010cdaf7e5a3d803bc63682",
+  "run_gpu.mjs": "71d1afa479fd52ee9f06d5efb8784d5db318460010d5a61228d62fe87d4151dd",
+  "arms_v5.json": "402e6b212f15b1653bc8c57aedcd69f49fe1b50fb62ca12cc9cd4cbd417b23f3",
+  "nets_v5.json": "a4c4fff2f8473d30703a3bb7e694d286b555b17d9e37d9cfb4d2f6f195e01631",
+  "traces_v3.mjs": "5fff6a5b4391c1cad71ad1f3f3c2b0b3ae8dfc32fa18db9322c746ccec001550"
+ },
+ "matrix": {
+  "arms": {
+   "od": "Spark-OD (native asset, frozen Spark)",
+   "rac4-od-noenh": "RAC4-OD without enhancement (AC module, all AC features off)",
+   "ac4": "AC4.1 (module d61af34e...)"
+  },
+  "nets": {
+   "H20": "150 ms / 20 Mbps",
+   "B80": "80 ms / 80 Mbps",
+   "N0": "unshaped loopback"
+  },
+  "scenes": [
+   "coit",
+   "cozy"
+  ],
+  "trace": "stop_go",
+  "reps": 3,
+  "n_formal": 54,
+  "config": "same as bandwidth batch bw and U1b: 1280x720, warm 1500 ms, pin 250 ms at checkpoints [500..10000] (pose pinning kept for comparability), dur max(20 s, FV+10.4 s), cap 26 s, default GPU page budget; NO frame captures (nocap), no readPixels, no gl.finish"
+ },
+ "order": "for rep in 1..3: for scene in shuffled(coit,cozy): for net in shuffled(H20,B80,N0): arms in shuffled order; seed 20261126; arms of one (scene,net,rep) adjacent",
+ "instrumentation": {
+  "gpu": "EXT_disjoint_timer_query_webgl2 TIME_ELAPSED, segmented: one 'draw' query brackets renderer.render(); every texSubImage3D/texImage3D (page uploads, 'u3') and texSubImage2D/texImage2D ('u2', ordering/index textures) issued inside render ends the current draw segment, runs in its own query, then a new draw segment begins -> never nested/overlapping; uploads outside render get a standalone query. Results read asynchronously in later frames (QUERY_RESULT_AVAILABLE for all segments of a frame), GPU_DISJOINT_EXT checked every poll and all pending frames dropped on disjoint. <=96 outstanding queries; frames skipped if pool full. No gl.finish. getError sampled every 120 frames.",
+  "gpu_coverage": "covers GL commands issued synchronously inside renderer.render (Spark draw, sort-depth readback pass started inside render, texture uploads) and page uploads outside render; does NOT cover browser compositing, GPU work issued from setTimeout/async sort readback outside render, or worker CPU. ANGLE may reorder upload copies; draw+upload total per frame is the robust quantity, the split is indicative.",
+  "cpu": {
+   "upload_call_cpu_ms": "performance.now around each tex*Image* call (CPU driver/IPC side, separate from GPU time)",
+   "render_call_cpu_ms": "CPU wall of renderer.render() (frames col 7)",
+   "thread_cpu": "per-thread utime+stime (/proc, 100 Hz) of every Chrome process in the trial's process tree, snapshot at t0 and at end; grouped by process type and thread name (renderer main, DedicatedWorker, compositor, GPU process main...)",
+   "long_tasks": "PerformanceObserver longtask",
+   "heap": "performance.memory usedJSHeapSize each second",
+   "decode_wall": "module-specific: native parse_start/parse_complete events; AC module __acStats.decode_ms (not identical definitions; reported per arm, not compared as equal)",
+   "sort": "spark.sorting flag per frame (frame-resolution sort-cycle latency)",
+   "gc": "UNAVAILABLE (no low-perturbation source)",
+   "worker_split": "decode vs sort vs LoD traversal per worker UNAVAILABLE (thread names identical); worker total CPU reported"
+  },
+  "workload": "active splats per frame (spark.activeSplats) and drawn numSplats; auxiliary GPU draw time per million active splats"
+ },
+ "canary": {
+  "smoke": "1 trial: ac4 coit B80 instr ON",
+  "pairs": "(od, ac4) x (cozy H20, coit N0) x (instr ON, instr OFF) = 8 trials, interleaved",
+  "gates": {
+   "G1_validity (every ON trial)": "extension present; timed frames with results >= 90% of timed frames (excluding unread at end); disjoint-dropped <= 5%; no GL errors; draw-time median > 0 with >= 20 distinct values; QUERY_COUNTER_BITS recorded",
+   "G2_perturbation (each ON-OFF pair)": "|delta frame-interval p50| <= 0.5 ms; |delta p95| <= 3.5 ms; |delta FV| <= 200 ms; served bytes within 10%; requests within 10%; active splats at 5 s and 10 s within 15%",
+   "G2_bias": "median over the 4 pairs of delta p95 <= 2.0 ms",
+   "basis": "replicate spread in batch bw (same arms, stop_go): p50 within 0.4 ms, p95 within 3.4 ms, FV within 170 ms"
+  },
+  "fallback": "if G1 holds but G2 fails: once, switch to gpu_every=4 (every 4th frame timed, same for all arms) and repeat only the failed pairs (<=4 trials). If G2 still fails or G1 fails: stop, GPU_TIME_UNAVAILABLE, no formal runs."
+ },
+ "metrics_per_trial": "over [0,10] s after t0 and over the full run: GPU draw ms p50/p95/p99, upload u3/u2 GPU ms (per-frame sum, p50/p95/p99, total), upload calls & bytes, upload-call CPU ms total/p95, render-call CPU ms p50/p95, frame interval p50/p95/p99, active splats median and at 2/5/10 s, long-task count & total ms, heap peak, thread CPU by group (ms and % of wall), valid-ratio",
+ "analysis": "trial-level summaries first; pairs = same (scene, net, rep); deltas ac4-rac4-od-noenh, rac4-od-noenh-od, ac4-od; report absolute values, paired deltas, median and IQR over the 6 pairs per net (2 scenes x 3 reps); descriptive only (no significance claims); frames are never treated as independent samples. Normalised GPU time per million active splats as auxiliary. Distinguish measured / correlated / inferred.",
+ "stop": "formal run stops after the 54 trials; no added trials based on results; invalid trials are recorded, not replaced (except harness crashes before t0, rerun once and logged)",
+ "validity_formal": "execution valid (no harness error, FV reached, no GL error), timing valid (G1 criteria per trial). Invalid trials reported in GPU_TIME_COMPLETENESS.csv.",
+ "amendments": [
+  {
+   "id": "AMENDMENT_GPU_1",
+   "written": "2026-11-26T16:28:32.215015+08:00",
+   "before": "canary (no canary or formal trial run yet)",
+   "debug_trials": "runs/gt_smoke (1) and runs/gt_dbg gtdbg1..gtdbg5 (5): engineering debug only, never analysed as data",
+   "finding": "Every trial loses its WebGL context ~0.44 s after page load and gets it restored ~1.45 s (during warm-up, before t0). The timer extension object obtained before the loss is invalid after restore (INVALID_ENUM, isQuery false, no results). Probe page without Spark confirms timer results are valid on this Chrome/ANGLE-Vulkan (64-bit TIME_ELAPSED; TIMESTAMP bits 0).",
+   "changes": [
+    "page_gpu re-acquires EXT_disjoint_timer_query_webgl2 on webglcontextrestored and drops all pending queries; context loss after t0 makes the trial timing-invalid",
+    "at the first timed frame one gl.getError() clears/records errors left from before t0 (S.pre_t0_err)"
+   ],
+   "gate_clarification": "G1 'no GL errors' = no GL error sampled after t0 in ON trials (errors raised before t0 by context restore are recorded, not gating). Debug trial gtdbg5 checked getError around every instrumented call after t0: none raised by instrumentation.",
+   "page_gpu.mjs": "1ab53cd66e9f9d77eb15b198f3de5346be5b016e63b4fdf9f820f3a079fb42e6",
+   "side_note": "The same early context loss/restore presumably occurs in all earlier page_v4 trials; it precedes t0 and all measurement windows. Logged in ERROR_LEDGER."
+  },
+  {
+   "id": "AMENDMENT_GPU_2",
+   "written": "2026-11-26T16:33:27.165448+08:00",
+   "before": "fallback trials",
+   "canary_result": "G1 PASS in all 4 ON trials (valid ratio 1.0, 357-570 distinct draw values, 0 disjoint). G2: 1/4 pairs pass (cozy-H20-ac4); cozy-H20-od fails only active@5s (+20%); coit-N0-ac4 fails p95 (+6.1 ms) and active@5s (-32%); coit-N0-od fails p50 (+1.55 ms), bytes@10s (-11%), requests (-11%), active@5s (-35%).",
+   "fallback_as_preregistered": "gpu_every=4 for all arms; rerun only the ON trials of the 3 failed pairs (3 trials <= 4) and compare with the same OFF trials; gates unchanged.",
+   "implementation": "with gpu_every>1, uploads issued inside renderer.render on untimed frames get no query (previously they would have received standalone queries); uploads outside render keep standalone queries. Applies identically to all arms.",
+   "decision_rule": "if all 3 re-tested pairs pass G2 (and cozy-H20-ac4 passed already) -> formal run with gpu_every=4; else GPU_TIME_UNAVAILABLE, no formal run.",
+   "page_gpu.mjs": "a0e2e0d4db1f3e1fdba235d96f01ff7b786d93c12010cdaf7e5a3d803bc63682"
+  }
+ ]
+}

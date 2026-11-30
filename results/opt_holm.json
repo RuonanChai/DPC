@@ -1,0 +1,29 @@
+[
+ {
+  "contrast": "ac4 - rac4-od-noenh",
+  "median": 1.666,
+  "boot_p": 0.0003,
+  "holm_alpha": 0.0167,
+  "ci_lo": 0.903,
+  "ci_hi": 2.175,
+  "declared": true
+ },
+ {
+  "contrast": "od-opt - rac4-od-noenh",
+  "median": -0.88,
+  "boot_p": 0.0003,
+  "holm_alpha": 0.025,
+  "ci_lo": -1.24,
+  "ci_hi": -0.559,
+  "declared": true
+ },
+ {
+  "contrast": "od-opt - od",
+  "median": 0.267,
+  "boot_p": 0.424,
+  "holm_alpha": 0.05,
+  "ci_lo": -0.348,
+  "ci_hi": 0.592,
+  "declared": false
+ }
+]

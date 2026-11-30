@@ -1,0 +1,12 @@
+{
+ "written": "2026-11-26T07:32:13.781616+08:00",
+ "why": "COS RAC4 now deployed and audited (realnet/verify_COS_rac4.out, verify_COS_native.out: 8/8 objects, CRC64 and 24/24 ranges)",
+ "RN5": "COS + Wi-Fi, 7 arms (same as RN4 LAN) x 8 conditions x 3 reps = 168; runner v4 with per-trial route check (DLS_IF=wlP1p1s0)",
+ "RNE_COS_changed": "COS Ethernet queue extended from 4 native arms to the same 7 arms (168), since RAC4 is now on COS; not yet run",
+ "primary": "paired AUC-PSNR ac4-od and ac4-rac4-od; COS and LAN separate; no pooling",
+ "sha": {
+  "run_real_v4.mjs": "5160fc00fda2eb624335c0a515fa00dcc672e5471e67de764c42ade2730f1b86",
+  "origins_v3.json": "b262c6faf15913fee5b6deecdcf37be61bb32b660e1c133d0e3f1c6ab0bf6c03",
+  "arms_v5.json": "402e6b212f15b1653bc8c57aedcd69f49fe1b50fb62ca12cc9cd4cbd417b23f3"
+ }
+}

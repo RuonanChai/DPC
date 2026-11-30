@@ -1,0 +1,4 @@
+assets/native/coit-40m-sh1-lod.rad 1280517688 12698485326690372462
+assets/native/cozy-spaceship_2-lod.rad 131752776 6627126705467933570
+assets/native/poland-lod.rad 2754086424 12621412322882448771
+assets/native/tijerin_w6_hobbiton-lod.rad 645971032 9414356427344622554

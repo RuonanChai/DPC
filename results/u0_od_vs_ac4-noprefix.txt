@@ -1,0 +1,34 @@
+ac4-noprefix - od: pairs 16 conditions 8
+auc_psnr             base_med    32.818 | cross-cond median   -2.876 CI[-4.531,-2.082] worst-cond   -9.735 | cond better 0/8 | pairs better 0/16
+psnr_5000            base_med    37.235 | cross-cond median   -4.246 CI[-6.899,-1.503] worst-cond   -8.344 | cond better 0/8 | pairs better 0/16
+auc_psnr_5           base_med    25.442 | cross-cond median   -2.103 CI[-3.290,-1.587] worst-cond   -4.264 | cond better 0/8 | pairs better 1/16
+min_psnr             base_med     6.019 | cross-cond median    0.000 CI[0.000,0.000] worst-cond    0.000 | cond better 1/8 | pairs better 1/16
+psnr_1000            base_med    23.466 | cross-cond median    0.125 CI[-0.503,0.892] worst-cond   -0.614 | cond better 5/8 | pairs better 7/16
+psnr_2000            base_med    25.894 | cross-cond median   -2.826 CI[-3.927,-0.761] worst-cond   -4.128 | cond better 1/8 | pairs better 3/16
+psnr_3000            base_med    25.899 | cross-cond median   -1.880 CI[-5.805,0.324] worst-cond  -11.514 | cond better 2/8 | pairs better 5/16
+psnr_10000           base_med    36.385 | cross-cond median   -0.935 CI[-4.955,-0.114] worst-cond  -34.657 | cond better 1/8 | pairs better 2/16
+auc_ssim             base_med     0.868 | cross-cond median   -0.034 CI[-0.056,-0.010] worst-cond   -0.073 | cond better 1/8 | pairs better 1/16
+auc_lpips            base_med     0.125 | cross-cond median    0.046 CI[0.014,0.067] worst-cond    0.079 | cond better 1/8 | pairs better 1/16
+ssim_5000            base_med     0.963 | cross-cond median   -0.029 CI[-0.052,-0.010] worst-cond   -0.079 | cond better 0/8 | pairs better 0/16
+lpips_5000           base_med     0.030 | cross-cond median    0.037 CI[0.011,0.056] worst-cond    0.087 | cond better 0/8 | pairs better 0/16
+fv_ms                base_med   593.750 | cross-cond median  -60.925 CI[-96.100,-20.950] worst-cond  -14.300 | cond better 8/8 | pairs better 16/16
+q5                   base_med 1741247.500 | cross-cond median -626342.750 CI[-899691.000,-317673.000] worst-cond -1632845.000 | cond better 0/8 | pairs better 1/16
+q10                  base_med 2499999.000 | cross-cond median -536154.500 CI[-1088108.500,-333553.500] worst-cond -1429601.000 | cond better 0/8 | pairs better 1/16
+dt_p95               base_med    35.463 | cross-cond median    9.661 CI[-11.912,11.611] worst-cond   12.288 | cond better 2/8 | pairs better 4/16
+dt_p99               base_med    53.825 | cross-cond median   10.207 CI[-29.277,12.722] worst-cond   13.124 | cond better 2/8 | pairs better 5/16
+dt_max               base_med   236.050 | cross-cond median    2.200 CI[-16.547,19.375] worst-cond   29.850 | cond better 3/8 | pairs better 5/16
+jank50               base_med    12.000 | cross-cond median    8.000 CI[-68.081,26.250] worst-cond   30.000 | cond better 2/8 | pairs better 4/16
+mb_5s                base_med   176.719 | cross-cond median  -31.174 CI[-60.160,-9.211] worst-cond  -77.594 | cond better 1/8 | pairs better 1/16
+mb_10s               base_med   263.018 | cross-cond median  -26.842 CI[-50.309,-11.679] worst-cond  -51.582 | cond better 1/8 | pairs better 2/16
+aborted_bytes        base_med     0.000 | cross-cond median    0.000 CI[0.000,0.000] worst-cond    0.000 | cond better 0/8 | pairs better 0/16
+incomplete_mb_5000   base_med     0.000 | cross-cond median    0.000 CI[0.000,0.000] worst-cond    0.524 | cond better 0/8 | pairs better 0/16
+idle5_frac           base_med     0.709 | cross-cond median    0.001 CI[-0.027,0.036] worst-cond    0.122 | cond better 4/8 | pairs better 5/16
+per-condition median (auc_psnr, psnr_5000, fv_ms, min_psnr):
+   ('coit', 'orbit', 'N0') [-2.27, -1.29, -107.3, 0.0, 0.08] n 2
+   ('coit', 'stop_go', 'N0') [-0.63, -3.58, -59.55, 0.0, 0.06] n 2
+   ('cozy', 'orbit', 'N0') [-4.33, -6.79, -62.3, 0.0, 0.01] n 2
+   ('cozy', 'stop_go', 'N0') [-9.74, -6.61, -111.1, 6.23, -0.04] n 2
+   ('hobbiton', 'orbit', 'N0') [-3.48, -8.34, -14.3, 0.0, 0.03] n 2
+   ('hobbiton', 'stop_go', 'N0') [-3.54, -4.92, -20.95, 0.0, 0.04] n 2
+   ('poland', 'orbit', 'N0') [-2.22, -1.5, -69.1, 0.0, 0.05] n 2
+   ('poland', 'stop_go', 'N0') [-2.25, -2.65, -35.2, 0.0, 0.05] n 2

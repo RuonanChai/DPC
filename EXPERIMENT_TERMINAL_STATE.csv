@@ -1,0 +1,64 @@
+batch,role,trials,EXECUTION_VALID,METRIC_VALID,DIAGNOSTIC_ONLY,BROKEN_ADAPTATION,CONTAMINATED,PAPER_ELIGIBLE,CENSORED_Q10,CENSORED_T1M,invalid_reasons,note
+abl,PAPER_DESCRIPTIVE,108,108,96,0,0,0,96,108,108,"{""wire4"": 12}","AC4-build ablations (one-RTT, warm-up, cache, pacing, slot); 12 wire4 invalid"
+abl2,PAPER_DESCRIPTIVE,36,36,36,0,0,0,36,36,36,{},AC4.1 prefix ablation
+b1,DIAGNOSTIC_ONLY,72,72,n/a,1,0,0,0,72,72,"{"""": 72}","page-ablation diagnostic, not quality-scored"
+b2,PAPER_DESCRIPTIVE,128,128,128,0,0,0,128,0,5,{},"20 s captures: FV-aligned Q10, T1M"
+b3,PAPER_DESCRIPTIVE,48,48,48,0,0,0,48,48,48,{},sub-block size ablation
+b4,PAPER_DESCRIPTIVE,96,96,96,0,0,0,96,0,56,{},H5 and VAR
+b5,DIAGNOSTIC_ONLY,36,36,n/a,1,0,0,0,0,0,"{"""": 36}",MVCR diagnostic
+bw,PAPER_DESCRIPTIVE,54,54,54,0,0,0,54,0,0,{},bandwidth sweep 30/50/80 Mb/s
+canary,CANARY_REFERENCE_CORRECTNESS,7,7,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+canary3,CANARY_REFERENCE_CORRECTNESS,2,2,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+canary4,CANARY_REFERENCE_CORRECTNESS,2,2,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+cn,CANARY_REFERENCE_CORRECTNESS,4,4,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+cn2,CANARY_REFERENCE_CORRECTNESS,4,4,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+cn3,CANARY_REFERENCE_CORRECTNESS,4,4,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+cn4,CANARY_REFERENCE_CORRECTNESS,4,4,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+cn5,CANARY_REFERENCE_CORRECTNESS,4,4,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+cn6,CANARY_REFERENCE_CORRECTNESS,8,8,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+cn7,CANARY_REFERENCE_CORRECTNESS,9,9,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+cn8,CANARY_REFERENCE_CORRECTNESS,9,9,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+cn9,CANARY_REFERENCE_CORRECTNESS,9,9,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+cnb,CANARY_REFERENCE_CORRECTNESS,2,2,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+diag2,DIAGNOSTIC_ONLY,10,10,10,1,0,0,0,10,10,{},mechanism development builds
+diag3,DIAGNOSTIC_ONLY,14,14,14,1,0,0,0,14,14,{},mechanism development builds
+diag4,DIAGNOSTIC_ONLY,24,24,24,1,0,0,0,24,24,{},mechanism development builds
+diag5,DIAGNOSTIC_ONLY,24,24,24,1,0,0,0,24,24,{},mechanism development builds
+diag6,DIAGNOSTIC_ONLY,24,24,24,1,0,0,0,24,24,{},mechanism development builds
+eq2,CANARY_REFERENCE_CORRECTNESS,0,0,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+gt_canary,CANARY_REFERENCE_CORRECTNESS,8,8,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+gt_canary_fb,CANARY_REFERENCE_CORRECTNESS,3,3,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+gt_dbg,CANARY_REFERENCE_CORRECTNESS,5,5,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+gt_smoke,CANARY_REFERENCE_CORRECTNESS,1,1,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+h1,DIAGNOSTIC_ONLY,18,18,18,1,0,0,0,18,6,{},rejected variant AC5
+h2,DIAGNOSTIC_ONLY,36,36,36,1,0,0,0,36,18,{},rejected variant AC5.2
+iv,PAPER_PREREG_DESIGN,192,192,192,0,0,0,192,0,130,{},PREREG_V4 held-out traces and networks
+main,SUPPLEMENTARY_HISTORICAL,352,352,352,0,0,0,0,352,352,{},AC4 build; od-ns and od16k-ns vs od usable
+nets,SUPPLEMENTARY_HISTORICAL,324,324,324,0,0,0,0,324,181,{},early network sweep incl. od16k-ns
+opt,PAPER_CONFIRMATORY,64,64,64,0,0,0,64,0,0,{},PREREG_OPT_OD primary ac4−od-opt; secondaries Holm
+optc,CANARY_REFERENCE_CORRECTNESS,8,8,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+optc2,CANARY_REFERENCE_CORRECTNESS,8,8,8,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+qc1,CANARY_REFERENCE_CORRECTNESS,4,4,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+qc4,CANARY_REFERENCE_CORRECTNESS,8,8,8,1,0,0,0,8,8,{},"canary, reference, correctness or instrumentation run"
+rac4eq,CANARY_REFERENCE_CORRECTNESS,0,0,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+refs,CANARY_REFERENCE_CORRECTNESS,0,0,n/a,1,0,0,0,0,0,{},"canary, reference, correctness or instrumentation run"
+rlc,PAPER_DESCRIPTIVE_CONFOUNDED,36,36,36,0,0,0,36,0,3,{},COS Wi-Fi + throttle; cache/connection confound
+rll,PAPER_DESCRIPTIVE,36,36,36,0,0,0,36,0,3,{},LAN Ethernet + browser throttle
+rn2,SUPPLEMENTARY,72,72,72,0,0,0,0,0,0,{},real Wi-Fi pilot
+rn3,CONTAMINATED,240,240,239,0,0,1,0,1,9,"{""load_failure(no first visible; net::ERR_CONNECTION_REFUSED)"": 1}",overlapped an offline job; replaced by RN4
+rn3b,SUPPLEMENTARY,72,72,69,0,0,0,0,3,3,"{""load_failure(no first visible; net::ERR_CONNECTION_REFUSED)"": 3}",RN3b rerun subset
+rn4,PAPER_DESCRIPTIVE,168,168,159,0,0,0,159,9,9,"{""load_failure(no first visible; net::ERR_CONNECTION_REFUSED)"": 8, ""load_failure(no first visible; net::ERR_CONNECTION_RESET)"": 1}",real LAN Wi-Fi
+rn5,PAPER_DESCRIPTIVE_CONFOUNDED,168,168,168,0,0,0,168,0,0,{},real COS Wi-Fi; cache confound
+rn_cos,SUPPLEMENTARY,24,24,24,0,0,0,0,0,0,{},COS pilot
+rn_lan,SUPPLEMENTARY,24,24,24,0,0,0,0,0,0,{},LAN pilot
+rne,PAPER_DESCRIPTIVE,336,336,336,0,0,0,336,0,0,{},real LAN/COS over Ethernet (COS part cache-confounded)
+smoke1,DIAGNOSTIC_ONLY,24,24,24,1,0,0,0,24,24,{},smoke
+smoke2,DIAGNOSTIC_ONLY,24,24,24,1,0,0,0,24,24,{},smoke
+u0,PAPER_DESCRIPTIVE,64,64,64,0,0,0,64,0,0,{},unshaped loopback
+u1,PAPER_PREREG_DESIGN,320,320,320,0,0,0,320,0,0,{},"PREREG_U1+A1: endpoint fixed, contrasts not individually named"
+u1b,PAPER_CONFIRMATORY,128,128,128,0,0,0,128,0,1,{},"PREREG_U1B named contrasts: rac4-od-noenh−rac4-od, ac4−rac4-od-noenh; ac4−od secondary here"
+u2b,PAPER_PREREG_DESIGN,224,224,224,0,0,0,224,0,16,{},SGSS-style dependency-closed adaptations
+u3,SUPPLEMENTARY,96,96,94,0,0,0,0,0,0,"{""wire4"": 2}",AC4 vs AC4.1 equivalence + WAN-S
+uc,CANARY_REFERENCE_CORRECTNESS,10,10,n/a,1,0,0,0,0,0,"{"""": 10}","canary, reference, correctness or instrumentation run"
+uc2,BROKEN_ADAPTATION,18,18,0,0,1,0,0,0,4,"{"""": 18}",SGSS-style v1 ignoring LoD parents; withdrawn
+uc3,CANARY_REFERENCE_CORRECTNESS,20,20,n/a,1,0,0,0,0,2,"{"""": 20}","canary, reference, correctness or instrumentation run"

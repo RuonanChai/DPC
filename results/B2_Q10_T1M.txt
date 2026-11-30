@@ -1,0 +1,16 @@
+trials 128 Q10 ok 128 T1M observed 123
+--- ac4 - od
+Q5 conds 16 pairs 32 median of cond medians 59120 cond better 16 min 35276 max 169818
+Q10 conds 16 pairs 32 median of cond medians 125986 cond better 16 min 27806 max 378350
+E2E_Q10 conds 16 pairs 32 median of cond medians 200297 cond better 16 min 129844 max 371576
+T1M (test reached, od reached) {(True, True): 31, (True, False): 1} paired dT1M median -3399 n 31
+--- strict - od
+Q5 conds 16 pairs 32 median of cond medians -1294 cond better 6 min -9248 max 26724
+Q10 conds 16 pairs 32 median of cond medians -908 cond better 8 min -38888 max 49906
+E2E_Q10 conds 16 pairs 32 median of cond medians -498 cond better 8 min -22832 max 36013
+T1M (test reached, od reached) {(True, True): 31, (True, False): 1} paired dT1M median 33 n 31
+--- od16k-ns - od
+Q5 conds 16 pairs 32 median of cond medians -22700 cond better 5 min -58872 max 16896
+Q10 conds 16 pairs 32 median of cond medians -50828 cond better 4 min -126345 max 40039
+E2E_Q10 conds 16 pairs 32 median of cond medians -33099 cond better 4 min -74894 max 42250
+T1M (test reached, od reached) {(False, True): 3, (True, True): 28, (False, False): 1} paired dT1M median 1068 n 28

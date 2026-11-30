@@ -1,0 +1,9 @@
+{
+ "rule": "u1b condition with lower-middle median gain (DPC-OD), repetition 1",
+ "condition": [
+  "hobbiton",
+  "random_walk"
+ ],
+ "median_gain": 2.593,
+ "pair": "u1b-hobbiton-random_walk-r1"
+}

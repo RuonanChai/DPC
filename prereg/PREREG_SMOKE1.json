@@ -1,0 +1,64 @@
+{
+ "epoch": "dls-v5-anytime-20261125",
+ "stage": "SMOKE1",
+ "written": "2026-11-25T07:12:55.996614+08:00",
+ "hypothesis": "H-AC: at any time a large share of delivered bytes sits in incomplete 65k-splat chunks and cannot be drawn. If each chunk is prefix-decodable (4096-splat blocks in native coarse-to-fine order), streamed, and committed under LoD-consistent partial residency, drawable splats rise earlier, child demand is exposed earlier, and quality-over-time rises.",
+ "expected_event_change": [
+  "first draw earlier (no whole-root wait)",
+  "incomplete (undrawable) bytes at t drop toward zero",
+  "more drawn splats at every checkpoint"
+ ],
+ "cost": "+1.3-2.6% lossless bytes, 16x decode/commit calls, parent mask updates on main thread + LoD worker",
+ "failure": "primary gate below not met, or any invariant violation, or frame pacing p99 worse than OD by >5 ms",
+ "disclosure": "n=1 AC canaries (orbit, cozy+coit) seen before this file; AC1 then rebuilt with worker/texture warm-up. Scoring code score.py fixed before this file. Reference protocol: native asset, frozen Spark, quiescent.",
+ "arms": {
+  "od": "frozen Spark 5e273c4e, native RAD",
+  "ac1": "spark.dls-v5-ac1 e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b on rac1 (lossless repack)"
+ },
+ "conditions_dev": [
+  "cozy orbit",
+  "cozy random_walk",
+  "coit orbit",
+  "coit random_walk"
+ ],
+ "net": "H20 150ms/20Mbps shaped local origin (server.mjs)",
+ "reps": 3,
+ "trials": 24,
+ "order": "pair order alternates OD-first / AC-first per rep; conditions interleaved",
+ "primary": "per-condition median paired delta of AUC-PSNR over 0.5-10 s (trapezoid over 10 checkpoints); cross-condition median",
+ "key_secondary": [
+  "5 s deadline PSNR (historical primary)",
+  "FV",
+  "min PSNR over checkpoints",
+  "AUC SSIM/LPIPS",
+  "Q5/Q10",
+  "frame dt p99",
+  "wire bytes"
+ ],
+ "gate": {
+  "primary_cross_condition_median": ">+0.5 dB",
+  "conditions_nonnegative": ">=3/4 on primary",
+  "deadline5s_cross_condition_median": ">=0 dB",
+  "fv": "lower in all 4"
+ },
+ "validity": "score.py reasons; invalid trials rerun once as engineering failure only if invalid for a non-quality reason; all attempts kept",
+ "held_out": "scenes hobbiton, poland; traces stop_go, burst_turn, smooth_walk; nets N0, WAN-S are not looked at for tuning",
+ "sha": {
+  "harness": {
+   "run.mjs": "b5c36913f1ec1a75e101d64b64f5dd607ed6a37ff307eb9e29284bd73f0c3b0e",
+   "server.mjs": "a1140dff70fe0b498ae46fe876c41f8e0b31d32d851d61ba7e18b84de94fdd3b",
+   "page.mjs": "3461eb66dac58437f3360477ada0314ea512f9485d646decda200e75f6812799",
+   "traces.mjs": "b0dcc1c6cd19e33eb050150c9da17c3fe6d7926f9b70fe2fc8cdaa17483337b9",
+   "nets.json": "14e5b54254fdff3b70bd7d6d96885b688f1798e6757ca15baf0a81d8ebb64e1b",
+   "arms.json": "ed5cb09a2440c7eabead24647e253d43cb61d32bede56f8d8026b8e6c53f5ea6"
+  },
+  "ac1": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b",
+  "score.py": "e7d37ff817ae9a88fdacf0932ddd7fe5a706308b87f7aa7d57bebc0a8a5b2169",
+  "rac1": [
+   "hobbiton 702b92009bf6aea560d2a2b5d9d6a919b612735d365e8f42aa40a9d843840a00",
+   "poland 2091129fd673566490bf6d7422006b420e1bed6f4662167f1df202b7e87bbe6c",
+   "cozy 42e06db8a57bea34d3f5ffdc480fe22f911d4e1ec70583f9089c183074ab2a73",
+   "coit 29a3e77996c79aa890908087da2601cff99760c104b024e19c7de364fc1222c2"
+  ]
+ }
+}

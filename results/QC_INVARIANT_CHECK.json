@@ -1,0 +1,32 @@
+{
+ "description": "partial-residency invariant: drawn splat indices checked against committed watermarks by harness/qc_observe.js in DPC trials with the QC observer",
+ "runs": [
+  "canary3/c3-ac3-coit-orbit",
+  "canary3/c3-ac3-cozy-orbit",
+  "canary4/c4-ac4-coit",
+  "canary4/c4-ac4-cozy",
+  "cn/cn-ac4-cozy-orbit",
+  "cn2/cn2-ac4-cozy-orbit",
+  "cn3/cn3-ac4-cozy-orbit",
+  "cn4/cn4-ac4-cozy-orbit",
+  "cn5/cn5-ac4-cozy-orbit",
+  "cn6/cn6-ac4-cozy-orbit",
+  "cn7/cn7-ac4-cozy-orbit",
+  "cn8/cn8-ac4-cozy-orbit",
+  "cn9/cn9-ac4-cozy-orbit",
+  "diag2/d2-coit-orbit-r1-ac2",
+  "optc/optc-coit-orbit-r0-ac4",
+  "optc/optc-poland-orbit-r0-ac4",
+  "optc2/optc2-coit-orbit-r0-ac4",
+  "optc2/optc2-poland-orbit-r0-ac4",
+  "qc1/qc1-ac1-coit",
+  "qc1/qc1-ac1-cozy",
+  "qc4/qc4-ac4-coit",
+  "qc4/qc4-ac4-cozy",
+  "qc4/qc4-ac4-hobbiton",
+  "qc4/qc4-ac4-poland"
+ ],
+ "n_runs": 24,
+ "checked_indices": 77111397,
+ "violations": 0
+}

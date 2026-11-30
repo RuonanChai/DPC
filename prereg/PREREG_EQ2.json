@@ -1,0 +1,14 @@
+{
+ "written": "2026-11-26T14:44:54.753620+08:00",
+ "class": "FINAL GOAL Phase 10 D: targeted correctness confirmation (no mechanism change)",
+ "question": "are the full-load RAC4 vs native render differences explained by runtime LoD/residency state rather than data (data already proven lossless)?",
+ "design": "coit: native and RAC4 both with max_pages=256 (same residency cap); cozy: two native runs (noise floor) + one RAC4 run; N0 reference-capture mode, 10 orbit checkpoints",
+ "criterion": "per scene: median PSNR(RAC4 vs native) >= median PSNR(native vs native) - 3 dB, OR every checkpoint with PSNR < 60 dB shows a differing drawn count -> attributed to runtime state; otherwise remains unexplained",
+ "trials": 5,
+ "budget": "126 + 4 (rac4eq) + 5 = 135 <= 200",
+ "sha": {
+  "harness/run_v6.mjs": "37b1c34845822cd9beff77c7e8dd6008524cdcf9a15eac9c4431285af3e9f304",
+  "harness/page_v4.mjs": "58f31f0299e5c3252dec9b1420789bbfa494a92fcb7648965105d8a4266b066c",
+  "fork/spark.dls-v5-ac41.module.js": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6"
+ }
+}

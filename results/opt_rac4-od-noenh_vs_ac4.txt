@@ -1,0 +1,42 @@
+ac4 - rac4-od-noenh: pairs 16 conditions 16
+auc_psnr             base_med    23.927 | cross-cond median    1.666 CI[1.020,2.079] worst-cond    0.575 | cond better 16/16 | pairs better 16/16
+psnr_5000            base_med    25.360 | cross-cond median    0.785 CI[0.391,1.145] worst-cond   -0.209 | cond better 15/16 | pairs better 15/16
+auc_psnr_5           base_med    18.935 | cross-cond median    2.598 CI[1.843,3.162] worst-cond    0.614 | cond better 16/16 | pairs better 16/16
+min_psnr             base_med     4.410 | cross-cond median    3.229 CI[0.939,9.286] worst-cond    0.000 | cond better 14/16 | pairs better 14/16
+psnr_1000            base_med     4.481 | cross-cond median   12.809 CI[9.088,16.330] worst-cond    6.615 | cond better 16/16 | pairs better 16/16
+psnr_2000            base_med    20.602 | cross-cond median    0.463 CI[-0.195,1.021] worst-cond   -0.892 | cond better 9/16 | pairs better 9/16
+psnr_3000            base_med    21.154 | cross-cond median    1.876 CI[1.392,2.645] worst-cond   -0.808 | cond better 15/16 | pairs better 15/16
+psnr_10000           base_med    27.997 | cross-cond median    0.349 CI[-0.010,0.726] worst-cond   -7.471 | cond better 12/16 | pairs better 12/16
+auc_ssim             base_med     0.677 | cross-cond median    0.042 CI[0.034,0.048] worst-cond    0.016 | cond better 16/16 | pairs better 16/16
+auc_lpips            base_med     0.349 | cross-cond median   -0.047 CI[-0.059,-0.031] worst-cond   -0.020 | cond better 16/16 | pairs better 16/16
+ssim_5000            base_med     0.739 | cross-cond median    0.019 CI[0.006,0.041] worst-cond   -0.002 | cond better 15/16 | pairs better 15/16
+lpips_5000           base_med     0.275 | cross-cond median   -0.029 CI[-0.053,-0.012] worst-cond    0.002 | cond better 15/16 | pairs better 15/16
+fv_ms                base_med  1183.650 | cross-cond median -653.000 CI[-662.854,-635.300] worst-cond -609.800 | cond better 16/16 | pairs better 16/16
+q5                   base_med 389897.500 | cross-cond median 27711.000 CI[4110.000,38839.000] worst-cond -8595.000 | cond better 13/16 | pairs better 13/16
+q10                  base_med 732145.000 | cross-cond median 105593.000 CI[42076.000,116089.000] worst-cond -23992.000 | cond better 15/16 | pairs better 15/16
+dt_p95               base_med    25.822 | cross-cond median   -2.660 CI[-3.345,-2.135] worst-cond   -0.810 | cond better 16/16 | pairs better 16/16
+dt_p99               base_med    38.358 | cross-cond median   -8.568 CI[-10.035,-7.209] worst-cond   -3.704 | cond better 16/16 | pairs better 16/16
+dt_max               base_med   231.700 | cross-cond median   -2.300 CI[-32.100,19.300] worst-cond   34.700 | cond better 8/16 | pairs better 8/16
+jank50               base_med     2.000 | cross-cond median   -1.000 CI[-1.000,-1.000] worst-cond    1.000 | cond better 13/16 | pairs better 13/16
+mb_5s                base_med    10.171 | cross-cond median    1.518 CI[1.399,1.677] worst-cond    1.379 | cond better 16/16 | pairs better 16/16
+mb_10s               base_med    22.672 | cross-cond median    1.391 CI[1.357,1.619] worst-cond    0.840 | cond better 16/16 | pairs better 16/16
+aborted_bytes        base_med 252697.000 | cross-cond median -252697.000 CI[-261272.538,-250698.000] worst-cond -228059.000 | cond better 16/16 | pairs better 16/16
+incomplete_mb_5000   base_med     0.969 | cross-cond median    1.496 CI[-0.072,1.688] worst-cond    1.770 | cond better 4/16 | pairs better 4/16
+idle5_frac           base_med     0.178 | cross-cond median   -0.114 CI[-0.125,-0.104] worst-cond   -0.102 | cond better 16/16 | pairs better 16/16
+per-condition median (auc_psnr, psnr_5000, fv_ms, min_psnr):
+   ('coit', 'burst_turn', 'H20') [1.23, 0.35, -658.9, 4.24, -0.05] n 1
+   ('coit', 'orbit', 'H20') [0.79, 0.43, -654.4, 0.25, -0.04] n 1
+   ('coit', 'random_walk', 'H20') [0.84, 0.42, -621.7, 2.76, -0.02] n 1
+   ('coit', 'stop_go', 'H20') [0.58, 1.11, -633.4, 0.2, -0.03] n 1
+   ('cozy', 'burst_turn', 'H20') [4.23, -0.21, -624.6, 4.41, -0.03] n 1
+   ('cozy', 'orbit', 'H20') [1.53, 0.27, -609.8, 0.94, -0.03] n 1
+   ('cozy', 'random_walk', 'H20') [0.65, 1.38, -651.6, 3.7, -0.03] n 1
+   ('cozy', 'stop_go', 'H20') [1.02, 0.91, -644.5, 4.24, -0.02] n 1
+   ('hobbiton', 'burst_turn', 'H20') [2.08, 1.57, -649.5, 14.33, -0.08] n 1
+   ('hobbiton', 'orbit', 'H20') [2.53, 0.23, -635.3, 15.04, -0.05] n 1
+   ('hobbiton', 'random_walk', 'H20') [2.27, 1.44, -661.3, 16.17, -0.05] n 1
+   ('hobbiton', 'stop_go', 'H20') [2.21, 0.66, -655.5, 14.99, -0.06] n 1
+   ('poland', 'burst_turn', 'H20') [1.83, 1.12, -824.2, 2.07, -0.08] n 1
+   ('poland', 'orbit', 'H20') [1.82, 1.24, -813.8, 0.0, -0.06] n 1
+   ('poland', 'random_walk', 'H20') [1.63, 0.55, -811.6, 1.64, -0.05] n 1
+   ('poland', 'stop_go', 'H20') [1.7, 1.06, -820.2, 0.0, -0.06] n 1

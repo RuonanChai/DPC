@@ -1,0 +1,5 @@
+# AMENDMENT OPT-OD A1 (2026-11-27T00:03:50.359458+08:00; after canary 1, before any main trial)
+Canary 1 (runs/optc, 8 trials): od-opt passed G1-G7 exactly in both trials (head 1 MiB single request; chunk-0 coverage exact, rest 758,584 / 540,192 bytes, dup 0, gap 0; no-store; 6 workers; native path).
+Single failure: G4 for the FROZEN baseline od on coit: server-side max concurrency 4 when aborted requests are counted (19 aborted same-URL ranges under Spark's default cache; an aborted request stays open in the server log until its socket closes). Excluding aborted requests it is 3; client-side (CDP, aborted included until loadingFailed) is 3.
+Fix (definition only; no code, asset, flag or harness change): G4 server-side concurrency uses the same definition as analysis/score.py max_wire (aborted requests excluded), which is the definition used for every earlier batch (U1b, U2b); client-side <= 3 unchanged.
+Per on_fail rule: ONE re-canary of 8 new trials (ids optc2-*) from the reserve. Reserve left: 16. Planned total: 8 + 8 + 64 = 80 <= 96.

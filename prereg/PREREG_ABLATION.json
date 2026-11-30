@@ -1,0 +1,48 @@
+{
+ "stage": "ABLATION",
+ "written_before": "any main-matrix result was scored",
+ "arms": [
+  "od",
+  "ac4",
+  "ac4-noprefix",
+  "ac4-nopace",
+  "ac4-nohead",
+  "ac4-cache",
+  "ac4-nowarm",
+  "ac4-lateslot",
+  "ac2"
+ ],
+ "conditions": [
+  [
+   "cozy",
+   "orbit"
+  ],
+  [
+   "coit",
+   "orbit"
+  ],
+  [
+   "hobbiton",
+   "stop_go"
+  ],
+  [
+   "poland",
+   "burst_turn"
+  ]
+ ],
+ "net": "H20",
+ "reps": 3,
+ "endpoint": "per-condition median paired delta ac4 minus each ablated arm (AUC-PSNR, psnr_5000, fv); a component is called necessary only if removing it lowers AUC or raises FV in >=3/4 conditions",
+ "ac2": "AC2 = same design without byte layering (rac1 asset)",
+ "epoch": "dls-v5-anytime-20261125",
+ "written": "2026-11-25T08:43:19.136978+08:00",
+ "ac4": "c11d0ec7bcb5ae30b9dda924b4a36cba1f729579f3e99c06f8f478955177841c",
+ "sha": {
+  "run_dyn.mjs": "ab4935d1b1d512b04e583f2cf43812a3fe3afea86e322aa992a17be7fbf9de26",
+  "server_dyn.mjs": "d2cf94ce27c4de045706ca5ecc4232e0a8cd4d08eaf358c422a7b483b0e9243c",
+  "page.mjs": "6c128f4f7034807549bad77e34950ab76685417d5e21075378a7f85b14cafadb",
+  "traces.mjs": "b0dcc1c6cd19e33eb050150c9da17c3fe6d7926f9b70fe2fc8cdaa17483337b9",
+  "arms_ext.json": "c6a1a9ad348e34e8489d93885b0301e11b0bbda6e8cb1f4603ff5b119e1fced6",
+  "nets_ext.json": "41671c3ead71990a078c72d7d722cd20355a6a964abbdc0a2c85065372e9696e"
+ }
+}

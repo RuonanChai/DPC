@@ -1,0 +1,902 @@
+{
+ "id": "PREREG_OPT_OD",
+ "status": "APPROVED by author via GOAL.md (2026-11-27: \"\u5b8c\u6210\u5df2\u6279\u51c6\u7684 Spark-Optimized OD \u8865\u5145\u5b9e\u9a8c\uff0c72\u6b21\u8d77\u6b65\uff0c\u4e0a\u965096\u6b21\"); hashed before any trial",
+ "written": "2026-11-26",
+ "author": "audit H (offline; no browser, no executor lock touched)",
+ "why": "Reviewer concern: most of DLS-AC's gain may come from easy fixes any baseline could adopt. No existing arm combines the original RAD asset with one-RTT start and warm-up (see audits/H_optbaseline/REPORT.md section 1-2); AC4.1 cannot express it by __acCfg alone (section 3). This batch measures it directly.",
+ "arms": {
+  "od": {
+   "module": "FROZEN (spark-main/dist/spark.module.js, sha 5e273c4ef22fea45e91b289d1afd989b25ed61efee96623c0be7f0ea32fd4515)",
+   "asset_dir": "native",
+   "init": ""
+  },
+  "od-opt": {
+   "module": "fork/spark.od-opt.module.js (to be built by authors from audits/H_optbaseline/build_odopt.DRAFT.py, copied to fork/build_odopt.py; frozen sha recorded at approval)",
+   "asset_dir": "native",
+   "init": "window.__optCfg={\"headStream\":true,\"noStore\":true,\"warm\":true,\"headBytes\":1048576};",
+   "definition": "Spark-Optimized OD = original RAD asset + frozen Spark on-demand pager + one-RTT start (one streamed Range request [0,1 MiB) carries header and the first bytes of root chunk 0; chunk 0 reuses them and requests only its remainder) + no-store on all Range requests + decoder-worker/texture warm-up. NO prefix commit, NO RAC4 asset, NO pacing / early slot release / non-awaited LoD pipeline / enhancement layer. Head request occupies one of the 3 fetch slots (AC4.1 rule).",
+   "draft_build_check": "anchors asserted unique against frozen 5e273c4e; draft output passes node --check (offline); NOT executed in a browser"
+  },
+  "rac4-od-noenh": {
+   "module": "fork/spark.dls-v5-ac41.module.js (d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6)",
+   "asset_dir": "rac4",
+   "init": "window.__acCfg={\"prefix\":false,\"headStream\":false,\"noStore\":false,\"warm\":false,\"earlySlot\":false,\"fastMs\":1e9,\"pipeline\":false,\"enh\":false};"
+  },
+  "ac4": {
+   "module": "fork/spark.dls-v5-ac41.module.js (d61af34e...)",
+   "asset_dir": "rac4",
+   "init": ""
+  }
+ },
+ "harness": {
+  "runner": "harness/run_v7.mjs (= run_v6 + arms_v6.json + CDP request log + worker-creation log + __optStats capture; runner-only instrumentation, identical for all arms)",
+  "page": "harness/page_v4.mjs",
+  "traces": "harness/traces_v3.mjs (U1b traces burst_turn, orbit, random_walk, stop_go only)",
+  "nets": "harness/nets_v5.json H20 = 150 ms RTT, 20 Mb/s",
+  "capture_s": 20,
+  "refs": "same reference renders as U1b/U2b",
+  "client": "same Jetson Thor, Chrome 156, 1280x720, cold profile per trial, Spark numFetchers 3",
+  "sha_to_record_at_approval": {
+   "run_v6.mjs": "37b1c34845822cd9beff77c7e8dd6008524cdcf9a15eac9c4431285af3e9f304",
+   "page_v4.mjs": "58f31f0299e5c3252dec9b1420789bbfa494a92fcb7648965105d8a4266b066c",
+   "traces_v3.mjs": "5fff6a5b4391c1cad71ad1f3f3c2b0b3ae8dfc32fa18db9322c746ccec001550",
+   "nets_v5.json": "a4c4fff2f8473d30703a3bb7e694d286b555b17d9e37d9cfb4d2f6f195e01631",
+   "arms_v5.json": "402e6b212f15b1653bc8c57aedcd69f49fe1b50fb62ca12cc9cd4cbd417b23f3",
+   "spark.dls-v5-ac41.module.js": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6",
+   "spark.od-nostore.module.js (precedent)": "b0479ee1927ede4552cb26dc77f3f001d3c2fae47b554f31904bde0246e2e2bb",
+   "arms_v6.json": "TBD",
+   "run_v7.mjs": "TBD",
+   "spark.od-opt.module.js": "TBD"
+  },
+  "sha_frozen": {
+   "harness/run_v7.mjs": "77de02bd80008db8d7353ed1aafccedac1b3b240b63ab74279c9eaec5ccd936b",
+   "harness/arms_v6.json": "22d6ceacb68ac6cb8072d496e8011b77d4d89dc5dd59841494a09358e9627114",
+   "fork/spark.od-opt.module.js": "f3bbbe3ae49130a85e394ac35ce7bfd03fbcc3a5fa318c746f68fa469e44b88a",
+   "fork/build_odopt.py": "5d0c471d305e1f86b1724ccdc9d3d570a14966d44c983a1a82de6c2a1126c4f3",
+   "harness/page_v4.mjs": "58f31f0299e5c3252dec9b1420789bbfa494a92fcb7648965105d8a4266b066c",
+   "harness/traces_v3.mjs": "5fff6a5b4391c1cad71ad1f3f3c2b0b3ae8dfc32fa18db9322c746ccec001550",
+   "harness/nets_v5.json": "a4c4fff2f8473d30703a3bb7e694d286b555b17d9e37d9cfb4d2f6f195e01631",
+   "fork/spark.dls-v5-ac41.module.js": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6",
+   "harness/server_dyn.mjs": "d2cf94ce27c4de045706ca5ecc4232e0a8cd4d08eaf358c422a7b483b0e9243c"
+  }
+ },
+ "design": {
+  "conditions": "4 scenes (cozy, hobbiton, coit, poland) x 4 traces (burst_turn, orbit, random_walk, stop_go) = 16, H20 only",
+  "main": "16 blocks x 4 arms x 1 rep = 64 trials; block = one (scene, trace); its 4 arms run consecutively",
+  "canary": "8 trials: {coit, poland} x orbit x 4 arms (coit = largest native root chunk 1.76 MB, poland = largest header 148 KB / 2-probe path); excluded from all confirmatory analysis",
+  "reserve": "<=24 trials, only to re-run whole blocks (4 trials) whose trials fail validity; never to add replicates",
+  "cap_total": 96,
+  "planned": 72,
+  "interleaving": "arm order within block from a 4x4 Williams square (each arm 4x in each position; first-order carry-over balanced), row = (trace index + scene index) mod 4; block order shuffled with seed 20261126; re-run blocks appended at the end with their original arm order",
+  "position_balance_check": {
+   "od@0": 4,
+   "od@1": 4,
+   "od@2": 4,
+   "od@3": 4,
+   "od-opt@0": 4,
+   "od-opt@1": 4,
+   "od-opt@2": 4,
+   "od-opt@3": 4,
+   "rac4-od-noenh@0": 4,
+   "rac4-od-noenh@1": 4,
+   "rac4-od-noenh@2": 4,
+   "rac4-od-noenh@3": 4,
+   "ac4@0": 4,
+   "ac4@1": 4,
+   "ac4@2": 4,
+   "ac4@3": 4
+  },
+  "precedence_counts": {
+   "od->od-opt": 4,
+   "od->rac4-od-noenh": 4,
+   "od->ac4": 4,
+   "od-opt->od": 4,
+   "od-opt->rac4-od-noenh": 4,
+   "od-opt->ac4": 4,
+   "rac4-od-noenh->od": 4,
+   "rac4-od-noenh->od-opt": 4,
+   "rac4-od-noenh->ac4": 4,
+   "ac4->od": 4,
+   "ac4->od-opt": 4,
+   "ac4->rac4-od-noenh": 4
+  }
+ },
+ "queue_canary": [
+  {
+   "id": "optc-coit-orbit-r0-od",
+   "arm": "od",
+   "scene": "coit",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 0,
+   "pair": "optc-coit-orbit-r0",
+   "obs": 1,
+   "qc": true
+  },
+  {
+   "id": "optc-coit-orbit-r0-od-opt",
+   "arm": "od-opt",
+   "scene": "coit",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 0,
+   "pair": "optc-coit-orbit-r0",
+   "obs": 1,
+   "qc": true
+  },
+  {
+   "id": "optc-coit-orbit-r0-ac4",
+   "arm": "ac4",
+   "scene": "coit",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 0,
+   "pair": "optc-coit-orbit-r0",
+   "obs": 1,
+   "qc": true
+  },
+  {
+   "id": "optc-coit-orbit-r0-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "coit",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 0,
+   "pair": "optc-coit-orbit-r0",
+   "obs": 1,
+   "qc": true
+  },
+  {
+   "id": "optc-poland-orbit-r0-ac4",
+   "arm": "ac4",
+   "scene": "poland",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 0,
+   "pair": "optc-poland-orbit-r0",
+   "obs": 1,
+   "qc": true
+  },
+  {
+   "id": "optc-poland-orbit-r0-od",
+   "arm": "od",
+   "scene": "poland",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 0,
+   "pair": "optc-poland-orbit-r0",
+   "obs": 1,
+   "qc": true
+  },
+  {
+   "id": "optc-poland-orbit-r0-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "poland",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 0,
+   "pair": "optc-poland-orbit-r0",
+   "obs": 1,
+   "qc": true
+  },
+  {
+   "id": "optc-poland-orbit-r0-od-opt",
+   "arm": "od-opt",
+   "scene": "poland",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 0,
+   "pair": "optc-poland-orbit-r0",
+   "obs": 1,
+   "qc": true
+  }
+ ],
+ "queue_main": [
+  {
+   "id": "opt-poland-random_walk-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "poland",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-random_walk-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "poland",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-random_walk-r1-od",
+   "arm": "od",
+   "scene": "poland",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-random_walk-r1-ac4",
+   "arm": "ac4",
+   "scene": "poland",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-burst_turn-r1-ac4",
+   "arm": "ac4",
+   "scene": "poland",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-burst_turn-r1-od",
+   "arm": "od",
+   "scene": "poland",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-burst_turn-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "poland",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-burst_turn-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "poland",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-stop_go-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "coit",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-stop_go-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "coit",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-stop_go-r1-od",
+   "arm": "od",
+   "scene": "coit",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-stop_go-r1-ac4",
+   "arm": "ac4",
+   "scene": "coit",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-orbit-r1-od",
+   "arm": "od",
+   "scene": "poland",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-orbit-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "poland",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-orbit-r1-ac4",
+   "arm": "ac4",
+   "scene": "poland",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-orbit-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "poland",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-random_walk-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "cozy",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-random_walk-r1-ac4",
+   "arm": "ac4",
+   "scene": "cozy",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-random_walk-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "cozy",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-random_walk-r1-od",
+   "arm": "od",
+   "scene": "cozy",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-random_walk-r1-ac4",
+   "arm": "ac4",
+   "scene": "hobbiton",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-random_walk-r1-od",
+   "arm": "od",
+   "scene": "hobbiton",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-random_walk-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "hobbiton",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-random_walk-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "hobbiton",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-burst_turn-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "coit",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-burst_turn-r1-ac4",
+   "arm": "ac4",
+   "scene": "coit",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-burst_turn-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "coit",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-burst_turn-r1-od",
+   "arm": "od",
+   "scene": "coit",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-stop_go-r1-ac4",
+   "arm": "ac4",
+   "scene": "cozy",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-stop_go-r1-od",
+   "arm": "od",
+   "scene": "cozy",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-stop_go-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "cozy",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-stop_go-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "cozy",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-orbit-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "hobbiton",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-orbit-r1-ac4",
+   "arm": "ac4",
+   "scene": "hobbiton",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-orbit-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "hobbiton",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-orbit-r1-od",
+   "arm": "od",
+   "scene": "hobbiton",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-burst_turn-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "hobbiton",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-burst_turn-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "hobbiton",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-burst_turn-r1-od",
+   "arm": "od",
+   "scene": "hobbiton",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-burst_turn-r1-ac4",
+   "arm": "ac4",
+   "scene": "hobbiton",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-orbit-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "cozy",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-orbit-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "cozy",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-orbit-r1-od",
+   "arm": "od",
+   "scene": "cozy",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-orbit-r1-ac4",
+   "arm": "ac4",
+   "scene": "cozy",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-random_walk-r1-od",
+   "arm": "od",
+   "scene": "coit",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-random_walk-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "coit",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-random_walk-r1-ac4",
+   "arm": "ac4",
+   "scene": "coit",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-random_walk-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "coit",
+   "trace": "random_walk",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-random_walk-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-orbit-r1-ac4",
+   "arm": "ac4",
+   "scene": "coit",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-orbit-r1-od",
+   "arm": "od",
+   "scene": "coit",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-orbit-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "coit",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-coit-orbit-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "coit",
+   "trace": "orbit",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-coit-orbit-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-burst_turn-r1-od",
+   "arm": "od",
+   "scene": "cozy",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-burst_turn-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "cozy",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-burst_turn-r1-ac4",
+   "arm": "ac4",
+   "scene": "cozy",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-cozy-burst_turn-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "cozy",
+   "trace": "burst_turn",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-cozy-burst_turn-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-stop_go-r1-od",
+   "arm": "od",
+   "scene": "hobbiton",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-stop_go-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "hobbiton",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-stop_go-r1-ac4",
+   "arm": "ac4",
+   "scene": "hobbiton",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-hobbiton-stop_go-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "hobbiton",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-hobbiton-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-stop_go-r1-rac4-od-noenh",
+   "arm": "rac4-od-noenh",
+   "scene": "poland",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-stop_go-r1-ac4",
+   "arm": "ac4",
+   "scene": "poland",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-stop_go-r1-od-opt",
+   "arm": "od-opt",
+   "scene": "poland",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-stop_go-r1",
+   "obs": 1
+  },
+  {
+   "id": "opt-poland-stop_go-r1-od",
+   "arm": "od",
+   "scene": "poland",
+   "trace": "stop_go",
+   "net": "H20",
+   "rep": 1,
+   "pair": "opt-poland-stop_go-r1",
+   "obs": 1
+  }
+ ],
+ "canary_gates": {
+  "rule": "ALL must pass in ALL 8 canary trials before any main trial is queued; canary AUC/PSNR are not looked at beyond the QC fields listed",
+  "G1_module": "od-opt module sha equals the approved frozen sha; rebuild from fork/build_odopt.py reproduces it; od, rac4-od-noenh, ac4 shas equal 5e273c4e / d61af34e",
+  "G2_head": "od-opt: window.__optStats.head_reqs == 1, head_bytes == 1048576, no frozen probe requests (server log: exactly one Range starting at byte 0), errors == []",
+  "G3_chunk0": "od-opt: server log ranges covering chunk 0 = exactly [chunksStart, chunksStart+chunks[0].bytes) as the union of the head request tail and ONE rest request, no overlap (dup bytes 0), gap_bytes == 0; rest_bytes == header+chunk0 - 1 MiB (coit 758,584; poland 540,192)",
+  "G4_wire": "client-side (qc_observe, including aborted) and server-side max concurrent Range requests <= 3 for every arm",
+  "G5_nostore": "od-opt and ac4: from_disk_cache == 0 and every request carries cache mode no-store; od and rac4-od-noenh: unchanged default cache",
+  "G6_warm": "od-opt: 4 decode workers created before the head response completes (worker creation timestamps), no warm:* errors",
+  "G7_render": "od-opt first visible reached; final 10 s capture valid; native decode path used (no RAC1 errors, no __acStats present)",
+  "G8_harness": "same score.py validity as U1b/U2b (valid==True, monotonic samples, n_206 ok, no non-206, no first-visible miss)",
+  "on_fail": "stop; fix; written amendment; ONE re-canary (8 new trials taken from the reserve). Second canary failure -> abandon the batch and report od-opt as not realisable under this budget"
+ },
+ "trial_validity": "score.py valid==True AND gates G2-G5 for that trial's arm (computed from logs only; no image metric inspected). Invalid -> whole block re-run from reserve.",
+ "endpoints": {
+  "primary": "AUC-PSNR 0.5-10 s, paired within block: ac4 - od-opt",
+  "secondary": [
+   "od-opt - od (AUC-PSNR)",
+   "ac4 - rac4-od-noenh (replication of U1b +1.775 [1.249, 2.070])",
+   "od-opt - rac4-od-noenh"
+  ],
+  "descriptive": [
+   "fv_ms",
+   "q10",
+   "psnr_5000",
+   "auc_psnr_5",
+   "dt_p95",
+   "mb_10s",
+   "share = (od-opt - od)/(ac4 - od) per condition (median, range)"
+  ]
+ },
+ "estimator": "identical to analysis/pairs.py: per-condition median of paired diffs (n=1 per condition here), cross-condition median, condition-cluster bootstrap 4000 draws seed 20261125, 95% percentile CI",
+ "decision_rules": {
+  "primary": "'DLS-AC retains a gain over Spark-Optimized OD at H20' iff the 95% CI lower bound of median(ac4 - od-opt) > 0. Additionally report whether the lower bound exceeds +1.0 dB (i.e. more than ~1/3 of the U1b ac4 - od gain survives in the worst bootstrap case).",
+  "secondary": "Holm over the 3 secondary contrasts at alpha 0.05 (bootstrap CI excludes 0 at the Holm-adjusted level); descriptive metrics not tested",
+  "noise_floor": "A/A from U1 ac4 vs ac4-orig: AUC -0.09 [-0.42, +0.10], worst condition -0.70; with n=1 per condition no single-condition value is interpreted",
+  "predictions_from_audit_H": {
+   "od-opt - od": "+0.2 to +0.7 dB (shift model; RAC4 no-prefix bundle calibration +0.20/+0.40); ceiling ~+1.25 dB",
+   "ac4 - od-opt": "+1.9 to +2.5 dB; >= +1.4 dB under the hard ceiling",
+   "note": "predictions are scored, not used as decision thresholds"
+  }
+ },
+ "stop_rules": [
+  "no AUC/PSNR/LPIPS of any main trial inspected before all 64 main trials are valid or the reserve is exhausted",
+  "reserve exhausted (>6 blocks re-run) or any arm invalid in >10% of its trials -> stop, report as incomplete, no confirmatory claim",
+  "od-opt module frozen at canary pass; no code, asset, flag or harness change during main; any change = new prereg",
+  "no extra reps, conditions or networks added based on results; non-H20 networks, real networks and N0 are out of scope and need a separate prereg",
+  "all results (positive, null, negative, invalid) reported"
+ ],
+ "claims_allowed": [
+  "H20 loopback-shaped, 4 scenes x 4 traces: ac4 vs Spark-Optimized OD (this definition) and the share of ac4 - od attributable to the three easy fixes on the native asset"
+ ],
+ "claims_not_allowed": [
+  "other networks, real networks, N0 or other easy fixes (finer chunks, pacing, early slot release, pipeline) - not tested here",
+  "that od-opt is the best possible Spark baseline"
+ ],
+ "author_decisions_open": [
+  "headBytes 1 MiB (parity with ac4; native root chunk not fully inside the head: 57-74%) vs 2 MiB (true single request for header+chunk 0, spills 0.29-0.68 MB of chunk 1)",
+  "whether the non-awaited LoD update pipeline (format-independent) belongs to the easy-fix set; default here: excluded per the reviewer's definition",
+  "Alt-B budget: drop rac4-od-noenh (already 32 U1b pairs) and spend 32 trials on a second rep of {od-opt, ac4} -> primary n=2 per condition"
+ ],
+ "approved": "2026-11-26T23:59:40.602098+08:00",
+ "author_decisions": {
+  "headBytes": "1 MiB (default; parity with ac4)",
+  "pipeline": "excluded from easy-fix set (default)",
+  "alt_B": "not used; 4-arm design"
+ }
+}

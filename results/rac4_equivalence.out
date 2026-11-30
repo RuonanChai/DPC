@@ -1,0 +1,4 @@
+coit cps 11 PSNR min/median 29.1/47.8 SSIM min 0.9205 px>1 grey max 0.5263 pose max 0.00e+00 enhanced 439 of chunks 439
+cozy cps 10 PSNR min/median 45.8/58.2 SSIM min 0.9944 px>1 grey max 0.0545 pose max 0.00e+00 enhanced 120 of chunks 120
+hobbiton cps 10 PSNR min/median 46.6/99.0 SSIM min 0.9970 px>1 grey max 0.0480 pose max 0.00e+00 enhanced 234 of chunks 234
+poland cps 10 PSNR min/median 94.2/99.0 SSIM min 1.0000 px>1 grey max 0.0000 pose max 0.00e+00 enhanced 359 of chunks 359
