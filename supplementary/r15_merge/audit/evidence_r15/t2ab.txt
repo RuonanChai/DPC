@@ -1,0 +1,105 @@
+== (a) n = 120 arms {'ac4': 106, 'ac4-orig': 14} nets {'H20': 32, 'WANS': 30, 'IVM': 24, 'H5': 16, 'B30': 6, 'B50': 6, 'B80': 6} mu=6.5665 MB/s (52.5 Mb/s)
+ pooled Spearman(rho,W_proc)=0.910  (rho,dt_p95)=0.924
+ within-network, centred by network median: Spearman W_proc=-0.000  dt_p95=-0.109
+ within-network, centred by network mean: Spearman W_proc=-0.025  dt_p95=-0.120
+ within-network ranks pooled (Spearman of within-net ranks): W_proc=0.239 dt_p95=0.352
+   per network B30   n= 6 rho range [0.570,0.571]  Spearman W_proc=-0.429 dt_p95=+0.029
+   per network B50   n= 6 rho range [0.920,0.950]  Spearman W_proc=+0.029 dt_p95=-0.486
+   per network B80   n= 6 rho range [1.395,1.522]  Spearman W_proc=+0.714 dt_p95=-0.657
+   per network H20   n=32 rho range [0.370,0.381]  Spearman W_proc=-0.309 dt_p95=-0.008
+   per network H5    n=16 rho range [0.095,0.095]  Spearman W_proc=+0.323 dt_p95=+0.396
+   per network IVM   n=24 rho range [0.189,0.190]  Spearman W_proc=+0.146 dt_p95=+0.226
+   per network WANS  n=30 rho range [0.882,0.952]  Spearman W_proc=-0.051 dt_p95=+0.070
+ n-weighted mean of per-network Spearman: W_proc=-0.007 dt_p95=+0.058
+ over 7 network medians: W_proc=0.929 dt_p95=0.964
+ excluding the 14 ac4-orig (AC4 build) trials, n=106: pooled W_proc=0.901 dt_p95=0.934
+   centred (median) W_proc=0.015 dt_p95=-0.148
+
+== (b) cells 48 batches ['abl', 'abl2', 'b2', 'b3', 'b4', 'bw', 'iv', 'main', 'nets', 'u0', 'u1b', 'u3'] nets ['B30', 'B50', 'B80', 'H20', 'H5', 'IVM', 'IVV', 'N0', 'VAR', 'WANS']
+ all cells                                                              n=48 sign 42/48 Spearman 0.885
+ without ac4 - od in abl and main (preceding build)                     n=46 sign 40/46 Spearman 0.877
+ non-fitting cells (exclude u1b/b2 at H20 and N0)                       n=34 sign 29/34 Spearman 0.847
+ non-fitting and without preceding-build cells                          n=32 sign 27/32 Spearman 0.831
+ dedup (contrast,net): median over batches                              n=36 sign 30/36 Spearman 0.814
+ |dPSNR|>0.3                                                            n=40 sign 37/40 Spearman 0.891
+ n_cond>=6                                                              n=31 sign 29/31 Spearman 0.918
+ excluding N0 (loopback)                                                n=41 sign 36/41 Spearman 0.838
+
+ fitting cells (14 expected):
+   od16k-ns - od                b2    H20   n_cond=16 dPSNR=+0.416 pred=+0.151
+   od16k-ns - od                nets  N0    n_cond= 8 dPSNR=-0.610 pred=-0.801
+   ac4 - ac4-noprefix           u0    N0    n_cond= 8 dPSNR=+0.421 pred=-0.260
+   rac4-od-noenh - od           u1b   H20   n_cond=16 dPSNR=+1.069 pred=+0.260
+   rac4-od - od                 u0    N0    n_cond= 8 dPSNR=-1.579 pred=-0.300
+   rac4-od - od                 u1b   H20   n_cond=16 dPSNR=+0.908 pred=+0.263
+   ac4 - rac4-od-noenh          u1b   H20   n_cond=16 dPSNR=+1.775 pred=+0.285
+   ac4 - rac4-od                u0    N0    n_cond= 8 dPSNR=-0.778 pred=-0.260
+   ac4 - rac4-od                u1b   H20   n_cond=16 dPSNR=+2.157 pred=+0.279
+   ac4 - od                     b2    H20   n_cond=16 dPSNR=+2.907 pred=+0.566
+   ac4 - od                     nets  N0    n_cond= 8 dPSNR=-1.924 pred=-0.560
+   ac4 - od                     u0    N0    n_cond= 8 dPSNR=-2.180 pred=-0.560
+   ac4 - od                     u1b   H20   n_cond=16 dPSNR=+2.662 pred=+0.566
+   ac4 - od                     u3    N0    n_cond= 8 dPSNR=-2.039 pred=-0.560
+ sign mismatches (all 48):
+   od16k-ns - od                nets  WANS  n_cond= 8 dPSNR=+0.273 pred=-0.043 fitting=False
+   ac4 - ac4-noprefix           u0    N0    n_cond= 8 dPSNR=+0.421 pred=-0.260 fitting=True
+   ac4-s2048 - ac4              b3    H20   n_cond= 4 dPSNR=-0.022 pred=+0.004 fitting=False
+   rac4-od-noenh - od           bw    B50   n_cond= 2 dPSNR=-0.211 pred=+0.331 fitting=False
+   rac4-od-noenh - od           bw    B80   n_cond= 2 dPSNR=-0.780 pred=+0.219 fitting=False
+   ac4 - rac4-od-noenh          bw    B80   n_cond= 2 dPSNR=+1.098 pred=-0.195 fitting=False
+ sign mismatches in the dedup set:
+   ac4 - ac4-noprefix           N0    dPSNR=+0.421 pred=-0.260
+   ac4 - rac4-od-noenh          B80   dPSNR=+1.098 pred=-0.195
+   ac4-s2048 - ac4              H20   dPSNR=-0.022 pred=+0.004
+   od16k-ns - od                WANS  dPSNR=+0.273 pred=-0.043
+   rac4-od-noenh - od           B50   dPSNR=-0.211 pred=+0.331
+   rac4-od-noenh - od           B80   dPSNR=-0.780 pred=+0.219
+ all 48 cells:
+   od16k-ns - od                b2    H20   n_cond=16 dPSNR=+0.416 pred=+0.151 fit=True
+   od16k-ns - od                main  H20   n_cond=16 dPSNR=+0.115 pred=+0.150 fit=False
+   od16k-ns - od                nets  H20   n_cond= 4 dPSNR=+0.003 pred=+0.152 fit=False
+   od16k-ns - od                nets  H5    n_cond= 8 dPSNR=+1.771 pred=+1.296 fit=False
+   od16k-ns - od                nets  N0    n_cond= 8 dPSNR=-0.610 pred=-0.801 fit=True
+   od16k-ns - od                nets  VAR   n_cond= 8 dPSNR=+0.907 pred=+0.286 fit=False
+   od16k-ns - od                nets  WANS  n_cond= 8 dPSNR=+0.273 pred=-0.043 fit=False
+   ac4 - ac4-noprefix           abl2  H20   n_cond= 4 dPSNR=+1.298 pred=+0.279 fit=False
+   ac4 - ac4-noprefix           u0    N0    n_cond= 8 dPSNR=+0.421 pred=-0.260 fit=True
+   ac4-s2048 - ac4              b3    H20   n_cond= 4 dPSNR=-0.022 pred=+0.004 fit=False
+   ac4-s8192 - ac4              b3    H20   n_cond= 4 dPSNR=-0.125 pred=-0.008 fit=False
+   ac4-s16384 - ac4             b3    H20   n_cond= 4 dPSNR=-0.300 pred=-0.024 fit=False
+   rac4-od-noenh - od           bw    B30   n_cond= 2 dPSNR=+1.136 pred=+0.368 fit=False
+   rac4-od-noenh - od           bw    B50   n_cond= 2 dPSNR=-0.211 pred=+0.331 fit=False
+   rac4-od-noenh - od           bw    B80   n_cond= 2 dPSNR=-0.780 pred=+0.219 fit=False
+   rac4-od-noenh - od           u1b   H20   n_cond=16 dPSNR=+1.069 pred=+0.260 fit=True
+   rac4-od - od                 iv    IVM   n_cond=12 dPSNR=+1.034 pred=+0.335 fit=False
+   rac4-od - od                 iv    IVV   n_cond=12 dPSNR=+0.501 pred=+0.288 fit=False
+   rac4-od - od                 u0    N0    n_cond= 8 dPSNR=-1.579 pred=-0.300 fit=True
+   rac4-od - od                 u1b   H20   n_cond=16 dPSNR=+0.908 pred=+0.263 fit=True
+   ac4 - rac4-od-noenh          bw    B30   n_cond= 2 dPSNR=+0.747 pred=+0.189 fit=False
+   ac4 - rac4-od-noenh          bw    B50   n_cond= 2 dPSNR=+0.717 pred=+0.087 fit=False
+   ac4 - rac4-od-noenh          bw    B80   n_cond= 2 dPSNR=+1.098 pred=-0.195 fit=False
+   ac4 - rac4-od-noenh          u1b   H20   n_cond=16 dPSNR=+1.775 pred=+0.285 fit=True
+   ac4 - rac4-od                iv    IVM   n_cond=12 dPSNR=+2.387 pred=+0.531 fit=False
+   ac4 - rac4-od                iv    IVV   n_cond=12 dPSNR=+2.096 pred=+0.351 fit=False
+   ac4 - rac4-od                u0    N0    n_cond= 8 dPSNR=-0.778 pred=-0.260 fit=True
+   ac4 - rac4-od                u1b   H20   n_cond=16 dPSNR=+2.157 pred=+0.279 fit=True
+   ac4 - od                     abl   H20   n_cond= 4 dPSNR=+2.702 pred=+0.566 fit=False
+   ac4 - od                     abl2  H20   n_cond= 4 dPSNR=+2.525 pred=+0.565 fit=False
+   ac4 - od                     b2    H20   n_cond=16 dPSNR=+2.907 pred=+0.566 fit=True
+   ac4 - od                     b4    H5    n_cond= 8 dPSNR=+4.487 pred=+1.847 fit=False
+   ac4 - od                     b4    VAR   n_cond= 8 dPSNR=+2.918 pred=+0.583 fit=False
+   ac4 - od                     bw    B30   n_cond= 2 dPSNR=+2.173 pred=+0.558 fit=False
+   ac4 - od                     bw    B50   n_cond= 2 dPSNR=+0.592 pred=+0.423 fit=False
+   ac4 - od                     bw    B80   n_cond= 2 dPSNR=+0.273 pred=+0.023 fit=False
+   ac4 - od                     iv    IVM   n_cond=12 dPSNR=+3.397 pred=+0.889 fit=False
+   ac4 - od                     iv    IVV   n_cond=12 dPSNR=+2.752 pred=+0.658 fit=False
+   ac4 - od                     main  H20   n_cond=16 dPSNR=+2.861 pred=+0.566 fit=False
+   ac4 - od                     nets  H20   n_cond= 4 dPSNR=+2.883 pred=+0.565 fit=False
+   ac4 - od                     nets  H5    n_cond= 8 dPSNR=+4.477 pred=+1.848 fit=False
+   ac4 - od                     nets  N0    n_cond= 8 dPSNR=-1.924 pred=-0.560 fit=True
+   ac4 - od                     nets  VAR   n_cond= 8 dPSNR=+2.587 pred=+0.583 fit=False
+   ac4 - od                     nets  WANS  n_cond= 8 dPSNR=+1.957 pred=+0.333 fit=False
+   ac4 - od                     u0    N0    n_cond= 8 dPSNR=-2.180 pred=-0.560 fit=True
+   ac4 - od                     u1b   H20   n_cond=16 dPSNR=+2.662 pred=+0.566 fit=True
+   ac4 - od                     u3    N0    n_cond= 8 dPSNR=-2.039 pred=-0.560 fit=True
+   ac4 - od                     u3    WANS  n_cond= 8 dPSNR=+1.398 pred=+0.329 fit=False

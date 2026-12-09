@@ -92,13 +92,13 @@ def pct(a, p):
 def dataset_info(jpath, delivery):
     p = jpath
     rules = [
-        ('experiments/maylike_slow_q5_20261027/wifi_burst_n5', 'MQ5_wifi_burst_n5', 'Wi-Fi 5 GHz 802.11ax (CMCC-99HJ-5G; 00_plan/NETWORK_SNAPSHOT.json)'),
-        ('experiments/maylike_slow_q5_20261027/02_clean_wifi_repro', 'MQ5_clean_wifi_n10', 'Wi-Fi (CMCC-99HJ-5G; dir name + NETWORK_SNAPSHOT)'),
+        ('experiments/maylike_slow_q5_20261027/wifi_burst_n5', 'MQ5_wifi_burst_n5', 'Wi-Fi 5 GHz 802.11ax (<home-wifi-ssid>; 00_plan/NETWORK_SNAPSHOT.json)'),
+        ('experiments/maylike_slow_q5_20261027/02_clean_wifi_repro', 'MQ5_clean_wifi_n10', 'Wi-Fi (<home-wifi-ssid>; dir name + NETWORK_SNAPSHOT)'),
         ('experiments/maylike_slow_q5_20261027/04_ethernet_cdp_n8/formal_n8', 'MQ5_ethernet_formal_n8', 'Ethernet (dir name/PLAN)'),
         ('experiments/maylike_slow_q5_20261027/04_ethernet_cdp_n8', 'MQ5_ethernet_canary', 'Ethernet (dir name)'),
         ('experiments/maylike_slow_q5_20261027/05_hobbiton_wifi_n8', 'MQ5_hobbiton_wifi_n8', 'Wi-Fi (dir name)'),
         ('experiments/maylike_slow_q5_20261027/08_maylike_early3wide_probe', 'MQ5_early3_probe', 'Ethernet (08 PLAN.md)'),
-        ('experiments_mirror_20261027/DLS_MMSYS_REVIEW_20261025/gate_n5_wifi', 'MMSYS_gate_n5_wifi', 'Wi-Fi CMCC-99HJ-5G (NETWORK_PROVENANCE.csv)'),
+        ('experiments_mirror_20261027/DLS_MMSYS_REVIEW_20261025/gate_n5_wifi', 'MMSYS_gate_n5_wifi', 'Wi-Fi <home-wifi-ssid> (NETWORK_PROVENANCE.csv)'),
         ('experiments_mirror_20261027/DLS_MMSYS_REVIEW_20261025/gate_n5', 'MMSYS_gate_n5', 'wired Ethernet (NETWORK_PROVENANCE.csv)'),
         ('experiments_mirror_20261027', 'MIRROR_canary', 'unrecorded'),
         ('tmm_physical_campaigns_20261028', 'TMM_PHYS_' + (p.split('/')[1] if len(p.split('/')) > 1 else ''), 'Ethernet native (campaign notes: native_ethernet)'),

@@ -1,0 +1,58 @@
+{
+ "od": {
+  "module": "FROZEN",
+  "asset_dir": "native",
+  "init": ""
+ },
+ "strict": {
+  "module": "FROZEN",
+  "asset_dir": "native",
+  "init": "window.__sparkSdlK=4;window.__sparkSdlGate='strict';"
+ },
+ "od-ns": {
+  "module": "spark.od-nostore.module.js",
+  "asset_dir": "native",
+  "init": ""
+ },
+ "ac1": {
+  "module": "spark.dls-v5-ac1.module.js",
+  "asset_dir": "rac1",
+  "init": ""
+ },
+ "od16k": {
+  "module": "FROZEN",
+  "asset_dir": "fine16k",
+  "init": ""
+ },
+ "od16k-ns": {
+  "module": "spark.od-nostore.module.js",
+  "asset_dir": "fine16k",
+  "init": ""
+ },
+ "ac2": {
+  "module": "spark.dls-v5-ac2.module.js",
+  "asset_dir": "rac1",
+  "init": ""
+ },
+ "ac3": {
+  "module": "spark.dls-v5-ac3.module.js",
+  "asset_dir": "rac3",
+  "init": ""
+ },
+ "ac3c": {
+  "module": "spark.dls-v5-ac3c.module.js",
+  "asset_dir": "rac3",
+  "init": ""
+ },
+ "ac4": {
+  "module": "spark.dls-v5-ac4.module.js",
+  "asset_dir": "rac4",
+  "init": ""
+ },
+ "v3": {
+  "module": "spark.dls-next-v3.module.js",
+  "asset_dir": "native",
+  "init": "",
+  "sidecar_json": true
+ }
+}

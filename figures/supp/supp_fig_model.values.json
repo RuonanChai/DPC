@@ -1,0 +1,47 @@
+{
+ "stats": {
+  "all": {
+   "n": 48,
+   "right": 42,
+   "spearman": 0.885
+  },
+  "non_fitting": {
+   "n": 34,
+   "right": 29,
+   "spearman": 0.847
+  },
+  "without_preceding": {
+   "n": 46,
+   "right": 40,
+   "spearman": 0.877
+  }
+ },
+ "fitting": [
+  "od16k-ns - od|b2|H20",
+  "od16k-ns - od|nets|N0",
+  "ac4 - ac4-noprefix|u0|N0",
+  "rac4-od-noenh - od|u1b|H20",
+  "rac4-od - od|u0|N0",
+  "rac4-od - od|u1b|H20",
+  "ac4 - rac4-od-noenh|u1b|H20",
+  "ac4 - rac4-od|u0|N0",
+  "ac4 - rac4-od|u1b|H20",
+  "ac4 - od|b2|H20",
+  "ac4 - od|nets|N0",
+  "ac4 - od|u0|N0",
+  "ac4 - od|u1b|H20",
+  "ac4 - od|u3|N0"
+ ],
+ "preceding": [
+  "ac4 - od|abl|H20",
+  "ac4 - od|main|H20"
+ ],
+ "wrong_sign": [
+  "od16k-ns - od|nets|WANS",
+  "ac4 - ac4-noprefix|u0|N0",
+  "ac4-s2048 - ac4|b3|H20",
+  "rac4-od-noenh - od|bw|B50",
+  "rac4-od-noenh - od|bw|B80",
+  "ac4 - rac4-od-noenh|bw|B80"
+ ]
+}

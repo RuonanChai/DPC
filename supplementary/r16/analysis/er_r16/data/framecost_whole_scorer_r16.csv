@@ -1,0 +1,5 @@
+batch,net,n_conditions,n_pairs,primary,auxiliary,source
+u1b,H20,16,32,1.2812499999999938,1.4274999999999984,results/PAIRS_u1b_od_vs_ac4.csv
+bw,B30,2,6,3.657499999999981,3.715,results/PAIRS_bw_od_vs_ac4.csv
+bw,B50,2,6,10.392499999999993,8.045000000000003,results/PAIRS_bw_od_vs_ac4.csv
+bw,B80,2,6,11.332499999999998,10.542500000000002,results/PAIRS_bw_od_vs_ac4.csv

@@ -1,5 +1,6 @@
 5e273c4ef22fea45e91b289d1afd989b25ed61efee96623c0be7f0ea32fd4515  vendor/spark/dist/spark.module.js (frozen Spark build, all arms)
 d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6  spark.dls-v5-ac41.module.js (DPC; PD-OD and PD-OD+E by configuration)
+c11d0ec7bcb5ae30b9dda924b4a36cba1f729579f3e99c06f8f478955177841c  spark.dls-v5-ac4.module.js (preceding AC4 build: batches main, abl, smoke2; Supplementary Table VIII)
 f3bbbe3ae49130a85e394ac35ce7bfd03fbcc3a5fa318c746f68fa469e44b88a  spark.od-opt.module.js (OD-Opt)
 729b67c7e1feb8d8acd3a94531bcb0c57bdf4f128ce599ce49408d40bd688caf  spark.rank-native.module.js (PRoGS-style, original asset)
 7820ec303b74ad0f68dc6db9f8434e8592cfb6755adbae33763f9f68a1abb0bd  spark.rank-rac4.module.js (PRoGS-style, repacked asset)

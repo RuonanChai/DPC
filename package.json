@@ -1,0 +1,15 @@
+{
+  "name": "dpc-harness",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pinned runtime dependencies of the DPC measurement harness (Playwright driver and three.js served to the page).",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "playwright": "1.59.1",
+    "three": "0.180.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup_node_deps.mjs"
+  }
+}

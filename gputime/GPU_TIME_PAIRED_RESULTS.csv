@@ -1,0 +1,142 @@
+kind,contrast,sampling,metric,a,b,delta,n,claim_level
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,frame_p50,16.7,16.6,0.09999999999999787,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,frame_p95,21.094999999999995,20.9,0.19499999999999673,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,frame_p99,26.23799999999999,25.938999999999997,0.2989999999999924,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,fv_ms,456.5,433.1,23.399999999999977,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,bytes_MB_w10,24.216549,23.58268,0.6338690000000007,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,requests_w10,25,25,0.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,active_5s,414949.0,398792.0,16157.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,active_10s,857867.0,872473.0,-14606.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,render_cpu_p95,2.4,2.1,0.2999999999999998,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,longtask_ms_w10,555,519,36.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,heap_peak_MB,817.0660524368286,841.857180595398,-24.791128158569336,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,cpu_ms_renderer_main,8420,8770,-350.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,cpu_ms_renderer_workers,28400,28910,-510.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,cpu_ms_gpu_main,2170,1960,210.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-ac4-on - gtc-cozy-H20-ac4-off,every1,cpu_util_cores,2.8532215401507215,2.92103948025987,-0.06781794010914854,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,frame_p50,16.6,16.7,-0.09999999999999787,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,frame_p95,19.3,19.0,0.3000000000000007,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,frame_p99,27.0,25.939999999999962,1.0600000000000378,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,fv_ms,1307,1316.6,-9.599999999999909,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,bytes_MB_w10,22.788227,22.74662,0.04160699999999906,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,requests_w10,31,31,0.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,active_5s,292119.0,243702.0,48417.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,active_10s,641672.0,645236.0,-3564.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,render_cpu_p95,1.0750000000000002,0.975,0.1000000000000002,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,longtask_ms_w10,481,535,-54.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,heap_peak_MB,607.8564395904541,626.0685682296753,-18.21212863922119,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,cpu_ms_renderer_main,6890,6330,560.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,cpu_ms_renderer_workers,25880,26130,-250.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,cpu_ms_gpu_main,1850,1970,-120.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on - gtc-cozy-H20-od-off,every1,cpu_util_cores,2.6348082007282883,2.534845381425788,0.09996281930250017,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,frame_p50,24.0,24.5,-0.5,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,frame_p95,47.419999999999995,41.29999999999999,6.1200000000000045,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,frame_p99,62.03199999999998,71.56400000000001,-9.532000000000025,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,fv_ms,543.9,674.3,-130.39999999999998,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,bytes_MB_w10,328.289184,320.033176,8.256007999999952,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,requests_w10,319,311,8.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,active_5s,1037129.0,1523258.0,-486129.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,active_10s,2494566.0,2530439.0,-35873.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,render_cpu_p95,2.719999999999993,2.8999999999999773,-0.17999999999998417,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,longtask_ms_w10,550,708,-158.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,heap_peak_MB,2162.7860918045044,2073.780453681946,89.0056381225586,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,cpu_ms_renderer_main,7620,8090,-470.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,cpu_ms_renderer_workers,34970,33430,1540.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,cpu_ms_gpu_main,1540,1560,-20.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on - gtc-coit-N0-ac4-off,every1,cpu_util_cores,2.71732643723891,2.7167833929561143,0.0005430442827956128,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,frame_p50,19.6,18.05,1.5500000000000007,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,frame_p95,59.539999999999985,61.67499999999997,-2.134999999999984,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,frame_p99,97.3440000000003,117.20699999999998,-19.862999999999673,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,fv_ms,751.8,764.5,-12.700000000000045,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,bytes_MB_w10,349.5768,392.580112,-43.003311999999994,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,requests_w10,206,232,-26.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,active_5s,1783719.0,2724484.0,-940765.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,active_10s,3749988.0,3749995.0,-7.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,render_cpu_p95,1.7,1.4,0.30000000000000004,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,longtask_ms_w10,971,1543,-572.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,heap_peak_MB,1188.5997247695923,1207.3912563323975,-18.791531562805176,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,cpu_ms_renderer_main,6930,6140,790.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,cpu_ms_renderer_workers,40280,41860,-1580.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,cpu_ms_gpu_main,1460,1540,-80.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on - gtc-coit-N0-od-off,every1,cpu_util_cores,2.9812597868363895,3.0731215330307617,-0.09186174619437226,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,frame_p50,16.6,16.7,-0.09999999999999787,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,frame_p95,18.4,19.0,-0.6000000000000014,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,frame_p99,25.48399999999999,25.939999999999962,-0.4559999999999711,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,fv_ms,1334.2,1316.6,17.600000000000136,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,bytes_MB_w10,22.697189,22.74662,-0.04943099999999845,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,requests_w10,32,31,1.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,active_5s,243705.0,243702.0,3.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,active_10s,631720.0,645236.0,-13516.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,render_cpu_p95,0.9,0.975,-0.07499999999999996,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,longtask_ms_w10,563,535,28.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,heap_peak_MB,601.998649597168,626.0685682296753,-24.069918632507324,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,cpu_ms_renderer_main,6810,6330,480.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,cpu_ms_renderer_workers,26040,26130,-90.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,cpu_ms_gpu_main,1910,1970,-60.0,1,gate check only
+perturbation ON-OFF,gtc-cozy-H20-od-on-e4 - gtc-cozy-H20-od-off,every4,cpu_util_cores,2.6943476284285497,2.534845381425788,0.1595022470027616,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,frame_p50,26.1,24.5,1.6000000000000014,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,frame_p95,41.3,41.29999999999999,7.105427357601002e-15,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,frame_p99,59.059999999999874,71.56400000000001,-12.504000000000133,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,fv_ms,680.9,674.3,6.600000000000023,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,bytes_MB_w10,312.194224,320.033176,-7.838952000000006,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,requests_w10,303,311,-8.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,active_5s,1249270.0,1523258.0,-273988.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,active_10s,2321301.0,2530439.0,-209138.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,render_cpu_p95,4.3,2.8999999999999773,1.4000000000000226,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,longtask_ms_w10,769,708,61.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,heap_peak_MB,2080.578381538391,2073.780453681946,6.7979278564453125,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,cpu_ms_renderer_main,8760,8090,670.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,cpu_ms_renderer_workers,32650,33430,-780.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,cpu_ms_gpu_main,1700,1560,140.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-ac4-on-e4 - gtc-coit-N0-ac4-off,every4,cpu_util_cores,2.6699198326943185,2.7167833929561143,-0.04686356026179572,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,frame_p50,19.4,18.05,1.3499999999999979,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,frame_p95,60.70999999999993,61.67499999999997,-0.9650000000000389,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,frame_p99,96.4040000000001,117.20699999999998,-20.802999999999884,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,fv_ms,737.7,764.5,-26.799999999999955,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,bytes_MB_w10,332.837096,392.580112,-59.74301600000001,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,requests_w10,196,232,-36.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,active_5s,2098526.0,2724484.0,-625958.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,active_10s,3750000.0,3749995.0,5.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,render_cpu_p95,1.6099999999999968,1.4,0.20999999999999686,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,longtask_ms_w10,1189,1543,-354.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,heap_peak_MB,1153.8623037338257,1207.3912563323975,-53.52895259857178,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,cpu_ms_renderer_main,6790,6140,650.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,cpu_ms_renderer_workers,39940,41860,-1920.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,cpu_ms_gpu_main,1410,1540,-130.0,1,gate check only
+perturbation ON-OFF,gtc-coit-N0-od-on-e4 - gtc-coit-N0-od-off,every4,cpu_util_cores,2.983324911571501,3.0731215330307617,-0.0897966214592607,1,gate check only
+"descriptive ac4-od (ON, every1)",cozy-H20,every1,gpu_draw_p50,3.25625,2.7315,0.52475,1,low perturbation (G2 passed); n=1; descriptive
+"descriptive ac4-od (ON, every1)",cozy-H20,every1,gpu_draw_p95,4.67995,5.420375,-0.7404250000000001,1,low perturbation (G2 passed); n=1; descriptive
+"descriptive ac4-od (ON, every1)",cozy-H20,every1,gpu_draw_p99,5.993119999999986,6.91081,-0.9176900000000137,1,low perturbation (G2 passed); n=1; descriptive
+"descriptive ac4-od (ON, every1)",cozy-H20,every1,gpu_total_p95,4.786695,5.491075,-0.7043800000000005,1,low perturbation (G2 passed); n=1; descriptive
+"descriptive ac4-od (ON, every1)",cozy-H20,every1,gpu_u3_sum_w10,252.2656,201.67160000000004,50.593999999999966,1,low perturbation (G2 passed); n=1; descriptive
+"descriptive ac4-od (ON, every1)",cozy-H20,every1,gpu_draw_per_Msplat_p50,7.568756315599341,9.064442666338401,-1.49568635073906,1,low perturbation (G2 passed); n=1; descriptive
+"descriptive ac4-od (ON, every1)",cozy-H20,every1,up_calls_3d_w10,276,92,184.0,1,low perturbation (G2 passed); n=1; descriptive
+"descriptive ac4-od (ON, every1)",cozy-H20,every1,up_bytes_3d_MB_w10,1030.668288,777.560064,253.10822400000006,1,low perturbation (G2 passed); n=1; descriptive
+"descriptive ac4-od (ON, every1)",cozy-H20,every1,up_cpu_3d_ms_w10,248.8,211.7,37.10000000000002,1,low perturbation (G2 passed); n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",cozy-H20,off,frame_p95,20.9,19.0,1.8999999999999986,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",cozy-H20,off,render_cpu_p95,2.1,0.975,1.125,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",cozy-H20,off,longtask_ms_w10,519,535,-16.0,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",cozy-H20,off,heap_peak_MB,841.857180595398,626.0685682296753,215.78861236572266,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",cozy-H20,off,cpu_ms_renderer_main,8770,6330,2440.0,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",cozy-H20,off,cpu_ms_renderer_workers,28910,26130,2780.0,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",cozy-H20,off,cpu_ms_gpu_main,1960,1970,-10.0,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",cozy-H20,off,cpu_ms_gpu_viz_compositor,13000,10380,2620.0,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",cozy-H20,off,cpu_util_cores,2.92103948025987,2.534845381425788,0.38619409883408196,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (ON, every1)",coit-N0,every1,gpu_draw_p50,6.6927,5.159,1.5337000000000005,1,PERTURBED (G2 failed) - not interpretable; n=1; descriptive
+"descriptive ac4-od (ON, every1)",coit-N0,every1,gpu_draw_p95,18.76972,33.71932,-14.949600000000004,1,PERTURBED (G2 failed) - not interpretable; n=1; descriptive
+"descriptive ac4-od (ON, every1)",coit-N0,every1,gpu_draw_p99,19.566516,34.833192,-15.266675999999997,1,PERTURBED (G2 failed) - not interpretable; n=1; descriptive
+"descriptive ac4-od (ON, every1)",coit-N0,every1,gpu_total_p95,18.792679999999997,33.74802,-14.95534,1,PERTURBED (G2 failed) - not interpretable; n=1; descriptive
+"descriptive ac4-od (ON, every1)",coit-N0,every1,gpu_u3_sum_w10,186.3767,208.5268,-22.15010000000001,1,PERTURBED (G2 failed) - not interpretable; n=1; descriptive
+"descriptive ac4-od (ON, every1)",coit-N0,every1,gpu_draw_per_Msplat_p50,6.805634203983745,6.737270050710012,0.06836415327373313,1,PERTURBED (G2 failed) - not interpretable; n=1; descriptive
+"descriptive ac4-od (ON, every1)",coit-N0,every1,up_calls_3d_w10,263,426,-163.0,1,PERTURBED (G2 failed) - not interpretable; n=1; descriptive
+"descriptive ac4-od (ON, every1)",coit-N0,every1,up_bytes_3d_MB_w10,1408.8192,1617.534976,-208.715776,1,PERTURBED (G2 failed) - not interpretable; n=1; descriptive
+"descriptive ac4-od (ON, every1)",coit-N0,every1,up_cpu_3d_ms_w10,313.1,407.2,-94.09999999999997,1,PERTURBED (G2 failed) - not interpretable; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",coit-N0,off,frame_p95,41.29999999999999,61.67499999999997,-20.37499999999998,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",coit-N0,off,render_cpu_p95,2.8999999999999773,1.4,1.4999999999999774,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",coit-N0,off,longtask_ms_w10,708,1543,-835.0,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",coit-N0,off,heap_peak_MB,2073.780453681946,1207.3912563323975,866.3891973495483,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",coit-N0,off,cpu_ms_renderer_main,8090,6140,1950.0,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",coit-N0,off,cpu_ms_renderer_workers,33430,41860,-8430.0,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",coit-N0,off,cpu_ms_gpu_main,1560,1540,20.0,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",coit-N0,off,cpu_ms_gpu_viz_compositor,6720,5320,1400.0,1,uninstrumented page; n=1; descriptive
+"descriptive ac4-od (OFF, no timer)",coit-N0,off,cpu_util_cores,2.7167833929561143,3.0731215330307617,-0.3563381400746475,1,uninstrumented page; n=1; descriptive

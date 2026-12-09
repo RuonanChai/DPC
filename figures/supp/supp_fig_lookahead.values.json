@@ -1,0 +1,123 @@
+{
+ "counts_cases": {
+  "lt0.05dB_ge0.1pct_pixels": 4,
+  "lt0.1pct_pixels": 10,
+  "ge0.05dB": 22
+ },
+ "counts_instances": {
+  "lt0.05dB_ge0.1pct_pixels": 8,
+  "lt0.1pct_pixels": 20,
+  "ge0.05dB": 44
+ },
+ "zeros": {
+  "contribution_zero": 8,
+  "pixels_zero": 9,
+  "both_zero": 8,
+  "negative": 0
+ },
+ "multiplicities": [
+  [
+   [
+    "False",
+    "False",
+    "False",
+    "True",
+    "0.0",
+    "0.0",
+    "hobbiton"
+   ],
+   2
+  ],
+  [
+   [
+    "False",
+    "False",
+    "False",
+    "True",
+    "0.0",
+    "0.0",
+    "poland"
+   ],
+   4
+  ]
+ ],
+ "strict_rows": {
+  "u1/H20": {
+   "batch": "u1",
+   "net": "H20",
+   "metric": "d_auc_psnr",
+   "n_conditions": "16",
+   "n_pairs": "32",
+   "median": "-0.541",
+   "ci_lo": "-0.694",
+   "ci_hi": "-0.169",
+   "strict_better": "1"
+  },
+  "main/H20": {
+   "batch": "main",
+   "net": "H20",
+   "metric": "d_auc_psnr",
+   "n_conditions": "16",
+   "n_pairs": "48",
+   "median": "-0.474",
+   "ci_lo": "-0.685",
+   "ci_hi": "-0.174",
+   "strict_better": "1"
+  },
+  "b2/H20": {
+   "batch": "b2",
+   "net": "H20",
+   "metric": "d_auc_psnr",
+   "n_conditions": "16",
+   "n_pairs": "32",
+   "median": "-0.401",
+   "ci_lo": "-0.665",
+   "ci_hi": "-0.17",
+   "strict_better": "2"
+  },
+  "b4/H5": {
+   "batch": "b4",
+   "net": "H5",
+   "metric": "d_auc_psnr",
+   "n_conditions": "8",
+   "n_pairs": "16",
+   "median": "-0.045",
+   "ci_lo": "-0.245",
+   "ci_hi": "0.0",
+   "strict_better": "0"
+  },
+  "b4/VAR": {
+   "batch": "b4",
+   "net": "VAR",
+   "metric": "d_auc_psnr",
+   "n_conditions": "8",
+   "n_pairs": "16",
+   "median": "-0.558",
+   "ci_lo": "-0.908",
+   "ci_hi": "-0.129",
+   "strict_better": "0"
+  },
+  "iv/IVM": {
+   "batch": "iv",
+   "net": "IVM",
+   "metric": "d_auc_psnr",
+   "n_conditions": "12",
+   "n_pairs": "24",
+   "median": "-0.536",
+   "ci_lo": "-1.13",
+   "ci_hi": "-0.192",
+   "strict_better": "0"
+  },
+  "iv/IVV": {
+   "batch": "iv",
+   "net": "IVV",
+   "metric": "d_auc_psnr",
+   "n_conditions": "12",
+   "n_pairs": "24",
+   "median": "-0.315",
+   "ci_lo": "-0.636",
+   "ci_hi": "-0.207",
+   "strict_better": "0"
+  }
+ }
+}

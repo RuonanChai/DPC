@@ -1,0 +1,13 @@
+progs-adapt - partial: pairs 32 cond 16 | median of cond medians +0.028 CI[-0.079,+0.129] | cond >0 9/16 | by scene coit -0.04 cozy +0.08 hobbiton -0.22 poland +0.15
+rac4-progs-adapt - rac4-partial: pairs 32 cond 16 | median of cond medians +0.294 CI[+0.125,+0.444] | cond >0 13/16 | by scene coit +0.06 cozy +0.28 hobbiton +0.34 poland +0.43
+progs-adapt - od: pairs 32 cond 16 | median of cond medians -0.299 CI[-1.224,+0.078] | cond >0 6/16 | by scene coit -0.14 cozy +0.43 hobbiton -0.33 poland -1.50
+rac4-progs-adapt - rac4-od: pairs 32 cond 16 | median of cond medians +0.278 CI[-0.221,+0.953] | cond >0 10/16 | by scene coit +0.21 cozy +1.26 hobbiton +0.73 poland -0.65
+partial - od: pairs 32 cond 16 | median of cond medians -0.058 CI[-1.270,+0.100] | cond >0 7/16 | by scene coit -0.01 cozy +0.34 hobbiton +0.01 poland -1.67
+rac4-partial - rac4-od: pairs 32 cond 16 | median of cond medians +0.087 CI[-0.469,+0.494] | cond >0 8/16 | by scene coit +0.07 cozy +0.92 hobbiton +0.28 poland -1.08
+ac4 - progs-adapt: pairs 32 cond 16 | median of cond medians +3.129 CI[+2.614,+4.090] | cond >0 16/16 | by scene coit +2.65 cozy +2.62 hobbiton +3.24 poland +4.50
+ac4 - rac4-progs-adapt: pairs 32 cond 16 | median of cond medians +1.777 CI[+1.225,+2.134] | cond >0 16/16 | by scene coit +0.91 cozy +1.55 hobbiton +1.94 poland +2.65
+ac4 - partial: pairs 32 cond 16 | median of cond medians +2.931 CI[+2.529,+4.048] | cond >0 16/16 | by scene coit +2.57 cozy +2.72 hobbiton +2.86 poland +4.68
+ac4 - rac4-partial: pairs 32 cond 16 | median of cond medians +1.838 CI[+1.523,+2.570] | cond >0 16/16 | by scene coit +0.91 cozy +1.74 hobbiton +2.18 poland +3.08
+ac4 - rac4-od: pairs 32 cond 16 | median of cond medians +2.036 CI[+1.560,+2.544] | cond >0 16/16 | by scene coit +1.12 cozy +2.85 hobbiton +2.39 poland +2.00
+ac4 - od: pairs 32 cond 16 | median of cond medians +2.715 CI[+2.451,+3.037] | cond >0 16/16 | by scene coit +2.51 cozy +2.49 hobbiton +2.76 poland +2.95
+ac4 - ac4-orig: pairs 32 cond 16 | median of cond medians -0.089 CI[-0.421,+0.096] | cond >0 6/16 | by scene coit +0.02 cozy -0.44 hobbiton -0.43 poland +0.17

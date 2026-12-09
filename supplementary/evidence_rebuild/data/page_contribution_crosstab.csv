@@ -1,0 +1,4 @@
+group,n,ge005_ge01pct,ge005_lt01pct,lt005_ge01pct,lt005_lt01pct,exactly_zero_pixels,contribution_lt0,contribution_eq0
+strict lookahead pages,72,44,0,8,20,18,0,16
+strict demanded pages,68,62,0,4,2,0,0,0
+Spark-OD demanded pages,137,124,0,6,7,4,0,4

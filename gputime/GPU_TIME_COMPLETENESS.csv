@@ -1,0 +1,72 @@
+id,phase,arm,scene,net,rep,status,reason,execution_valid,timing_valid,paper_eligible
+gt-N0-coit-stop_go-r1-rac4-od-noenh,formal,rac4-od-noenh,coit,N0,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-coit-stop_go-r1-od,formal,od,coit,N0,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-coit-stop_go-r1-ac4,formal,ac4,coit,N0,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-coit-stop_go-r1-od,formal,od,coit,H20,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-coit-stop_go-r1-ac4,formal,ac4,coit,H20,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-coit-stop_go-r1-rac4-od-noenh,formal,rac4-od-noenh,coit,H20,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-coit-stop_go-r1-rac4-od-noenh,formal,rac4-od-noenh,coit,B80,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-coit-stop_go-r1-od,formal,od,coit,B80,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-coit-stop_go-r1-ac4,formal,ac4,coit,B80,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-cozy-stop_go-r1-ac4,formal,ac4,cozy,H20,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-cozy-stop_go-r1-rac4-od-noenh,formal,rac4-od-noenh,cozy,H20,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-cozy-stop_go-r1-od,formal,od,cozy,H20,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-cozy-stop_go-r1-ac4,formal,ac4,cozy,B80,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-cozy-stop_go-r1-od,formal,od,cozy,B80,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-cozy-stop_go-r1-rac4-od-noenh,formal,rac4-od-noenh,cozy,B80,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-cozy-stop_go-r1-rac4-od-noenh,formal,rac4-od-noenh,cozy,N0,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-cozy-stop_go-r1-od,formal,od,cozy,N0,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-cozy-stop_go-r1-ac4,formal,ac4,cozy,N0,1,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-coit-stop_go-r2-ac4,formal,ac4,coit,H20,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-coit-stop_go-r2-od,formal,od,coit,H20,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-coit-stop_go-r2-rac4-od-noenh,formal,rac4-od-noenh,coit,H20,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-coit-stop_go-r2-ac4,formal,ac4,coit,N0,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-coit-stop_go-r2-od,formal,od,coit,N0,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-coit-stop_go-r2-rac4-od-noenh,formal,rac4-od-noenh,coit,N0,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-coit-stop_go-r2-rac4-od-noenh,formal,rac4-od-noenh,coit,B80,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-coit-stop_go-r2-od,formal,od,coit,B80,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-coit-stop_go-r2-ac4,formal,ac4,coit,B80,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-cozy-stop_go-r2-od,formal,od,cozy,B80,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-cozy-stop_go-r2-ac4,formal,ac4,cozy,B80,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-cozy-stop_go-r2-rac4-od-noenh,formal,rac4-od-noenh,cozy,B80,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-cozy-stop_go-r2-od,formal,od,cozy,H20,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-cozy-stop_go-r2-ac4,formal,ac4,cozy,H20,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-cozy-stop_go-r2-rac4-od-noenh,formal,rac4-od-noenh,cozy,H20,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-cozy-stop_go-r2-ac4,formal,ac4,cozy,N0,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-cozy-stop_go-r2-od,formal,od,cozy,N0,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-cozy-stop_go-r2-rac4-od-noenh,formal,rac4-od-noenh,cozy,N0,2,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-coit-stop_go-r3-ac4,formal,ac4,coit,N0,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-coit-stop_go-r3-rac4-od-noenh,formal,rac4-od-noenh,coit,N0,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-coit-stop_go-r3-od,formal,od,coit,N0,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-coit-stop_go-r3-ac4,formal,ac4,coit,H20,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-coit-stop_go-r3-od,formal,od,coit,H20,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-coit-stop_go-r3-rac4-od-noenh,formal,rac4-od-noenh,coit,H20,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-coit-stop_go-r3-rac4-od-noenh,formal,rac4-od-noenh,coit,B80,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-coit-stop_go-r3-ac4,formal,ac4,coit,B80,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-coit-stop_go-r3-od,formal,od,coit,B80,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-cozy-stop_go-r3-od,formal,od,cozy,N0,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-cozy-stop_go-r3-ac4,formal,ac4,cozy,N0,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-N0-cozy-stop_go-r3-rac4-od-noenh,formal,rac4-od-noenh,cozy,N0,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-cozy-stop_go-r3-od,formal,od,cozy,B80,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-cozy-stop_go-r3-ac4,formal,ac4,cozy,B80,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-B80-cozy-stop_go-r3-rac4-od-noenh,formal,rac4-od-noenh,cozy,B80,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-cozy-stop_go-r3-ac4,formal,ac4,cozy,H20,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-cozy-stop_go-r3-od,formal,od,cozy,H20,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gt-H20-cozy-stop_go-r3-rac4-od-noenh,formal,rac4-od-noenh,cozy,H20,3,NOT_RUN,GPU_TIME_UNAVAILABLE: preregistered perturbation gate G2 failed at N0 after the single allowed fallback (AMENDMENT_GPU_2 decision rule),,,0
+gtc-coit-N0-ac4-off,canary,ac4,coit,N0,0,RUN,,1,n/a (instr OFF),0
+gtc-coit-N0-ac4-on,canary,ac4,coit,N0,0,RUN,,1,1,0
+gtc-coit-N0-od-off,canary,od,coit,N0,0,RUN,,1,n/a (instr OFF),0
+gtc-coit-N0-od-on,canary,od,coit,N0,0,RUN,,1,1,0
+gtc-cozy-H20-ac4-off,canary,ac4,cozy,H20,0,RUN,,1,n/a (instr OFF),0
+gtc-cozy-H20-ac4-on,canary,ac4,cozy,H20,0,RUN,,1,1,0
+gtc-cozy-H20-od-off,canary,od,cozy,H20,0,RUN,,1,n/a (instr OFF),0
+gtc-cozy-H20-od-on,canary,od,cozy,H20,0,RUN,,1,1,0
+gtc-coit-N0-ac4-on-e4,canary_fallback,ac4,coit,N0,0,RUN,,1,1,0
+gtc-coit-N0-od-on-e4,canary_fallback,od,coit,N0,0,RUN,,1,1,0
+gtc-cozy-H20-od-on-e4,canary_fallback,od,cozy,H20,0,RUN,,1,1,0
+gts-ac4-coit-B80,smoke,ac4,coit,B80,0,RUN,valid_ratio<0.9;gl_error_after_t0;degenerate_timer,1,0,0
+gtdbg1-ac4-coit-B80,debug,ac4,coit,B80,0,RUN,valid_ratio<0.9;gl_error_after_t0;degenerate_timer,1,0,0
+gtdbg2-ac4-coit-B80,debug,ac4,coit,B80,0,RUN,valid_ratio<0.9;gl_error_after_t0;degenerate_timer,1,0,0
+gtdbg3-ac4-coit-B80,debug,ac4,coit,B80,0,RUN,valid_ratio<0.9;gl_error_after_t0;context_lost_after_t0;degenerate_timer,1,0,0
+gtdbg4-ac4-coit-B80,debug,ac4,coit,B80,0,RUN,gl_error_after_t0,1,0,0
+gtdbg5-ac4-coit-B80,debug,ac4,coit,B80,0,RUN,,1,1,0

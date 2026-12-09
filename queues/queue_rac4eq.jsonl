@@ -1,0 +1,4 @@
+{"id": "rac4eq-cozy-orbit", "arm": "ac4", "scene": "cozy", "trace": "orbit", "net": "N0", "mode": "ref"}
+{"id": "rac4eq-coit-orbit", "arm": "ac4", "scene": "coit", "trace": "orbit", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "rac4eq-hobbiton-orbit", "arm": "ac4", "scene": "hobbiton", "trace": "orbit", "net": "N0", "mode": "ref"}
+{"id": "rac4eq-poland-orbit", "arm": "ac4", "scene": "poland", "trace": "orbit", "net": "N0", "mode": "ref", "max_pages": 512}

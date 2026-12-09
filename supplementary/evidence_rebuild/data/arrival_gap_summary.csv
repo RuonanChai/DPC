@@ -1,0 +1,5 @@
+net,arm,runs,runs_with_gap_ge_chunk_service,runs_without_gaps,median_run_gap_p50_ms,median_run_gap_p95_ms,whole_chunk_service_ms,block85k_service_ms,median_link_idle_frac_0_10s
+H20,od,92,0,0,162.1,352.8,626.1,184.0,0.064
+H5,od,24,0,0,269.8,368.0,2054.4,286.0,0.06
+VAR,od,24,0,0,225.1,287.2,620.1,100.0,0.051
+WANS,od,24,24,0,89.3,278.4,270.4,93.6,0.069

@@ -1,0 +1,10 @@
+u1b/u1b-coit-stop_go-r1 OD 2s: non-background pixel share 100.0%
+u1b/u1b-coit-stop_go-r1 DPC 2s: non-background pixel share 100.0%
+u1b/u1b-coit-stop_go-r1 OD 5s: non-background pixel share 74.9%
+u1b/u1b-coit-stop_go-r1 DPC 5s: non-background pixel share 74.8%
+u1b/u1b-coit-stop_go-r1 ref 5s: non-background pixel share 74.6%
+u0/u0-cozy-stop_go-r1 OD 2s: non-background pixel share 30.5%
+u0/u0-cozy-stop_go-r1 DPC 2s: non-background pixel share 31.7%
+u0/u0-cozy-stop_go-r1 OD 5s: non-background pixel share 26.6%
+u0/u0-cozy-stop_go-r1 DPC 5s: non-background pixel share 26.5%
+u0/u0-cozy-stop_go-r1 ref 5s: non-background pixel share 26.6%

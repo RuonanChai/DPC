@@ -1,0 +1,20 @@
+rne:LAN_ETH   DPC - PRoGS-style (Fig. 7 cell)  median +0.419 dB CI[-1.899,+1.222] pairs 24 cond 8 cond>0 5/8
+rne:LAN_ETH   PRoGS-style - OD                 median +0.236 dB CI[-0.380,+1.084] pairs 24 cond 8 cond>0 6/8
+    by condition: {"coit/random_walk": -0.074, "coit/stop_go": -0.22, "cozy/random_walk": 2.192, "cozy/stop_go": 0.23, "hobbiton/random_walk": 0.619, "hobbiton/stop_go": 0.242, "poland/random_walk": 0.169, "poland/stop_go": 0.442}
+rne:LAN_ETH   PRoGS-style - LA-Strict          median +0.352 dB CI[-0.444,+1.301] pairs 24 cond 8 cond>0 7/8
+rne:LAN_ETH   DPC - OD (Fig. 7 cell)           median +0.882 dB CI[-0.473,+1.647] pairs 24 cond 8 cond>0 6/8
+rn4:LAN_WIFI  DPC - PRoGS-style (Fig. 7 cell)  median -0.870 dB CI[-2.049,+0.361] pairs 20 cond 8 cond>0 3/8
+rn4:LAN_WIFI  PRoGS-style - OD                 median +0.443 dB CI[-0.219,+1.635] pairs 20 cond 8 cond>0 4/8
+    by condition: {"coit/random_walk": -0.081, "coit/stop_go": 0.895, "cozy/random_walk": 1.188, "cozy/stop_go": 2.556, "hobbiton/random_walk": 2.083, "hobbiton/stop_go": -4.447, "poland/random_walk": -0.008, "poland/stop_go": -0.067}
+rn4:LAN_WIFI  PRoGS-style - LA-Strict          median +0.498 dB CI[+0.044,+1.951] pairs 23 cond 8 cond>0 8/8
+rn4:LAN_WIFI  DPC - OD (Fig. 7 cell)           median -0.102 dB CI[-1.067,+0.410] pairs 18 cond 8 cond>0 4/8
+rne:COS_ETH   DPC - PRoGS-style (Fig. 7 cell)  median +1.337 dB CI[-0.797,+2.142] pairs 24 cond 8 cond>0 6/8
+rne:COS_ETH   PRoGS-style - OD                 median +0.512 dB CI[-0.051,+0.888] pairs 24 cond 8 cond>0 7/8
+    by condition: {"coit/random_walk": 0.052, "coit/stop_go": 0.633, "cozy/random_walk": 1.266, "cozy/stop_go": 0.6, "hobbiton/random_walk": 0.887, "hobbiton/stop_go": 0.424, "poland/random_walk": 0.007, "poland/stop_go": -0.051}
+rne:COS_ETH   PRoGS-style - LA-Strict          median +0.533 dB CI[+0.169,+1.465] pairs 24 cond 8 cond>0 8/8
+rne:COS_ETH   DPC - OD (Fig. 7 cell)           median +1.289 dB CI[-0.571,+2.672] pairs 24 cond 8 cond>0 7/8
+rn5:COS_WIFI  DPC - PRoGS-style (Fig. 7 cell)  median +1.145 dB CI[-0.345,+2.413] pairs 24 cond 8 cond>0 6/8
+rn5:COS_WIFI  PRoGS-style - OD                 median -0.217 dB CI[-0.997,+0.913] pairs 24 cond 8 cond>0 2/8
+    by condition: {"coit/random_walk": 0.508, "coit/stop_go": -0.614, "cozy/random_walk": 2.173, "cozy/stop_go": -1.374, "hobbiton/random_walk": -0.702, "hobbiton/stop_go": -0.079, "poland/random_walk": -0.126, "poland/stop_go": -0.309}
+rn5:COS_WIFI  PRoGS-style - LA-Strict          median -0.107 dB CI[-1.251,+1.220] pairs 24 cond 8 cond>0 3/8
+rn5:COS_WIFI  DPC - OD (Fig. 7 cell)           median +1.422 dB CI[-0.617,+2.338] pairs 24 cond 8 cond>0 7/8

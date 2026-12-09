@@ -1,0 +1,18 @@
+B30 whole       all   conds 2 pairs 6 primary 3.652 aux 3.713  by condition {'coit/stop_go': 5.6, 'cozy/stop_go': 1.7}
+B30 whole       nocap conds 2 pairs 6 primary 3.697 aux 3.637  by condition {'coit/stop_go': 5.8, 'cozy/stop_go': 1.59}
+B30 first10     all   conds 2 pairs 6 primary 1.652 aux 1.277  by condition {'coit/stop_go': 2.2, 'cozy/stop_go': 1.1}
+B30 first10     nocap conds 2 pairs 6 primary 1.532 aux 1.310  by condition {'coit/stop_go': 2.0, 'cozy/stop_go': 1.06}
+B30 first10_ge0 all   conds 2 pairs 6 primary 1.652 aux 1.277  by condition {'coit/stop_go': 2.2, 'cozy/stop_go': 1.1}
+B30 stored PAIRS d_dt_p95: primary 3.6575 aux 3.7150 pairs 6
+B50 whole       all   conds 2 pairs 6 primary 10.385 aux 8.042  by condition {'cozy/stop_go': 2.51, 'coit/stop_go': 18.25}
+B50 whole       nocap conds 2 pairs 6 primary 10.550 aux 8.110  by condition {'cozy/stop_go': 2.44, 'coit/stop_go': 18.66}
+B50 first10     all   conds 2 pairs 6 primary 1.583 aux 1.405  by condition {'cozy/stop_go': 0.8, 'coit/stop_go': 2.37}
+B50 first10     nocap conds 2 pairs 6 primary 1.587 aux 1.545  by condition {'cozy/stop_go': 0.75, 'coit/stop_go': 2.43}
+B50 first10_ge0 all   conds 2 pairs 6 primary 1.583 aux 1.407  by condition {'cozy/stop_go': 0.8, 'coit/stop_go': 2.37}
+B50 stored PAIRS d_dt_p95: primary 10.3925 aux 8.0450 pairs 6
+B80 whole       all   conds 2 pairs 6 primary 11.327 aux 10.542  by condition {'coit/stop_go': 19.52, 'cozy/stop_go': 3.13}
+B80 whole       nocap conds 2 pairs 6 primary 11.625 aux 10.470  by condition {'coit/stop_go': 20.35, 'cozy/stop_go': 2.9}
+B80 first10     all   conds 2 pairs 6 primary 6.082 aux 5.888  by condition {'coit/stop_go': 7.65, 'cozy/stop_go': 4.51}
+B80 first10     nocap conds 2 pairs 6 primary 5.932 aux 5.780  by condition {'coit/stop_go': 7.78, 'cozy/stop_go': 4.08}
+B80 first10_ge0 all   conds 2 pairs 6 primary 6.082 aux 5.888  by condition {'coit/stop_go': 7.65, 'cozy/stop_go': 4.51}
+B80 stored PAIRS d_dt_p95: primary 11.3325 aux 10.5425 pairs 6

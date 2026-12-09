@@ -1,0 +1,129 @@
+id,arm,scene,trace,rep,module_sha,fork,err,gate,gate_open,gate_adm,la_n,la,la_t,la_dem,n_enq,n_enq10,has_init,init_ok,rank_replay,rank_replay_ok,rank_pos
+u1-coit-burst_turn-r1-partial,partial,coit,burst_turn,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[271, 271, 1757]",3,30,15,False,,,,
+u1-coit-burst_turn-r1-progs-adapt,progs-adapt,coit,burst_turn,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 3]","[273, 273, 1741]",3,31,15,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-burst_turn-r1-rac4-partial,rac4-partial,coit,burst_turn,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[288, 288, 1008]",3,48,22,False,,,,
+u1-coit-burst_turn-r1-rac4-progs-adapt,rac4-progs-adapt,coit,burst_turn,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 3]","[278, 278, 1008]",3,48,22,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-burst_turn-r2-partial,partial,coit,burst_turn,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[289, 289, 1737]",3,31,15,False,,,,
+u1-coit-burst_turn-r2-progs-adapt,progs-adapt,coit,burst_turn,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 3]","[289, 289, 1729]",3,31,15,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-burst_turn-r2-rac4-partial,rac4-partial,coit,burst_turn,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[271, 271, 1422]",3,48,23,False,,,,
+u1-coit-burst_turn-r2-rac4-progs-adapt,rac4-progs-adapt,coit,burst_turn,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 3]","[278, 278, 1007]",3,48,22,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-orbit-r1-partial,partial,coit,orbit,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[263, 263, 1757]",3,30,15,False,,,,
+u1-coit-orbit-r1-progs-adapt,progs-adapt,coit,orbit,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 3]","[273, 273, 1748]",3,30,15,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-orbit-r1-rac4-partial,rac4-partial,coit,orbit,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[288, 288, 1008]",3,48,22,False,,,,
+u1-coit-orbit-r1-rac4-progs-adapt,rac4-progs-adapt,coit,orbit,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 3]","[289, 289, 1006]",3,48,22,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-orbit-r2-partial,partial,coit,orbit,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[266, 266, 1732]",3,30,15,False,,,,
+u1-coit-orbit-r2-progs-adapt,progs-adapt,coit,orbit,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 3]","[272, 272, 1741]",3,30,15,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-orbit-r2-rac4-partial,rac4-partial,coit,orbit,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[274, 274, 1006]",3,48,22,False,,,,
+u1-coit-orbit-r2-rac4-progs-adapt,rac4-progs-adapt,coit,orbit,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 1008]",3,48,22,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-random_walk-r1-partial,partial,coit,random_walk,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[278, 278, 1748]",3,30,15,False,,,,
+u1-coit-random_walk-r1-progs-adapt,progs-adapt,coit,random_walk,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 3]","[244, 244, 1742]",3,31,15,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-random_walk-r1-rac4-partial,rac4-partial,coit,random_walk,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[289, 289, 1020]",3,48,22,False,,,,
+u1-coit-random_walk-r1-rac4-progs-adapt,rac4-progs-adapt,coit,random_walk,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 3]","[239, 239, 1021]",3,48,22,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-random_walk-r2-partial,partial,coit,random_walk,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[288, 288, 1737]",3,30,15,False,,,,
+u1-coit-random_walk-r2-progs-adapt,progs-adapt,coit,random_walk,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 3]","[277, 277, 1744]",3,31,15,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-random_walk-r2-rac4-partial,rac4-partial,coit,random_walk,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[258, 258, 1008]",3,48,22,False,,,,
+u1-coit-random_walk-r2-rac4-progs-adapt,rac4-progs-adapt,coit,random_walk,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 3]","[278, 278, 1008]",3,48,22,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-stop_go-r1-partial,partial,coit,stop_go,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[272, 272, 1741]",3,30,15,False,,,,
+u1-coit-stop_go-r1-progs-adapt,progs-adapt,coit,stop_go,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 3]","[279, 279, 1738]",3,30,15,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-stop_go-r1-rac4-partial,rac4-partial,coit,stop_go,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[272, 272, 1009]",3,48,22,False,,,,
+u1-coit-stop_go-r1-rac4-progs-adapt,rac4-progs-adapt,coit,stop_go,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 3]","[273, 273, 1008]",3,48,22,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-stop_go-r2-partial,partial,coit,stop_go,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[258, 258, 1741]",3,30,15,False,,,,
+u1-coit-stop_go-r2-progs-adapt,progs-adapt,coit,stop_go,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 1738]",3,30,15,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-coit-stop_go-r2-rac4-partial,rac4-partial,coit,stop_go,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[276, 276, 1007]",3,48,22,False,,,,
+u1-coit-stop_go-r2-rac4-progs-adapt,rac4-progs-adapt,coit,stop_go,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 1010]",3,48,22,True,True,"[1, 2, 3]",True,"[1, 2, 3]"
+u1-cozy-burst_turn-r1-partial,partial,cozy,burst_turn,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[264, 264, 1828]",3,48,21,False,,,,
+u1-cozy-burst_turn-r1-progs-adapt,progs-adapt,cozy,burst_turn,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[2, 1, 3]","[277, 277, 1305]",3,47,20,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-burst_turn-r1-rac4-partial,rac4-partial,cozy,burst_turn,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[272, 272, 1015]",3,53,25,False,,,,
+u1-cozy-burst_turn-r1-rac4-progs-adapt,rac4-progs-adapt,cozy,burst_turn,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[2, 1, 3]","[279, 279, 1015]",3,53,24,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-burst_turn-r2-partial,partial,cozy,burst_turn,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[279, 279, 1304]",3,47,21,False,,,,
+u1-cozy-burst_turn-r2-progs-adapt,progs-adapt,cozy,burst_turn,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[2, 1, 3]","[288, 288, 1814]",3,47,21,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-burst_turn-r2-rac4-partial,rac4-partial,cozy,burst_turn,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[289, 289, 1017]",3,53,24,False,,,,
+u1-cozy-burst_turn-r2-rac4-progs-adapt,rac4-progs-adapt,cozy,burst_turn,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[2, 1, 3]","[273, 273, 1016]",3,53,24,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-orbit-r1-partial,partial,cozy,orbit,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[272, 272, 1300]",3,47,21,False,,,,
+u1-cozy-orbit-r1-progs-adapt,progs-adapt,cozy,orbit,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[2, 1, 3]","[273, 273, 1301]",3,47,21,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-orbit-r1-rac4-partial,rac4-partial,cozy,orbit,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[272, 272, 1013]",3,53,24,False,,,,
+u1-cozy-orbit-r1-rac4-progs-adapt,rac4-progs-adapt,cozy,orbit,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[2, 1, 3]","[272, 272, 1015]",3,53,24,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-orbit-r2-partial,partial,cozy,orbit,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[266, 266, 1305]",3,47,21,False,,,,
+u1-cozy-orbit-r2-progs-adapt,progs-adapt,cozy,orbit,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[2, 1, 3]","[276, 276, 1310]",3,47,21,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-orbit-r2-rac4-partial,rac4-partial,cozy,orbit,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[280, 280, 1014]",3,52,24,False,,,,
+u1-cozy-orbit-r2-rac4-progs-adapt,rac4-progs-adapt,cozy,orbit,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[2, 1, 3]","[275, 275, 1014]",3,52,24,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-random_walk-r1-partial,partial,cozy,random_walk,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 1308]",3,48,22,False,,,,
+u1-cozy-random_walk-r1-progs-adapt,progs-adapt,cozy,random_walk,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[2, 1, 3]","[277, 277, 1309]",3,47,21,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-random_walk-r1-rac4-partial,rac4-partial,cozy,random_walk,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[280, 280, 1014]",3,53,24,False,,,,
+u1-cozy-random_walk-r1-rac4-progs-adapt,rac4-progs-adapt,cozy,random_walk,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[2, 1, 3]","[256, 256, 1427]",3,53,24,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-random_walk-r2-partial,partial,cozy,random_walk,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[259, 259, 1301]",3,48,22,False,,,,
+u1-cozy-random_walk-r2-progs-adapt,progs-adapt,cozy,random_walk,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[2, 1, 3]","[272, 272, 1304]",3,48,20,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-random_walk-r2-rac4-partial,rac4-partial,cozy,random_walk,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 1016]",3,53,24,False,,,,
+u1-cozy-random_walk-r2-rac4-progs-adapt,rac4-progs-adapt,cozy,random_walk,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[2, 1, 3]","[276, 276, 1016]",3,53,24,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-stop_go-r1-partial,partial,cozy,stop_go,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[273, 273, 1307]",3,48,21,False,,,,
+u1-cozy-stop_go-r1-progs-adapt,progs-adapt,cozy,stop_go,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[2, 1, 3]","[243, 243, 1310]",3,48,21,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-stop_go-r1-rac4-partial,rac4-partial,cozy,stop_go,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[272, 272, 1021]",3,53,24,False,,,,
+u1-cozy-stop_go-r1-rac4-progs-adapt,rac4-progs-adapt,cozy,stop_go,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[2, 1, 3]","[256, 256, 1015]",3,53,24,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-stop_go-r2-partial,partial,cozy,stop_go,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[271, 271, 1311]",3,48,21,False,,,,
+u1-cozy-stop_go-r2-progs-adapt,progs-adapt,cozy,stop_go,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[2, 1, 3]","[288, 288, 1298]",3,48,20,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-cozy-stop_go-r2-rac4-partial,rac4-partial,cozy,stop_go,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[296, 296, 1016]",3,53,24,False,,,,
+u1-cozy-stop_go-r2-rac4-progs-adapt,rac4-progs-adapt,cozy,stop_go,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[2, 1, 3]","[251, 251, 1017]",3,53,24,True,True,"[2, 1, 3]",True,"[1, 2, 3]"
+u1-hobbiton-burst_turn-r1-partial,partial,hobbiton,burst_turn,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[288, 288, 1345]",3,40,19,False,,,,
+u1-hobbiton-burst_turn-r1-progs-adapt,progs-adapt,hobbiton,burst_turn,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 3, 2]","[271, 271, 1345]",3,42,19,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-burst_turn-r1-rac4-partial,rac4-partial,hobbiton,burst_turn,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[272, 272, 1036]",3,49,23,False,,,,
+u1-hobbiton-burst_turn-r1-rac4-progs-adapt,rac4-progs-adapt,hobbiton,burst_turn,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 3, 2]","[289, 289, 1035]",3,49,22,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-burst_turn-r2-partial,partial,hobbiton,burst_turn,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[256, 256, 1334]",3,41,19,False,,,,
+u1-hobbiton-burst_turn-r2-progs-adapt,progs-adapt,hobbiton,burst_turn,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 3, 2]","[288, 288, 1344]",3,40,19,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-burst_turn-r2-rac4-partial,rac4-partial,hobbiton,burst_turn,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[288, 288, 1033]",3,49,23,False,,,,
+u1-hobbiton-burst_turn-r2-rac4-progs-adapt,rac4-progs-adapt,hobbiton,burst_turn,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 3, 2]","[276, 276, 1032]",3,49,23,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-orbit-r1-partial,partial,hobbiton,orbit,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 1351]",3,40,20,False,,,,
+u1-hobbiton-orbit-r1-progs-adapt,progs-adapt,hobbiton,orbit,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 3, 2]","[272, 272, 1339]",3,40,19,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-orbit-r1-rac4-partial,rac4-partial,hobbiton,orbit,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[275, 276, 1034]",3,49,22,False,,,,
+u1-hobbiton-orbit-r1-rac4-progs-adapt,rac4-progs-adapt,hobbiton,orbit,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 3, 2]","[272, 272, 1034]",3,49,23,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-orbit-r2-partial,partial,hobbiton,orbit,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[266, 266, 1346]",3,41,19,False,,,,
+u1-hobbiton-orbit-r2-progs-adapt,progs-adapt,hobbiton,orbit,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 3, 2]","[291, 291, 1358]",3,41,19,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-orbit-r2-rac4-partial,rac4-partial,hobbiton,orbit,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[271, 271, 1033]",3,49,23,False,,,,
+u1-hobbiton-orbit-r2-rac4-progs-adapt,rac4-progs-adapt,hobbiton,orbit,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 3, 2]","[256, 256, 1034]",3,49,22,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-random_walk-r1-partial,partial,hobbiton,random_walk,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[278, 278, 1346]",3,40,20,False,,,,
+u1-hobbiton-random_walk-r1-progs-adapt,progs-adapt,hobbiton,random_walk,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 3, 2]","[271, 271, 1345]",3,41,19,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-random_walk-r1-rac4-partial,rac4-partial,hobbiton,random_walk,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[289, 289, 1033]",3,49,23,False,,,,
+u1-hobbiton-random_walk-r1-rac4-progs-adapt,rac4-progs-adapt,hobbiton,random_walk,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 3, 2]","[289, 289, 1035]",3,48,23,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-random_walk-r2-partial,partial,hobbiton,random_walk,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[273, 274, 1358]",3,41,20,False,,,,
+u1-hobbiton-random_walk-r2-progs-adapt,progs-adapt,hobbiton,random_walk,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 3, 2]","[273, 273, 1342]",3,40,19,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-random_walk-r2-rac4-partial,rac4-partial,hobbiton,random_walk,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[273, 274, 1034]",3,49,23,False,,,,
+u1-hobbiton-random_walk-r2-rac4-progs-adapt,rac4-progs-adapt,hobbiton,random_walk,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 3, 2]","[273, 273, 1041]",3,49,23,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-stop_go-r1-partial,partial,hobbiton,stop_go,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[279, 279, 1345]",3,41,19,False,,,,
+u1-hobbiton-stop_go-r1-progs-adapt,progs-adapt,hobbiton,stop_go,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 3, 2]","[274, 274, 1340]",3,41,19,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-stop_go-r1-rac4-partial,rac4-partial,hobbiton,stop_go,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[289, 289, 1032]",3,49,23,False,,,,
+u1-hobbiton-stop_go-r1-rac4-progs-adapt,rac4-progs-adapt,hobbiton,stop_go,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 3, 2]","[289, 289, 1030]",3,49,23,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-stop_go-r2-partial,partial,hobbiton,stop_go,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[271, 272, 1340]",3,40,19,False,,,,
+u1-hobbiton-stop_go-r2-progs-adapt,progs-adapt,hobbiton,stop_go,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 3, 2]","[292, 292, 1342]",3,40,19,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-hobbiton-stop_go-r2-rac4-partial,rac4-partial,hobbiton,stop_go,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[258, 258, 1034]",3,49,23,False,,,,
+u1-hobbiton-stop_go-r2-rac4-progs-adapt,rac4-progs-adapt,hobbiton,stop_go,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 3, 2]","[278, 278, 1034]",3,49,23,True,True,"[1, 3, 2]",True,"[1, 2, 3]"
+u1-poland-burst_turn-r1-partial,partial,poland,burst_turn,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 2168]",3,39,18,False,,,,
+u1-poland-burst_turn-r1-progs-adapt,progs-adapt,poland,burst_turn,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 5]","[289, 289, 2176]",3,39,18,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-burst_turn-r1-rac4-partial,rac4-partial,poland,burst_turn,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[265, 265, 1698]",3,45,22,False,,,,
+u1-poland-burst_turn-r1-rac4-progs-adapt,rac4-progs-adapt,poland,burst_turn,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 5]","[274, 274, 1695]",3,46,21,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-burst_turn-r2-partial,partial,poland,burst_turn,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 2195]",3,39,18,False,,,,
+u1-poland-burst_turn-r2-progs-adapt,progs-adapt,poland,burst_turn,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 5]","[274, 274, 2193]",3,39,18,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-burst_turn-r2-rac4-partial,rac4-partial,poland,burst_turn,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[278, 278, 1711]",3,46,21,False,,,,
+u1-poland-burst_turn-r2-rac4-progs-adapt,rac4-progs-adapt,poland,burst_turn,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 5]","[290, 290, 1712]",3,46,22,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-orbit-r1-partial,partial,poland,orbit,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[277, 277, 2179]",3,39,18,False,,,,
+u1-poland-orbit-r1-progs-adapt,progs-adapt,poland,orbit,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 5]","[289, 289, 2176]",3,39,18,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-orbit-r1-rac4-partial,rac4-partial,poland,orbit,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[288, 288, 2057]",3,45,22,False,,,,
+u1-poland-orbit-r1-rac4-progs-adapt,rac4-progs-adapt,poland,orbit,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 5]","[273, 273, 1713]",3,46,22,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-orbit-r2-partial,partial,poland,orbit,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[274, 274, 2182]",3,39,18,False,,,,
+u1-poland-orbit-r2-progs-adapt,progs-adapt,poland,orbit,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 5]","[274, 274, 2176]",3,39,18,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-orbit-r2-rac4-partial,rac4-partial,poland,orbit,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 1712]",3,45,21,False,,,,
+u1-poland-orbit-r2-rac4-progs-adapt,rac4-progs-adapt,poland,orbit,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 5]","[278, 278, 1700]",3,46,22,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-random_walk-r1-partial,partial,poland,random_walk,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[263, 263, 2174]",3,39,18,False,,,,
+u1-poland-random_walk-r1-progs-adapt,progs-adapt,poland,random_walk,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 5]","[273, 273, 2015]",3,40,19,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-random_walk-r1-rac4-partial,rac4-partial,poland,random_walk,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 1712]",3,46,22,False,,,,
+u1-poland-random_walk-r1-rac4-progs-adapt,rac4-progs-adapt,poland,random_walk,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 5]","[273, 273, 1712]",3,45,22,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-random_walk-r2-partial,partial,poland,random_walk,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[277, 277, 2176]",3,39,18,False,,,,
+u1-poland-random_walk-r2-progs-adapt,progs-adapt,poland,random_walk,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 5]","[289, 289, 2174]",3,38,18,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-random_walk-r2-rac4-partial,rac4-partial,poland,random_walk,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[272, 272, 1698]",3,46,22,False,,,,
+u1-poland-random_walk-r2-rac4-progs-adapt,rac4-progs-adapt,poland,random_walk,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 5]","[279, 279, 1711]",3,45,22,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-stop_go-r1-partial,partial,poland,stop_go,1,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[289, 289, 2176]",3,39,18,False,,,,
+u1-poland-stop_go-r1-progs-adapt,progs-adapt,poland,stop_go,1,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 5]","[271, 271, 2174]",3,38,18,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-stop_go-r1-rac4-partial,rac4-partial,poland,stop_go,1,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[274, 274, 1708]",3,45,21,False,,,,
+u1-poland-stop_go-r1-rac4-progs-adapt,rac4-progs-adapt,poland,stop_go,1,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 5]","[272, 272, 1712]",3,45,21,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-stop_go-r2-partial,partial,poland,stop_go,2,5e273c4e,,,partial_idle,2,2,3,"[1, 2, 3]","[290, 290, 2179]",3,38,18,False,,,,
+u1-poland-stop_go-r2-progs-adapt,progs-adapt,poland,stop_go,2,729b67c7,rank-native-1,,partial_idle,2,2,3,"[1, 2, 5]","[264, 264, 2166]",3,39,18,True,True,"[1, 2, 5]",True,"[1, 2, 3]"
+u1-poland-stop_go-r2-rac4-partial,rac4-partial,poland,stop_go,2,d61af34e,dls-v5-ac4.1,,partial_idle,2,2,3,"[1, 2, 3]","[275, 275, 1711]",3,45,22,False,,,,
+u1-poland-stop_go-r2-rac4-progs-adapt,rac4-progs-adapt,poland,stop_go,2,7820ec30,dls-v5-rac4rank-1,,partial_idle,2,2,3,"[1, 2, 5]","[267, 267, 1701]",3,46,21,True,True,"[1, 2, 5]",True,"[1, 2, 3]"

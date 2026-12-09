@@ -3,6 +3,7 @@
 # usage: repro/verify_builds.sh <workdir created by repro/localize.py>
 set -euo pipefail; W=$(cd "$1" && pwd); cd "$W/fork"; O="$W/build"; mkdir -p "$O"
 AC_CORE=ac4_core.js python3 build_ac41.py dls-v5-ac4.1 "$O/spark.dls-v5-ac41.module.js" >/dev/null
+AC_CORE=ac4_core.js python3 build_ac4.py dls-v5-ac4 "$O/spark.dls-v5-ac4.module.js" >/dev/null  # preceding build (batches main, abl, smoke2)
 python3 build_odopt.py "$O/spark.od-opt.module.js" >/dev/null
 python3 build_rank.py native rank-native-1 "$O/spark.rank-native.module.js" >/dev/null
 python3 build_rank.py rac4 dls-v5-rac4rank-1 "$O/spark.rank-rac4.module.js" >/dev/null

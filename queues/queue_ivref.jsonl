@@ -1,0 +1,12 @@
+{"id": "ref-a-cozy-iv_figure8", "arm": "od", "scene": "cozy", "trace": "iv_figure8", "net": "N0", "mode": "ref"}
+{"id": "ref-a-cozy-iv_dolly", "arm": "od", "scene": "cozy", "trace": "iv_dolly", "net": "N0", "mode": "ref"}
+{"id": "ref-a-cozy-iv_spline", "arm": "od", "scene": "cozy", "trace": "iv_spline", "net": "N0", "mode": "ref"}
+{"id": "ref-a-hobbiton-iv_figure8", "arm": "od", "scene": "hobbiton", "trace": "iv_figure8", "net": "N0", "mode": "ref"}
+{"id": "ref-a-hobbiton-iv_dolly", "arm": "od", "scene": "hobbiton", "trace": "iv_dolly", "net": "N0", "mode": "ref"}
+{"id": "ref-a-hobbiton-iv_spline", "arm": "od", "scene": "hobbiton", "trace": "iv_spline", "net": "N0", "mode": "ref"}
+{"id": "ref-c-coit-iv_figure8", "arm": "od", "scene": "coit", "trace": "iv_figure8", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-coit-iv_dolly", "arm": "od", "scene": "coit", "trace": "iv_dolly", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-coit-iv_spline", "arm": "od", "scene": "coit", "trace": "iv_spline", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-poland-iv_figure8", "arm": "od", "scene": "poland", "trace": "iv_figure8", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-poland-iv_dolly", "arm": "od", "scene": "poland", "trace": "iv_dolly", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-poland-iv_spline", "arm": "od", "scene": "poland", "trace": "iv_spline", "net": "N0", "mode": "ref", "max_pages": 512}

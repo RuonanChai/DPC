@@ -1,0 +1,4 @@
+net,n_pairs,n_conditions,primary_condition_level,auxiliary_pair_level,cond_coit,cond_cozy
+B30,6,2,3.6575,3.715,5.605,1.71
+B50,6,2,10.3925,8.045,18.265,2.52
+B80,6,2,11.3325,10.5425,19.525,3.14

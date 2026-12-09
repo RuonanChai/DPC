@@ -335,27 +335,27 @@
     {
      "name": "sha fork/spark.dls-v5-ac41.module.js",
      "ok": true,
-     "info": "D:\\Program\\DLS\\DLS_V5_LAPTOP_20261127\\fork\\spark.dls-v5-ac41.module.js"
+     "info": "D:\\path\\to\\laptop_bundle\\fork\\spark.dls-v5-ac41.module.js"
     },
     {
      "name": "sha fork/spark.od-opt.module.js",
      "ok": true,
-     "info": "D:\\Program\\DLS\\DLS_V5_LAPTOP_20261127\\fork\\spark.od-opt.module.js"
+     "info": "D:\\path\\to\\laptop_bundle\\fork\\spark.od-opt.module.js"
     },
     {
      "name": "sha harness/run_laptop.mjs",
      "ok": true,
-     "info": "D:\\Program\\DLS\\DLS_V5_LAPTOP_20261127\\harness\\run_laptop.mjs"
+     "info": "D:\\path\\to\\laptop_bundle\\harness\\run_laptop.mjs"
     },
     {
      "name": "sha harness/page_v4.mjs",
      "ok": true,
-     "info": "D:\\Program\\DLS\\DLS_V5_LAPTOP_20261127\\harness\\page_v4.mjs"
+     "info": "D:\\path\\to\\laptop_bundle\\harness\\page_v4.mjs"
     },
     {
      "name": "sha harness/server_dyn.mjs",
      "ok": true,
-     "info": "D:\\Program\\DLS\\DLS_V5_LAPTOP_20261127\\harness\\server_dyn.mjs"
+     "info": "D:\\path\\to\\laptop_bundle\\harness\\server_dyn.mjs"
     },
     {
      "name": "sha three/three.module.js",

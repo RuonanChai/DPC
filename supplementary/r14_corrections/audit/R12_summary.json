@@ -1,0 +1,485 @@
+{
+ "trials_by_arm": {
+  "partial": 32,
+  "progs-adapt": 32,
+  "rac4-partial": 32,
+  "rac4-progs-adapt": 32
+ },
+ "errors": 0,
+ "fork_by_arm": {
+  "partial": {
+   "null": 32
+  },
+  "progs-adapt": {
+   "rank-native-1": 32
+  },
+  "rac4-partial": {
+   "dls-v5-ac4.1": 32
+  },
+  "rac4-progs-adapt": {
+   "dls-v5-rac4rank-1": 32
+  }
+ },
+ "module_by_arm": {
+  "partial": {
+   "5e273c4e": 32
+  },
+  "progs-adapt": {
+   "729b67c7": 32
+  },
+  "rac4-partial": {
+   "d61af34e": 32
+  },
+  "rac4-progs-adapt": {
+   "7820ec30": 32
+  }
+ },
+ "init_by_arm": {
+  "partial": {
+   "(False, None)": 32
+  },
+  "progs-adapt": {
+   "(True, True)": 32
+  },
+  "rac4-partial": {
+   "(False, None)": 32
+  },
+  "rac4-progs-adapt": {
+   "(True, True)": 32
+  }
+ },
+ "gate_by_arm": {
+  "partial": {
+   "partial_idle": 32
+  },
+  "progs-adapt": {
+   "partial_idle": 32
+  },
+  "rac4-partial": {
+   "partial_idle": 32
+  },
+  "rac4-progs-adapt": {
+   "partial_idle": 32
+  }
+ },
+ "la_n_by_arm": {
+  "partial": {
+   "3": 32
+  },
+  "progs-adapt": {
+   "3": 32
+  },
+  "rac4-partial": {
+   "3": 32
+  },
+  "rac4-progs-adapt": {
+   "3": 32
+  }
+ },
+ "gate_open_by_arm": {
+  "partial": {
+   "2": 32
+  },
+  "progs-adapt": {
+   "2": 32
+  },
+  "rac4-partial": {
+   "2": 32
+  },
+  "rac4-progs-adapt": {
+   "2": 32
+  }
+ },
+ "gate_adm_by_arm": {
+  "partial": {
+   "2": 32
+  },
+  "progs-adapt": {
+   "2": 32
+  },
+  "rac4-partial": {
+   "2": 32
+  },
+  "rac4-progs-adapt": {
+   "2": 32
+  }
+ },
+ "la_dem_by_arm": {
+  "partial": {
+   "3": 32
+  },
+  "progs-adapt": {
+   "3": 32
+  },
+  "rac4-partial": {
+   "3": 32
+  },
+  "rac4-progs-adapt": {
+   "3": 32
+  }
+ },
+ "n_enq_median_by_arm": {
+  "partial": 39.5,
+  "progs-adapt": 40.0,
+  "rac4-partial": 48.5,
+  "rac4-progs-adapt": 48.0
+ },
+ "n_enq_range_by_arm": {
+  "partial": [
+   30,
+   48
+  ],
+  "progs-adapt": [
+   30,
+   48
+  ],
+  "rac4-partial": [
+   45,
+   53
+  ],
+  "rac4-progs-adapt": [
+   45,
+   53
+  ]
+ },
+ "la_chunks_by_arm_scene": {
+  "partial": {
+   "coit": {
+    "[1, 2, 3]": 8
+   },
+   "cozy": {
+    "[1, 2, 3]": 8
+   },
+   "hobbiton": {
+    "[1, 2, 3]": 8
+   },
+   "poland": {
+    "[1, 2, 3]": 8
+   }
+  },
+  "progs-adapt": {
+   "coit": {
+    "[1, 2, 3]": 8
+   },
+   "cozy": {
+    "[2, 1, 3]": 8
+   },
+   "hobbiton": {
+    "[1, 3, 2]": 8
+   },
+   "poland": {
+    "[1, 2, 5]": 8
+   }
+  },
+  "rac4-partial": {
+   "coit": {
+    "[1, 2, 3]": 8
+   },
+   "cozy": {
+    "[1, 2, 3]": 8
+   },
+   "hobbiton": {
+    "[1, 2, 3]": 8
+   },
+   "poland": {
+    "[1, 2, 3]": 8
+   }
+  },
+  "rac4-progs-adapt": {
+   "coit": {
+    "[1, 2, 3]": 8
+   },
+   "cozy": {
+    "[2, 1, 3]": 8
+   },
+   "hobbiton": {
+    "[1, 3, 2]": 8
+   },
+   "poland": {
+    "[1, 2, 5]": 8
+   }
+  }
+ },
+ "la_time_max_ms": 2195,
+ "la_time_by_position_median": {
+  "partial": [
+   273.5,
+   274.0,
+   1734.5
+  ],
+  "progs-adapt": [
+   274.0,
+   274.0,
+   1733.5
+  ],
+  "rac4-partial": [
+   275.5,
+   276.0,
+   1032.5
+  ],
+  "rac4-progs-adapt": [
+   275.5,
+   275.5,
+   1031.0
+  ]
+ },
+ "rank_replay_ok": {
+  "true": 64
+ },
+ "rank_pos": {
+  "[1, 2, 3]": 64
+ },
+ "pairs_n": 64,
+ "pairs_native": {
+  "n": 32,
+  "la_set_equal": 24,
+  "la_order_equal": 8,
+  "by_scene": {
+   "coit": {
+    "n": 8,
+    "set_equal": 8,
+    "order_equal": 8
+   },
+   "cozy": {
+    "n": 8,
+    "set_equal": 8,
+    "order_equal": 0
+   },
+   "hobbiton": {
+    "n": 8,
+    "set_equal": 8,
+    "order_equal": 0
+   },
+   "poland": {
+    "n": 8,
+    "set_equal": 0,
+    "order_equal": 0
+   }
+  },
+  "jacc10_median": 0.9,
+  "jacc10_min": 0.696,
+  "jacc20_median": 0.878,
+  "first_seq_div_median": 2.5,
+  "first_seq_div_by_scene": {
+   "coit": [
+    [
+     6,
+     2
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     20,
+     1
+    ],
+    [
+     21,
+     1
+    ],
+    [
+     26,
+     1
+    ]
+   ],
+   "cozy": [
+    [
+     1,
+     8
+    ]
+   ],
+   "hobbiton": [
+    [
+     2,
+     8
+    ]
+   ],
+   "poland": [
+    [
+     3,
+     8
+    ]
+   ]
+  },
+  "la_share_median": 0.075,
+  "la_share_max": 0.1
+ },
+ "pairs_rac4": {
+  "n": 32,
+  "la_set_equal": 24,
+  "la_order_equal": 8,
+  "by_scene": {
+   "coit": {
+    "n": 8,
+    "set_equal": 8,
+    "order_equal": 8
+   },
+   "cozy": {
+    "n": 8,
+    "set_equal": 8,
+    "order_equal": 0
+   },
+   "hobbiton": {
+    "n": 8,
+    "set_equal": 8,
+    "order_equal": 0
+   },
+   "poland": {
+    "n": 8,
+    "set_equal": 0,
+    "order_equal": 0
+   }
+  },
+  "jacc10_median": 0.87,
+  "jacc10_min": 0.655,
+  "jacc20_median": 0.857,
+  "first_seq_div_median": 2.5,
+  "first_seq_div_by_scene": {
+   "coit": [
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     18,
+     1
+    ],
+    [
+     21,
+     2
+    ],
+    [
+     22,
+     1
+    ],
+    [
+     23,
+     1
+    ]
+   ],
+   "cozy": [
+    [
+     1,
+     8
+    ]
+   ],
+   "hobbiton": [
+    [
+     2,
+     8
+    ]
+   ],
+   "poland": [
+    [
+     3,
+     8
+    ]
+   ]
+  },
+  "la_share_median": 0.062,
+  "la_share_max": 0.067
+ },
+ "rank_vs_manifest": {
+  "coit": {
+   "n": 778,
+   "head12": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    6
+   ],
+   "identity_prefix": 6,
+   "spearman_all": 0.7892,
+   "top16_within_first": 21,
+   "top64_within_first": 103,
+   "frac_top64_in_manifest_first64": 0.875
+  },
+  "cozy": {
+   "n": 128,
+   "head12": [
+    0,
+    2,
+    1,
+    3,
+    6,
+    5,
+    4,
+    7,
+    8,
+    12,
+    25,
+    24
+   ],
+   "identity_prefix": 1,
+   "spearman_all": 0.8536,
+   "top16_within_first": 26,
+   "top64_within_first": 105,
+   "frac_top64_in_manifest_first64": 0.844
+  },
+  "hobbiton": {
+   "n": 535,
+   "head12": [
+    0,
+    1,
+    3,
+    2,
+    7,
+    4,
+    14,
+    15,
+    8,
+    6,
+    10,
+    26
+   ],
+   "identity_prefix": 2,
+   "spearman_all": 0.7591,
+   "top16_within_first": 28,
+   "top64_within_first": 180,
+   "frac_top64_in_manifest_first64": 0.547
+  },
+  "poland": {
+   "n": 2313,
+   "head12": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    3,
+    4,
+    11,
+    14,
+    7,
+    12,
+    13
+   ],
+   "identity_prefix": 3,
+   "spearman_all": 0.7932,
+   "top16_within_first": 25,
+   "top64_within_first": 149,
+   "frac_top64_in_manifest_first64": 0.922
+  }
+ }
+}

@@ -1,0 +1,5 @@
+{"id": "eq2-coit-native-p256", "arm": "od", "scene": "coit", "trace": "orbit", "net": "N0", "mode": "ref", "max_pages": 256}
+{"id": "eq2-coit-rac4-p256", "arm": "ac4", "scene": "coit", "trace": "orbit", "net": "N0", "mode": "ref", "max_pages": 256}
+{"id": "eq2-cozy-native-1", "arm": "od", "scene": "cozy", "trace": "orbit", "net": "N0", "mode": "ref"}
+{"id": "eq2-cozy-native-2", "arm": "od", "scene": "cozy", "trace": "orbit", "net": "N0", "mode": "ref"}
+{"id": "eq2-cozy-rac4", "arm": "ac4", "scene": "cozy", "trace": "orbit", "net": "N0", "mode": "ref"}

@@ -18,7 +18,7 @@ A paged LoD streamer makes three granularity choices. Spark's OD ties all three 
 | **decode unit** S_d | fixed cost per decode call; how early decoding can start | chunk, after its last byte | 16k chunk | 4,096-splat sub-block, as it arrives | sub-block, as it arrives |
 | **commit unit** S_m (drawable unit) | how long arrived bytes wait before they can be drawn | chunk | 16k chunk | chunk (sub-blocks held until the chunk is complete) | sub-block (≈70 kB) |
 
-The existing interventions vary these units independently. That is what turns the reviewer's "engineering" objection into a testable model:
+The existing interventions vary these units independently. That is what turns the question of whether the gain is mere engineering into a testable model:
 - **Commit unit only.** `ac4` vs `ac4-noprefix` (abl2 at H20, u0 at N0). Same asset, transfer and decode; only S_m changes from 65,536 to 4,096 splats.
 - **Decode + commit unit.** b3: sub-blocks of 2,048 / 4,096 / 8,192 / 16,384 splats.
 - **Decode unit + asset, commit unit fixed at the chunk.** `rac4-od(-noenh)` vs `od` (u1b, bw, iv, u0).

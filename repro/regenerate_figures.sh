@@ -19,4 +19,16 @@ for spec in v6_net:fig_dpc_design:3 v6_net:fig_quality_time:4 v5_net:fig_baselin
   tag=$([ "$n" = "-" ] && echo "earlier version" || echo "paper Fig. $n")
   if [ "$a" = "$b" ]; then echo "OK   $d/$f ($tag; rasterized pages identical)"; else echo "DIFF $d/$f ($tag)"; fail=1; fi
 done
+# Supplementary Figs. 8-10 (supplementary/r16/analysis/supp_r16), compared with the submitted PDFs in figures/supp
+S="$W/figcheck/supp"; mkdir -p "$S"
+for spec in fig_lookahead:8 fig_framecost:9 fig_model:10; do
+  f=${spec%%:*}; n=${spec#*:}
+  if ! (cd "$W/supplementary/r16/analysis/supp_r16" && python3 "$f.py" "$S" >/dev/null 2>&1); then echo "FAIL supp/$f (Supplementary Fig. $n; script error)"; fail=1; continue; fi
+  v=$(cmp -s "$S/supp_$f.values.json" "$W/figures/supp/supp_$f.values.json" && echo "values identical" || echo "values differ")
+  pdftoppm -r 150 -png "$W/figures/supp/supp_$f.pdf" "$W/figcheck/ref_supp_$f"; pdftoppm -r 150 -png "$S/supp_$f.pdf" "$W/figcheck/new_supp_$f"
+  a=$(cat "$W"/figcheck/ref_supp_$f*.png | sha256sum | cut -c1-16); b=$(cat "$W"/figcheck/new_supp_$f*.png | sha256sum | cut -c1-16)
+  if [ "$a" = "$b" ] && [ "$v" = "values identical" ]; then echo "OK   supp/$f (Supplementary Fig. $n; $v, rasterized pages identical)"
+  elif [ "$v" = "values identical" ]; then echo "OK   supp/$f (Supplementary Fig. $n; $v, raster differs: font or renderer)"
+  else echo "DIFF supp/$f (Supplementary Fig. $n; $v)"; fail=1; fi
+done
 exit $fail

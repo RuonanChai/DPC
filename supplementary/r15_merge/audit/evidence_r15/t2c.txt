@@ -1,0 +1,5 @@
+main ('H20', 'od', '5e273c4e') n=80: 2 s 31.0%  5 s 12.9%  | excl. aborted bytes: 30.2% / 12.0%  | excl. header: 31.8% / 12.9%  IQR 2 s [1.2,35.7]
+main ('H20', 'od-ns', 'b0479ee1') n=48: 2 s 40.3%  5 s 19.1%  | excl. aborted bytes: 40.3% / 19.1%  | excl. header: 41.8% / 19.6%  IQR 2 s [29.9,48.7]
+main ('H20', 'strict', '5e273c4e') n=48: 2 s 21.6%  5 s 14.7%  | excl. aborted bytes: 20.5% / 13.9%  | excl. header: 22.1% / 14.8%  IQR 2 s [2.2,39.6]
+u1b ('H20', 'od', '5e273c4e') n=32: 2 s 31.5%  5 s 13.0%  | excl. aborted bytes: 30.7% / 12.1%  | excl. header: 32.3% / 13.1%  IQR 2 s [1.5,36.7]
+H20 definition in harness/nets.json: {'name': 'H20', 'rtt_ms': 150, 'mbps': 20}

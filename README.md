@@ -1,24 +1,26 @@
 # DPC: Dependency-Consistent Progressive Commit for Web 3DGS Streaming
 
-Code, configurations, preregistrations, processed data, analysis scripts and figure sources for the paper
-*From Bytes to Pixels: Dependency-Consistent Progressive Commit for Web 3D Gaussian Splatting Streaming*.
+Code, configurations, preregistrations, processed data and figure sources for the paper
+*From Bytes to Pixels: Dependency-Consistent Progressive Commit for Web 3D Gaussian Splatting Streaming*
+(IEEE TMM submission, main text and Supplementary Material of 2026-12-08).
 
-The repository is a curated subset of the research directory in which the experiments ran. Files keep their original
-relative paths, so every path named in the scripts, the preregistrations and `FINAL_CLAIM_EVIDENCE_MATRIX.csv` resolves here.
-Apart from the redactions listed in `REDACTIONS.md`, the files are byte-identical to the versions that produced the paper.
+The scripts were run in a research directory on the measurement host and keep its paths; several are pinned by SHA-256 in the
+preregistrations, so they are published unchanged. `repro/localize.py` creates a runnable working copy and rewrites those
+paths. Apart from the redactions listed at the end, every file is byte-identical to the version that produced the paper.
 
 ## Names used in the code
 
 | Paper | Code |
 |---|---|
-| DPC client | `ac4` arm, internal name AC4.1; `fork/ac4_core.js` and `fork/build_ac41.py` build `spark.dls-v5-ac41.module.js` |
-| PD-RAD asset | internal name RAC4; `analysis/repack_rac4.py` (sub-block layer `analysis/repack_rac1.py`) |
+| DPC client | `ac4` arm, internal name AC4.1: `fork/ac4_core.js` + `fork/build_ac41.py` → `spark.dls-v5-ac41.module.js` |
+| DPC, preceding build | `fork/build_ac4.py` → `spark.dls-v5-ac4.module.js` (batches `main`, `abl`, `smoke2`) |
+| PD-RAD asset | internal name RAC4: `analysis/repack_rac4.py` (sub-block layer `analysis/repack_rac1.py`) |
 | Spark-OD (OD) | `od` arm: the frozen Spark build on the original assets, experiment hooks disabled |
-| OD-Opt | `od-opt` arm; `fork/build_odopt.py` |
+| OD-Opt | `od-opt` arm, `fork/build_odopt.py` |
 | PD-OD, PD-OD+E | `rac4-od-noenh`, `rac4-od`: the DPC module with its features disabled by configuration (`harness/arms_v6.json`) |
-| LA-Strict, LA-Partial | `strict`, `partial` (and `rac4-strict`, `rac4-partial` on the repacked asset) |
+| LA-Strict, LA-Partial | `strict`, `partial` (`rac4-strict`, `rac4-partial` on the repacked asset) |
 | PRoGS-style | `progs-adapt`, `rac4-progs-adapt`; `fork/build_rank.py` |
-| SGSS-C, SGSS-R | `sgss-dep`, `sgss-res` (and `rac4-` variants); `fork/build_sgss.py` |
+| SGSS-C, SGSS-R | `sgss-dep`, `sgss-res` (and `rac4-` variants); `fork/build_sgss.py`, sidecars in `assets/sidecar/` |
 | H20, B80 | 150 ms / 20 Mb/s and 80 ms / 80 Mb/s emulated links (`harness/nets_v5.json`) |
 
 ## Layout
@@ -27,46 +29,81 @@ Apart from the redactions listed in `REDACTIONS.md`, the files are byte-identica
 |---|---|
 | `vendor/spark/` | Frozen Spark 2.0 build used by every arm (SHA-256 `5e273c4e…`) and its MIT license |
 | `fork/` | DPC client core and the build scripts of every renderer module |
-| `analysis/radlib.py`, `analysis/repack_*.py`, `analysis/verify_*.py` | PD-RAD converter, 16,384-splat re-chunking, losslessness checks |
-| `harness/`, `external/work/` | Measurement harness: Playwright runner, page, user-space network shaper and HTTP origin, camera traces, network and arm definitions, real-network runner |
-| `portable/` | Self-contained harness used for the second-client (laptop) campaign; the easiest starting point on a new machine |
+| `harness/` | Playwright runners (`run*.mjs`), test pages, user-space network shaper and HTTP origin (`server*.mjs`), camera traces, arm, network and origin definitions, GPU-time harness |
+| `queues/`, `campaigns/` | Trial queues of every batch (`queue_<batch>.jsonl`, `build_q_v4.py`) and the launch scripts that ran them on the measurement host |
 | `prereg/` | Preregistrations with frozen hashes, and amendments |
-| `analysis/`, `metrics/`, `audits/G_model/`, `analysis/laptop/` | Scoring (PSNR, SSIM, LPIPS), paired statistics, transfer and commit model, second-client analysis |
-| `results/` | Per-trial tables (`<batch>_TRIALS.csv`), paired differences (`PAIRS_*.csv`) and their summaries (`*_vs_*.txt`) |
-| `MASTER_ALL_TRIALS.csv`, `EXPERIMENT_TERMINAL_STATE.csv`, `ABSOLUTE_DELTA_ALL_BASELINES.csv` | Ledgers of every trial and of every baseline contrast |
-| `FINAL_CLAIM_EVIDENCE_MATRIX.csv` | Each number in the paper with its source file, statistic and sample size |
-| `figures/v6_net/` | Scripts, plotted values and PDFs of Figs. 1–5 and 7 of the paper, and the layout audit (`FIGURE_LAYOUT_AUDIT.csv`) |
-| `figures/v5_net/` | Script of the locked Fig. 6 (`make_v5_stats.py`, `fig_baselines.pdf`) and the earlier versions of the other figures |
-| `FIGURE_DATA_MAP.md` | Each figure and table of the paper with its script and data files |
-| `analysis/same_asset_commit.py`, `analysis/heterogeneity.py` | Section V-B commit organization of DPC and PD-OD from the raw logs, and Section V-D condition-level heterogeneity (outputs in `results/SAME_ASSET_COMMIT.csv`, `results/HETEROGENEITY*.{csv,txt}`); the first needs the raw logs, the second runs on the published tables |
+| `analysis/`, `metrics/` | PD-RAD converter and losslessness checks, scoring (PSNR, SSIM, LPIPS), paired statistics, ledgers, real-network scoring |
+| `audits/G_model/`, `professors/`, `gputime/` | Transfer-and-commit model, page and idle-gap analyses, GPU frame-time analysis |
+| `supplementary/` | Analyses behind the Supplementary Material (`evidence_rebuild`, `r14_corrections`, `r15_merge`, `r16`, `equal_bytes`) |
+| `figures/` | Figure scripts, plotted values and PDFs: `v6_net` (Figs. 1–5, 7), `v5_net` (Fig. 6), `supp` (Figs. 8–10) |
+| `results/` | Per-trial tables (`<batch>_TRIALS.csv`), paired differences (`PAIRS_*.csv`, `*_vs_*.txt`), trial ledgers (`MASTER_ALL_TRIALS.csv`, `EXPERIMENT_TERMINAL_STATE.csv`), all baseline contrasts (`ABSOLUTE_DELTA_ALL_BASELINES.csv`) and `FINAL_CLAIM_EVIDENCE_MATRIX.csv` (each number in the paper with its source, statistic and sample size) |
+| `portable/` | Self-contained harness used for the second-client (laptop) campaign; the easiest starting point on a new machine |
+| `realnet/`, `external/work/` | Real-network origin checks; helper modules imported by the runners |
 | `repro/` | Reproduction scripts (below) |
 
-Main batches: `u1b` main results and same-asset control (Table I); `opt` optimized on-demand baseline; `u1` lookahead and
-PRoGS-style baselines; `u2b` SGSS-style baselines; `iv` held-out trajectories and networks; `bw`, `nets`, `u0` bandwidth
-sweep and loopback; `abl`, `abl2`, `b3` ablations and sub-block size; `rn3`, `rn4`, `rn5`, `rne`, `rll`, `rlc` real networks
-(`metrics/REAL_NETWORK_TRIALS.csv`); `lmain`, `lcos` second client (`laptop_handoff/work/results/`, `results/laptop/`).
-A trial enters the analysis only if `valid == True`.
+## Paper items and their code
+
+Batches: `u1b` main results and same-asset control; `opt` optimized on-demand baseline; `u1` lookahead and PRoGS-style;
+`u2b` SGSS-style; `iv` held-out trajectories and networks; `bw`, `nets`, `b4`, `u0` bandwidth sweep, emulated links and loopback;
+`abl`, `abl2`, `b3` ablations and sub-block size; `rn2`–`rn5`, `rne`, `rll`, `rlc` real networks; `lmain`, `lcos` second client;
+`gt` GPU time. A trial enters the analysis only if `valid == True`.
+
+| Item | Runner, queue | Metrics and statistics | Figure / table source |
+|---|---|---|---|
+| Fig. 1 received vs. committed payload | `harness/run_v3.mjs`, `queue_u1b` | `audits/G_model/extract.py` | `figures/v6_net/make_v6_trace.py` (raw logs) |
+| Fig. 2 request waterfall | as Fig. 1 | `analysis/pairs.py` | `make_v6_trace.py`, `fig_waterfall_selection.json` (raw logs) |
+| Fig. 3 DPC design | — | — | `figures/v6_net/make_fig_design_v6.py` |
+| Table I main results | `run_v3.mjs`, `queue_u1b` | `analysis/score.py`, `pairs.py`, `window_sensitivity.py` | `results/u1b_*` |
+| Fig. 4 PSNR over time, gain CDF | `run_v3.mjs` (u1b, u1, b4, u0), `run_v4.mjs` (iv), `run_v5.mjs` (u2b), `run_v7.mjs` (opt) | `score.py`, `pairs.py` | `figures/v6_net/make_v6_stats.py` |
+| Fig. 5 captured frames | as Fig. 4; references by `run_v4.mjs` in reference mode (`queue_ivref`, `queue_refs_*`) | `metrics/fullref_qc.py` | `figures/v6_net/make_fig_visual_v6.py` (raw frames) |
+| Fig. 6 DPC vs. every baseline | runners above | `metrics/absolute_delta.py` | `figures/v5_net/make_v5_stats.py` |
+| Table II cross-platform | `portable/harness/run_laptop.mjs` | `analysis/laptop/lap_recheck.py` | `results/laptop/TABLE_II_RECHECK.json` |
+| Fig. 7 operating region | `harness/run_dyn.mjs` (nets), `run_v6.mjs` (bw), `run_real*.mjs` (real networks) | `absolute_delta.py`, `metrics/score_real.py`, `metrics/real_arm_summary.py` | `make_v6_stats.py` |
+| Sections II-B, V-B, V-D | — | `audits/G_model/`, `analysis/same_asset_commit.py`, `analysis/heterogeneity.py`, `professors/offline_prof.py` | — |
+| Table III campaigns | `queues/`, `campaigns/`, `prereg/` | `metrics/terminal_state.py`, `terminal_roles.py` | `results/EXPERIMENT_TERMINAL_STATE.csv` |
+| Table IV time windows | as Table I | `window_sensitivity.py` | `results/WINDOW_SENSITIVITY.csv` |
+| Fig. 8 strict lookahead | `harness/run_v2.mjs` (b1, b2), `run_v3.mjs` (u1) | `supplementary/evidence_rebuild/analysis/strict_vs_od.py`, `fig_page_contribution.py`, `professors/page_usefulness.py` | `supplementary/r16/analysis/supp_r16/fig_lookahead.py` |
+| Table V real paths | `run_real_v3.mjs`, `run_real_v4.mjs`, `run_real_v5.mjs` | `supplementary/evidence_rebuild/analysis/fig_dpc_core.py`, `supplementary/r15_merge/audit/evidence_r15/scripts/` | `metrics/REAL_NETWORK_TRIALS.csv` |
+| Table VI laptop vs. Thor | `portable/` | `analysis/laptop/`, `audits/I_laptop/` | `results/laptop/` |
+| Table VII emulated links | `run_dyn.mjs`, `run_v6.mjs` | `pairs.py`, `supplementary/evidence_rebuild/analysis/fig_framecost_bw.py` | `results/{nets,bw,b4}_*` |
+| Fig. 9 frame cost | as Table I; GPU time: `harness/run_gpu.mjs`, `page_gpu.mjs`, `queue_gt` | `supplementary/evidence_rebuild/analysis/framecost_windows.py`, `gputime/workload_matched_frames.py`, `gputime/gt_summarize.py` | `supplementary/r16/analysis/supp_r16/fig_framecost.py` |
+| Table VIII ablations | `run_dyn.mjs`, `fork/build_ac4.py`, `queue_abl*`, `queue_b3` | `pairs.py`, `supplementary/r16/analysis/er_r16/enh_mb_r16.py` | `results/{abl,abl2,b3}_*` |
+| Fig. 10 model vs. measurement | — | `audits/G_model/model.py`, `supplementary/r15_merge/analysis/er_r15/model_checks.py` | `supplementary/r16/analysis/supp_r16/fig_model.py` |
+| Supplementary E (PD-RAD, equal bytes) | `queue_rac4eq`, `queue_eq2` | `analysis/verify_rac4_lossless.py`, `metrics/rac4_equivalence.py`, `metrics/rac4_render_audit.py`, `metrics/eq2_analysis.py`, `supplementary/equal_bytes/eqb.py` | — |
+
+Each `figures/v6_net` script writes the PDF, a `*.values.json` with every plotted value and a `*.layout.json` checked by
+`make_layout_audit.py` (`results/FIGURE_LAYOUT_AUDIT.csv`). Fig. 6 is the locked PDF used in the paper (SHA-256 `d22df3ad…`).
+Supplementary tables were typeset by hand from the outputs named above.
+
+## Setup
+
+Node.js 18 or later and Google Chrome (the runners use Playwright's `channel: "chrome"`; the experiments used Chrome 156 on
+Jetson Thor and Chrome 157 on Windows).
+
+```
+npm ci                                       # playwright 1.59.1, three 0.180.0 (pinned in package-lock.json)
+node scripts/setup_node_deps.mjs             # checks versions and frozen hashes, links three.js where the runners serve it
+```
+
+Python 3.10 or later. The figure scripts need matplotlib 3.6.3 with numpy 1.x for pixel-identical output, the statistics
+need numpy 2.x, so the requirements are split: `requirements/stats.txt`, `figures.txt`, `scoring.txt` (torch, LPIPS) and
+`audit.txt` (model). Figure comparison uses `pdftoppm` (poppler).
 
 ## Reproduce without a browser
 
-Requirements: Python 3.10 or later with `numpy` 2.x and `matplotlib` 3.6 or later, and `pdftoppm` (poppler) for the figure comparison. If `numpy` 2.x and `matplotlib` live in different interpreters, point `PYTHON_STATS` at the one with `numpy` 2.x.
-
 ```
-repro/run_all.sh /tmp/dpc_work
+PYTHON_STATS=<python with numpy 2.x> repro/run_all.sh /tmp/dpc_work
 ```
 
-`repro/localize.py` copies the repository to the given directory and rewrites the absolute paths of the original machine.
-The script then
+`repro/localize.py` copies the repository to the working directory and rewrites the paths of the original machine. The script then
 
 1. rebuilds every renderer module from the vendored Spark build and checks the SHA-256 values in `repro/MODULE_SHA256.txt`;
-2. reruns `analysis/pairs.py` on the published trial tables and compares the time-averaged PSNR gains and their 95%
-   condition-bootstrap intervals with the paper (Table I, Section V-B), reruns `analysis/window_sensitivity.py`, which
-   produced the reported held-out intervals and the [3,10] s window (Section V-D, Table I), and reruns
-   `analysis/laptop/lap_recheck.py` for Table II;
-3. regenerates Figs. 3, 4, 6 and 7 and compares them, rasterized, with the PDFs in `figures/v6_net/` and `figures/v5_net/`.
+2. reruns the paired statistics on the published trial tables and compares them with the paper (Table I, Sections V-B and V-D,
+   Table II);
+3. regenerates Figs. 3, 4, 6, 7 and Supplementary Figs. 8–10 and compares them, rasterized, with the published PDFs.
 
-Figs. 1, 2 and 5 need the raw per-request logs and captured frames, which are not in this repository; their scripts
-(`figures/v6_net/make_v6_trace.py`, `make_fig_visual_v6.py`), plotted values and selection rules are included.
+Expected output is in `repro/EXPECTED_OUTPUT.txt`. Figs. 1, 2 and 5 and the window-level frame-cost analyses need the raw
+per-request logs and captured frames, which are not in this repository; their scripts and plotted values are.
 
 ## Reproduce the experiments
 
@@ -76,35 +113,61 @@ Figs. 1, 2 and 5 need the raw per-request logs and captured frames, which are no
    `https://storage.googleapis.com/forge-dev-public/asundqui/rad/260217/poland-lod.rad`;
    Coit Tower is `coit-40m-sh1-lod.rad` of Spark's `examples/streaming-lod`. Expected sizes: cozy 131,752,776 B,
    hobbiton 645,971,032 B, coit 1,280,517,688 B, poland 2,754,086,424 B. Assets are not redistributed here.
-2. **PD-RAD.** Create a working copy with `python3 repro/localize.py <workdir> --assets <dir with the .rad files>`, then
+2. **PD-RAD.** `python3 repro/localize.py <workdir> --assets <dir with the .rad files>`, then in the working copy
    `python3 analysis/repack_rac4.py cozy coit hobbiton poland` and `python3 analysis/verify_rac4_lossless.py`.
-   The expected SHA-256 of the repacked files are in `realnet/rac4_sha256.txt`.
-3. **Browser runs.** The experiments used Chrome 156 (Jetson Thor, ANGLE on Vulkan) and Chrome 157 (Windows laptop,
-   ANGLE on Direct3D 11), Playwright 1.59.1 and three.js 0.180.0, a 1280×720 viewport and a fresh profile per trial.
-   The portable harness in `portable/` (`harness/verify_setup.mjs`, `harness/run_laptop.mjs`, queue files in `queues/`,
-   gates and scoring in `analysis/`) runs a preregistered queue end to end. Copy `portable/laptop.config.example.json` to `portable/laptop.config.json` and set the paths (`frozen_module` is `vendor/spark/dist/spark.module.js`), and copy the modules built by `repro/verify_builds.sh` (in `<workdir>/build/`) to `portable/fork/`.
-   References are rendered first (`queue_lrefs.jsonl`), then the trials, then scoring.
-   The main-client harness is `harness/run_v6.mjs` and `harness/run_v7.mjs`; it expects Playwright and three.js under
-   `external/work/spark-main/node_modules`.
-
-Network emulation is a user-space shaper in front of a loopback HTTP origin (`harness/server_dyn.mjs`, profiles in
-`harness/nets_v5.json`). Real-network runs need an HTTP server with byte-range support and the assets; the origins used
-are in `harness/origins_v3.json` with their hosts redacted.
+   Expected SHA-256 of the repacked files: `realnet/rac4_sha256.txt`. SGSS and PRoGS sidecars: `analysis/chunk_parents.py`,
+   `chunk_parent_weights.py`, `chunk_bounds.py`, `rank_orders.py` (published outputs in `assets/sidecar/`).
+3. **Modules.** `repro/verify_builds.sh <workdir>` writes every renderer module to `<workdir>/build/`.
+4. **Browser runs.** 1280×720 viewport, fresh profile per trial, one trial at a time. On a new machine start with
+   `portable/`: copy `portable/laptop.config.example.json` to `portable/laptop.config.json` (or run
+   `node scripts/setup_node_deps.mjs --laptop-config`), set the asset paths, copy the built modules to `portable/fork/`, then
+   `node harness/verify_setup.mjs`, the reference queue `queues/queue_lrefs.jsonl`, the trial queues and
+   `python analysis/laptop_gates.py`. The main-host runners take a queue file and a batch name, for example
+   `node harness/run_v6.mjs queues/queue_bw.jsonl bw`; `campaigns/` records the exact sequence used, including the scoring steps.
+   Network emulation is a user-space shaper in front of a loopback origin (`harness/server_dyn.mjs`, profiles in
+   `harness/nets_v5.json`); real-network runs need an HTTP server with byte-range support (`harness/origins_v3.json`).
 
 ## Not included
 
-- Captured frames (about 140 GB) and raw per-request logs (about 7.6 GB). `MASTER_ALL_TRIALS.csv` and
-  `EXPERIMENT_TERMINAL_STATE.csv` list every trial.
-- Scene assets and repacked assets (see above).
+- Captured frames (about 140 GB) and raw per-request logs (about 7.6 GB); `results/MASTER_ALL_TRIALS.csv` lists every trial.
+- Scene assets and repacked assets (see above), and built renderer modules (rebuilt by `repro/verify_builds.sh`).
 - Manuscript sources and review material.
+
+## Redactions
+
+Infrastructure identifiers (a cloud-storage bucket host, LAN host addresses, an address prefix, local Windows paths and a Wi-Fi
+name) were replaced by placeholders. The SHA-256 of the unredacted original, which is the value recorded in the
+preregistrations where applicable:
+
+| File | SHA-256 of original |
+|---|---|
+| `harness/run_real_v4.mjs` | `5160fc00fda2eb624335c0a515fa00dcc672e5471e67de764c42ade2730f1b86` |
+| `harness/run_real_v5.mjs` | `3c3785b4ab111ac26c8c7ce3399bffb064d04eea48e3107f9d8354b07bf5227b` |
+| `harness/origins.json` | `5c8fc1bb8b2e07efaf95afe927befb43602d28ab4d03dd581a956806bf8d777b` |
+| `harness/origins_v2.json` | `bc2532e7e8299114f56c7e71f5794f733198f7c82199d41749be32f6b799046d` |
+| `harness/origins_v3.json` | `b262c6faf15913fee5b6deecdcf37be61bb32b660e1c133d0e3f1c6ab0bf6c03` |
+| `campaigns/run_cpu11.sh` | `702016377bc32e6016821419c1867d529dcf80bef50c4e9a7aa7b774e4ef3063` |
+| `realnet/eth_preflight.sh` | `fc5b0ea1af748fbcd47ff7ec2693773bc00419254846cae1da5e34d2533ffd89` |
+| `realnet/verify_native_origin.py` | `71cd38ac8e9c3dee4dc019e7d6856fa99390066429f11962ea97121aaaaa06ae` |
+| `realnet/verify_rac4_origin.py` | `62ef4a798d9bc60a22f04bf5f0f0c3a761e85734479cbf49a5f508091ae5711c` |
+| `metrics/absolute_delta.py` | `886c85ac436ed0dd5509539eede5859164e0f5fb8193c656ea1004b402a5575e` |
+| `metrics/REAL_NETWORK_TRIALS.csv` | `6931f86f0703d30b5a6580dafee33defacdcbb54af0ec0faa7229109e7ff6aa8` |
+| `results/MASTER_ALL_TRIALS.csv` | `d2a5f3957786f44ddd84707475cc0143cb743d3ba91b76035daf07dd85ccc313` |
+| `results/ABSOLUTE_DELTA_ALL_BASELINES.csv` | `8e142d01e73bb326666fa16460001b9560157af72d98404cc50b2ad61f98b874` |
+| `prereg/PREREG_LAPTOP.json`, `portable/prereg/PREREG_LAPTOP.json` | `f377ad331f3f115a0b7284d069d106beade0e34b9954f711ed1b0d98db62b82b` |
+| `results/laptop/LAPTOP_INGEST_AUDIT.json` | `2cf3d2634acf3805c3741fafdc0b22b179a8e0c21f726989e92e05a23922b8cd` |
+| `portable/laptop.config.example.json` | `99bfba1c8ef76b5016f0a79eb7b564466b2eabea4d017e124d552226ea14f203` |
+| `audits/I_laptop/laptop_diagnosis.py` | Wi-Fi network name replaced |
 
 ## Third-party code
 
-`vendor/spark/dist/spark.module.js` is the Spark 2.0 build used in all experiments, distributed under the MIT License
-in `vendor/spark/LICENSE` (Copyright World Labs Technologies, Inc.). It is not the npm `@sparkjsdev/spark@2.0.0` file:
-it was built from a local Spark 2.0 checkout and carries passive instrumentation and experiment hooks (lookahead,
-Range coalescing, a prefetch cache) that are disabled unless a page sets them; the `od` arm sets none of them.
-The DPC and baseline modules are produced by patching this file, and each build script checks its SHA-256 first.
+`vendor/spark/dist/spark.module.js` is the Spark 2.0 build used in all experiments, under the MIT License in
+`vendor/spark/LICENSE` (Copyright World Labs Technologies, Inc.); it embeds three.js r180 (MIT) and Spark's WebAssembly
+modules. It is not the npm `@sparkjsdev/spark@2.0.0` file: it was built from a local Spark 2.0 checkout and carries passive
+instrumentation and experiment hooks (lookahead, Range coalescing, a prefetch cache) that are disabled unless a page sets
+them; the `od` arm sets none of them. The DPC and baseline modules are produced by patching this file, and each build script
+checks its SHA-256 first; modules built from it keep the Spark license. Playwright (Apache-2.0), three.js (MIT) and the Python
+packages are installed from their registries, not redistributed.
 
 ## License
 

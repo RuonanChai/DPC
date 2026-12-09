@@ -1,0 +1,1 @@
+{"schema": "dls_next_config_stub_v1", "scene_id": "coit", "asset": "coit-40m-sh1-lod.rad", "chunk_count": 0, "chunks": [], "source": {"built_from_future_traces": false, "note": "config channel only; v3 reads runtime_params, not chunks"}, "runtime_params": {"mode": "consensus", "consensus_tau_ms": 1000, "byte_budget": 0}}

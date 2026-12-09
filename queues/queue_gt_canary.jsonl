@@ -1,0 +1,8 @@
+{"id": "gtc-cozy-H20-ac4-on", "arm": "ac4", "scene": "cozy", "trace": "stop_go", "net": "H20", "rep": 0, "pair": "gtc-cozy-H20-ac4", "obs": 1, "instr": true, "nocap": true, "mod_sha": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6"}
+{"id": "gtc-cozy-H20-od-on", "arm": "od", "scene": "cozy", "trace": "stop_go", "net": "H20", "rep": 0, "pair": "gtc-cozy-H20-od", "obs": 1, "instr": true, "nocap": true}
+{"id": "gtc-cozy-H20-od-off", "arm": "od", "scene": "cozy", "trace": "stop_go", "net": "H20", "rep": 0, "pair": "gtc-cozy-H20-od", "obs": 1, "instr": false, "nocap": true}
+{"id": "gtc-cozy-H20-ac4-off", "arm": "ac4", "scene": "cozy", "trace": "stop_go", "net": "H20", "rep": 0, "pair": "gtc-cozy-H20-ac4", "obs": 1, "instr": false, "nocap": true, "mod_sha": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6"}
+{"id": "gtc-coit-N0-ac4-off", "arm": "ac4", "scene": "coit", "trace": "stop_go", "net": "N0", "rep": 0, "pair": "gtc-coit-N0-ac4", "obs": 1, "instr": false, "nocap": true, "mod_sha": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6"}
+{"id": "gtc-coit-N0-ac4-on", "arm": "ac4", "scene": "coit", "trace": "stop_go", "net": "N0", "rep": 0, "pair": "gtc-coit-N0-ac4", "obs": 1, "instr": true, "nocap": true, "mod_sha": "d61af34e9e8c1f4453a89d69c763187cfeaf0680074f2faeaedd4931104ffda6"}
+{"id": "gtc-coit-N0-od-off", "arm": "od", "scene": "coit", "trace": "stop_go", "net": "N0", "rep": 0, "pair": "gtc-coit-N0-od", "obs": 1, "instr": false, "nocap": true}
+{"id": "gtc-coit-N0-od-on", "arm": "od", "scene": "coit", "trace": "stop_go", "net": "N0", "rep": 0, "pair": "gtc-coit-N0-od", "obs": 1, "instr": true, "nocap": true}

@@ -1,1 +1,0 @@
-# Agent G — bytes-to-pixels model (independent, offline). Main report: MODEL.md (written by the agent). Summary adopted in tmm_paper/sec_motivation.tex §II-D and FINAL_CLAIM_EVIDENCE_MATRIX.csv rows G1–G5.

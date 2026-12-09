@@ -1,0 +1,24 @@
+{"id": "s1-cozy-orbit-r1-od", "arm": "od", "scene": "cozy", "trace": "orbit", "net": "H20", "rep": 1, "pair": "cozy-orbit-r1"}
+{"id": "s1-cozy-orbit-r1-ac1", "arm": "ac1", "scene": "cozy", "trace": "orbit", "net": "H20", "rep": 1, "pair": "cozy-orbit-r1", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-coit-random_walk-r1-ac1", "arm": "ac1", "scene": "coit", "trace": "random_walk", "net": "H20", "rep": 1, "pair": "coit-random_walk-r1", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-coit-random_walk-r1-od", "arm": "od", "scene": "coit", "trace": "random_walk", "net": "H20", "rep": 1, "pair": "coit-random_walk-r1"}
+{"id": "s1-cozy-random_walk-r1-od", "arm": "od", "scene": "cozy", "trace": "random_walk", "net": "H20", "rep": 1, "pair": "cozy-random_walk-r1"}
+{"id": "s1-cozy-random_walk-r1-ac1", "arm": "ac1", "scene": "cozy", "trace": "random_walk", "net": "H20", "rep": 1, "pair": "cozy-random_walk-r1", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-coit-orbit-r1-ac1", "arm": "ac1", "scene": "coit", "trace": "orbit", "net": "H20", "rep": 1, "pair": "coit-orbit-r1", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-coit-orbit-r1-od", "arm": "od", "scene": "coit", "trace": "orbit", "net": "H20", "rep": 1, "pair": "coit-orbit-r1"}
+{"id": "s1-cozy-orbit-r2-ac1", "arm": "ac1", "scene": "cozy", "trace": "orbit", "net": "H20", "rep": 2, "pair": "cozy-orbit-r2", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-cozy-orbit-r2-od", "arm": "od", "scene": "cozy", "trace": "orbit", "net": "H20", "rep": 2, "pair": "cozy-orbit-r2"}
+{"id": "s1-coit-random_walk-r2-od", "arm": "od", "scene": "coit", "trace": "random_walk", "net": "H20", "rep": 2, "pair": "coit-random_walk-r2"}
+{"id": "s1-coit-random_walk-r2-ac1", "arm": "ac1", "scene": "coit", "trace": "random_walk", "net": "H20", "rep": 2, "pair": "coit-random_walk-r2", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-cozy-random_walk-r2-ac1", "arm": "ac1", "scene": "cozy", "trace": "random_walk", "net": "H20", "rep": 2, "pair": "cozy-random_walk-r2", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-cozy-random_walk-r2-od", "arm": "od", "scene": "cozy", "trace": "random_walk", "net": "H20", "rep": 2, "pair": "cozy-random_walk-r2"}
+{"id": "s1-coit-orbit-r2-od", "arm": "od", "scene": "coit", "trace": "orbit", "net": "H20", "rep": 2, "pair": "coit-orbit-r2"}
+{"id": "s1-coit-orbit-r2-ac1", "arm": "ac1", "scene": "coit", "trace": "orbit", "net": "H20", "rep": 2, "pair": "coit-orbit-r2", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-cozy-orbit-r3-od", "arm": "od", "scene": "cozy", "trace": "orbit", "net": "H20", "rep": 3, "pair": "cozy-orbit-r3"}
+{"id": "s1-cozy-orbit-r3-ac1", "arm": "ac1", "scene": "cozy", "trace": "orbit", "net": "H20", "rep": 3, "pair": "cozy-orbit-r3", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-coit-random_walk-r3-ac1", "arm": "ac1", "scene": "coit", "trace": "random_walk", "net": "H20", "rep": 3, "pair": "coit-random_walk-r3", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-coit-random_walk-r3-od", "arm": "od", "scene": "coit", "trace": "random_walk", "net": "H20", "rep": 3, "pair": "coit-random_walk-r3"}
+{"id": "s1-cozy-random_walk-r3-od", "arm": "od", "scene": "cozy", "trace": "random_walk", "net": "H20", "rep": 3, "pair": "cozy-random_walk-r3"}
+{"id": "s1-cozy-random_walk-r3-ac1", "arm": "ac1", "scene": "cozy", "trace": "random_walk", "net": "H20", "rep": 3, "pair": "cozy-random_walk-r3", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-coit-orbit-r3-ac1", "arm": "ac1", "scene": "coit", "trace": "orbit", "net": "H20", "rep": 3, "pair": "coit-orbit-r3", "mod_sha": "e5f6a7738db2afb1c1f127a9e2dfead3517b12b3f9950ac5f91ccab629fbbf0b"}
+{"id": "s1-coit-orbit-r3-od", "arm": "od", "scene": "coit", "trace": "orbit", "net": "H20", "rep": 3, "pair": "coit-orbit-r3"}

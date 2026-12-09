@@ -1,0 +1,244 @@
+{
+ "forest_rows": 75,
+ "forest_excluded": [
+  [
+   "diag6",
+   "ac4 = dev build 958b64b9 (pre-freeze)"
+  ],
+  [
+   "main",
+   "ac4 = AC4 c11d0ec7 (pre-fix)"
+  ],
+  [
+   "rn3 [CONTAMINATED]",
+   "ac4 = AC4.1 d61af34e"
+  ],
+  [
+   "smoke2",
+   "ac4 = AC4 c11d0ec7 (pre-fix)"
+  ]
+ ],
+ "emulated": [
+  {
+   "batch": "b4",
+   "net": "H5",
+   "n_conditions": 8,
+   "median": 4.487,
+   "positive": 8
+  },
+  {
+   "batch": "iv",
+   "net": "IVM",
+   "n_conditions": 12,
+   "median": 3.397,
+   "positive": 12
+  },
+  {
+   "batch": "iv",
+   "net": "IVV",
+   "n_conditions": 12,
+   "median": 2.752,
+   "positive": 12
+  },
+  {
+   "batch": "b4",
+   "net": "VAR",
+   "n_conditions": 8,
+   "median": 2.918,
+   "positive": 8
+  },
+  {
+   "batch": "u1b",
+   "net": "H20",
+   "n_conditions": 16,
+   "median": 2.662,
+   "positive": 16
+  },
+  {
+   "batch": "bw",
+   "net": "B30",
+   "n_conditions": 2,
+   "median": 2.173,
+   "positive": 2
+  },
+  {
+   "batch": "bw",
+   "net": "B50",
+   "n_conditions": 2,
+   "median": 0.592,
+   "positive": 1
+  },
+  {
+   "batch": "bw",
+   "net": "B80",
+   "n_conditions": 2,
+   "median": 0.273,
+   "positive": 1
+  },
+  {
+   "batch": "u0",
+   "net": "N0",
+   "n_conditions": 8,
+   "median": -2.18,
+   "positive": 0
+  }
+ ],
+ "real": [
+  {
+   "run": "rll",
+   "net": "LAN_ETH",
+   "n_conditions": 4,
+   "median": 2.624,
+   "positive": 4
+  },
+  {
+   "run": "rne",
+   "net": "LAN_ETH",
+   "n_conditions": 8,
+   "median": 0.882,
+   "positive": 6
+  },
+  {
+   "run": "rn4",
+   "net": "LAN_WIFI",
+   "n_conditions": 8,
+   "median": -0.102,
+   "positive": 4
+  },
+  {
+   "run": "rlc",
+   "net": "COS_WIFI",
+   "n_conditions": 4,
+   "median": 2.513,
+   "positive": 4
+  },
+  {
+   "run": "rne",
+   "net": "COS_ETH",
+   "n_conditions": 8,
+   "median": 1.289,
+   "positive": 7
+  },
+  {
+   "run": "rn5",
+   "net": "COS_WIFI",
+   "n_conditions": 8,
+   "median": 1.422,
+   "positive": 7
+  }
+ ],
+ "quality_cost_spearman": -0.525,
+ "quality_cost_n": 70,
+ "stranded": {
+  "od": [
+   0.951,
+   0.31,
+   0.421,
+   0.129,
+   0.108,
+   80
+  ],
+  "od16k-ns": [
+   0.093,
+   0.114,
+   0.055,
+   0.029,
+   0.021,
+   48
+  ],
+  "od-ns": [
+   0.951,
+   0.403,
+   0.557,
+   0.191,
+   0.105,
+   48
+  ],
+  "strict": [
+   0.951,
+   0.216,
+   0.437,
+   0.147,
+   0.104,
+   48
+  ]
+ },
+ "model_cells": 48,
+ "model_sign_agree_vs_psnr": 42,
+ "model_spearman_pred_vs_dpsnr": 0.885,
+ "laptop_points": 16,
+ "ablation": [
+  {
+   "batch": "abl2",
+   "arm": "ac4-noprefix",
+   "n_conditions": 4,
+   "n_pairs": 12,
+   "median": -1.298,
+   "worse": 4
+  },
+  {
+   "batch": "abl",
+   "arm": "ac4-nohead",
+   "n_conditions": 4,
+   "n_pairs": 12,
+   "median": -0.712,
+   "worse": 4
+  },
+  {
+   "batch": "abl",
+   "arm": "ac4-nowarm",
+   "n_conditions": 4,
+   "n_pairs": 12,
+   "median": -0.203,
+   "worse": 4
+  },
+  {
+   "batch": "abl",
+   "arm": "ac4-nopace",
+   "n_conditions": 4,
+   "n_pairs": 12,
+   "median": -0.083,
+   "worse": 3
+  },
+  {
+   "batch": "abl",
+   "arm": "ac4-lateslot",
+   "n_conditions": 4,
+   "n_pairs": 12,
+   "median": -0.058,
+   "worse": 3
+  },
+  {
+   "batch": "abl",
+   "arm": "ac4-cache",
+   "n_conditions": 4,
+   "n_pairs": 12,
+   "median": -0.008,
+   "worse": 2
+  },
+  {
+   "batch": "b3",
+   "arm": "ac4-s2048",
+   "n_conditions": 4,
+   "n_pairs": 12,
+   "median": -0.022,
+   "worse": 2
+  },
+  {
+   "batch": "b3",
+   "arm": "ac4-s8192",
+   "n_conditions": 4,
+   "n_pairs": 12,
+   "median": -0.125,
+   "worse": 4
+  },
+  {
+   "batch": "b3",
+   "arm": "ac4-s16384",
+   "n_conditions": 4,
+   "n_pairs": 12,
+   "median": -0.3,
+   "worse": 4
+  }
+ ]
+}

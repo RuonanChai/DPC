@@ -1,0 +1,11 @@
+{"id": "ref-c-coit-orbit", "arm": "od", "scene": "coit", "trace": "orbit", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-coit-random_walk", "arm": "od", "scene": "coit", "trace": "random_walk", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-coit-stop_go", "arm": "od", "scene": "coit", "trace": "stop_go", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-coit-burst_turn", "arm": "od", "scene": "coit", "trace": "burst_turn", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-coit-smooth_walk", "arm": "od", "scene": "coit", "trace": "smooth_walk", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-poland-orbit", "arm": "od", "scene": "poland", "trace": "orbit", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-poland-random_walk", "arm": "od", "scene": "poland", "trace": "random_walk", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-poland-stop_go", "arm": "od", "scene": "poland", "trace": "stop_go", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-poland-burst_turn", "arm": "od", "scene": "poland", "trace": "burst_turn", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-c-poland-smooth_walk", "arm": "od", "scene": "poland", "trace": "smooth_walk", "net": "N0", "mode": "ref", "max_pages": 512}
+{"id": "ref-d-coit-orbit", "arm": "od", "scene": "coit", "trace": "orbit", "net": "N0", "mode": "ref", "max_pages": 512}

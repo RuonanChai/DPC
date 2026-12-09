@@ -1,0 +1,17 @@
+{
+ "COS_WIFI": {
+  "name": "Tencent COS ap-guangzhou over campus Wi-Fi, no shaping",
+  "asset_dirs": {
+   "native": "https://CLOUD-BUCKET.example.com"
+  },
+  "ss_dst": "CLOUD-PREFIX/24"
+ },
+ "LAN_WIFI": {
+  "name": "LAN host LAN-HOST:8080 (existing read-only HTTPS range service of another project) over campus Wi-Fi, no shaping",
+  "asset_dirs": {
+   "native": "https://LAN-HOST:8080/models"
+  },
+  "ss_dst": "LAN-HOST",
+  "insecure": true
+ }
+}

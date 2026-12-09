@@ -1,0 +1,5 @@
+u1b ac4 vs od all cps: equal-bytes dPSNR 1.92 [1.45,2.33] 16/16, checkpoints used 288
+u1b ac4 vs od [3,10]s: equal-bytes dPSNR 1.17 [0.60,1.71] 14/16, checkpoints used 160
+u1b ac4 vs rac4-od-noenh all cps: equal-bytes dPSNR 0.53 [0.38,1.63] 13/16, checkpoints used 288
+opt ac4 vs od-opt all cps: equal-bytes dPSNR 2.45 [2.07,3.12] 16/16, checkpoints used 135
+abl2 ac4 vs ac4-noprefix all cps: equal-bytes dPSNR 1.09 [0.74,2.06] 4/4, checkpoints used 101

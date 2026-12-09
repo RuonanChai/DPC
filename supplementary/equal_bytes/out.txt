@@ -1,0 +1,23 @@
+== u1b: ac4 vs od, pairs=32, conditions=16
+  rel bytes 10s: cond-median 6.56%  pair range 4.6..8.3%  pre-t0 byte diff median 0.00 MB
+  dPSNR tavg cond-median 2.66; spearman(dBytes,dPSNR) pairs rho=0.10 p=0.60; OLS intercept at 0 extra bytes 2.66 dB, slope 0.004 dB per %
+  B granted its byte deficit as a time advance on its own curve: gain 1.57 dB (cond median), max cond 1.83
+== u1b: ac4 vs rac4-od-noenh, pairs=32, conditions=16
+  rel bytes 10s: cond-median 6.32%  pair range 4.1..7.9%  pre-t0 byte diff median 0.00 MB
+  dPSNR tavg cond-median 1.77; spearman(dBytes,dPSNR) pairs rho=-0.21 p=0.25; OLS intercept at 0 extra bytes 3.33 dB, slope -0.253 dB per %
+  B granted its byte deficit as a time advance on its own curve: gain 1.42 dB (cond median), max cond 1.75
+== u1b: rac4-od vs rac4-od-noenh, pairs=32, conditions=16
+  rel bytes 10s: cond-median -0.24%  pair range -2.5..3.0%  pre-t0 byte diff median 0.00 MB
+  dPSNR tavg cond-median -0.21; spearman(dBytes,dPSNR) pairs rho=0.17 p=0.34; OLS intercept at 0 extra bytes -0.30 dB, slope 0.022 dB per %
+  same-pose checkpoints with A bytes <= B bytes: n=167 in 16 conds; median dPSNR 0.00, A better in 31%
+  B granted its byte deficit as a time advance on its own curve: gain 0.01 dB (cond median), max cond 0.48
+== opt: ac4 vs od-opt, pairs=16, conditions=16
+  rel bytes 10s: cond-median 6.42%  pair range 3.4..12.2%  pre-t0 byte diff median 0.00 MB
+  dPSNR tavg cond-median 2.25; spearman(dBytes,dPSNR) pairs rho=-0.06 p=0.82; OLS intercept at 0 extra bytes 3.52 dB, slope -0.118 dB per %
+  same-pose checkpoints with A bytes <= B bytes: n=12 in 9 conds; median dPSNR 0.00, A better in 42%
+  B granted its byte deficit as a time advance on its own curve: gain 1.27 dB (cond median), max cond 1.85
+== abl2: ac4 vs ac4-noprefix, pairs=12, conditions=4
+  rel bytes 10s: cond-median 2.02%  pair range 1.4..5.7%  pre-t0 byte diff median 0.00 MB
+  dPSNR tavg cond-median 1.30; spearman(dBytes,dPSNR) pairs rho=-0.18 p=0.57; OLS intercept at 0 extra bytes 1.26 dB, slope -0.003 dB per %
+  same-pose checkpoints with A bytes <= B bytes: n=7 in 4 conds; median dPSNR 3.56, A better in 57%
+  B granted its byte deficit as a time advance on its own curve: gain 0.31 dB (cond median), max cond 0.55
