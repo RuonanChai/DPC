@@ -1,3 +1,6 @@
+# Figure regeneration and comparison (repro/regenerate_figures.sh). Python 3.10-3.12.
+# matplotlib 3.6.3 with numpy 1.x reproduces the published PDFs; Supplementary Fig. 10 needs scipy; repro/compare_figure.py needs Pillow.
 matplotlib==3.6.3
 numpy>=1.21,<2
+scipy>=1.10,<1.14
 pillow>=9

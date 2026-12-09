@@ -1,5 +1,5 @@
-# Output of repro/run_all.sh on the authors' machine (2026-11-30; numpy 2.x for statistics, matplotlib 3.6.3 for figures). The ac4 module and Supplementary Figs. 8-10 checks were added on 2026-12-09.
-# Rasterized comparison depends on the installed Arial: with a different Arial version the schematic Fig. 3 differs by sub-threshold anti-aliasing only.
+# Output of repro/run_all.sh on 2026-12-09 (WSL Ubuntu 24.04, Python 3.12; statistics with numpy 2.x, figures with matplotlib 3.6.3 + numpy 1.26, Windows Arial).
+# On the authors' machine (2026-11-30) Fig. 3 and the v5 design figure were rasterized-identical as well; with another Arial version they are FONT_ONLY.
 == module builds
 OK   vendor/spark/dist/spark.module.js
 OK   spark.dls-v5-ac41.module.js
@@ -23,14 +23,14 @@ OK   iv   ac4-od [3,10] s: +1.77 [1.64, 2.09]  paper +1.77  (V-D: held-out, firs
 OK   iv   ac4-rac4-od [0.5,10] s: +2.19 [1.77, 2.67]  paper +2.19 [1.77, 2.67]  (V-D: held-out, DPC vs PD-OD+E; analysis/window_sensitivity.py)
 OK   Table II: 22 entries recomputed by analysis/laptop/lap_recheck.py, identical to the published TABLE_II_RECHECK.json: True
 == figures
-OK   v6_net/fig_dpc_design (paper Fig. 3; rasterized pages identical)
-OK   v6_net/fig_quality_time (paper Fig. 4; rasterized pages identical)
-OK   v5_net/fig_baselines (paper Fig. 6; rasterized pages identical)
-OK   v6_net/fig_operating (paper Fig. 7; rasterized pages identical)
-OK   v5_net/fig_quality_time (earlier version; rasterized pages identical)
-OK   v5_net/fig_operating (earlier version; rasterized pages identical)
-OK   v5_net/fig_dpc_design (earlier version; rasterized pages identical)
-OK   supp/fig_lookahead (Supplementary Fig. 8; values identical, rasterized pages identical)
-OK   supp/fig_framecost (Supplementary Fig. 9; values identical, rasterized pages identical)
-OK   supp/fig_model (Supplementary Fig. 10; values identical, rasterized pages identical)
+OK   v6_net/fig_dpc_design (paper Fig. 3; FONT_ONLY: same text and positions; differences only inside word boxes (glyph rendering))
+OK   v6_net/fig_quality_time (paper Fig. 4; IDENTICAL: values identical; rasterized pages identical)
+OK   v5_net/fig_baselines (paper Fig. 6; IDENTICAL: values identical; rasterized pages identical)
+OK   v6_net/fig_operating (paper Fig. 7; IDENTICAL: values identical; rasterized pages identical)
+OK   v5_net/fig_quality_time (earlier version; IDENTICAL: rasterized pages identical)
+OK   v5_net/fig_operating (earlier version; IDENTICAL: rasterized pages identical)
+OK   v5_net/fig_dpc_design (earlier version; FONT_ONLY: same text and positions; differences only inside word boxes (glyph rendering))
+OK   supp/fig_lookahead (Supplementary Fig. 8; IDENTICAL: values identical; rasterized pages identical)
+OK   supp/fig_framecost (Supplementary Fig. 9; IDENTICAL: values identical; rasterized pages identical)
+OK   supp/fig_model (Supplementary Fig. 10; IDENTICAL: values identical; rasterized pages identical)
 ALL CHECKS PASSED

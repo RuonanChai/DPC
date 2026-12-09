@@ -77,60 +77,105 @@ Supplementary tables were typeset by hand from the outputs named above.
 
 ## Setup
 
-Node.js 18 or later and Google Chrome (the runners use Playwright's `channel: "chrome"`; the experiments used Chrome 156 on
-Jetson Thor and Chrome 157 on Windows).
+Requirements: Node.js 18 or later; Google Chrome (the runners use Playwright's `channel: "chrome"`; the experiments used
+Chrome 156 on Jetson Thor and Chrome 157 on Windows); Python 3.10 or 3.11; `pdftoppm` and `pdftotext` (poppler-utils).
+The browser-free steps run on Linux, macOS or WSL; `repro/localize.py` writes POSIX paths and does not run on native Windows.
 
 ```
-npm ci                                       # playwright 1.59.1, three 0.180.0 (pinned in package-lock.json)
-node scripts/setup_node_deps.mjs             # checks versions and frozen hashes, links three.js where the runners serve it
+git clone https://github.com/RuonanChai/DPC.git && cd DPC
+npm ci                                  # playwright 1.59.1, three 0.180.0, pinned in package-lock.json
+node scripts/setup_node_deps.mjs        # checks versions and frozen hashes; links external/work/spark-main/node_modules
 ```
 
-Python 3.10 or later. The figure scripts need matplotlib 3.6.3 with numpy 1.x for pixel-identical output, the statistics
-need numpy 2.x, so the requirements are split: `requirements/stats.txt`, `figures.txt`, `scoring.txt` (torch, LPIPS) and
-`audit.txt` (model). Figure comparison uses `pdftoppm` (poppler).
+The Python code needs two environments, because the figures are reproduced with matplotlib 3.6.3 and numpy 1.x while the
+statistics need numpy 2.x:
+
+```
+python3.11 -m venv .venv-fig   && .venv-fig/bin/pip install -r requirements/figures.txt    # python3 on PATH: builds, figures
+python3.11 -m venv .venv-stats && .venv-stats/bin/pip install -r requirements/stats.txt    # PYTHON_STATS: paired statistics
+```
+
+`requirements/scoring.txt` (PSNR, SSIM, LPIPS from captured frames) and `requirements/audit.txt` (refitting the model in
+`audits/G_model/`) are only needed with raw data.
 
 ## Reproduce without a browser
 
 ```
-PYTHON_STATS=<python with numpy 2.x> repro/run_all.sh /tmp/dpc_work
+PATH="$PWD/.venv-fig/bin:$PATH" PYTHON_STATS="$PWD/.venv-stats/bin/python" repro/run_all.sh /tmp/dpc_work
 ```
 
-`repro/localize.py` copies the repository to the working directory and rewrites the paths of the original machine. The script then
+`repro/localize.py` copies the clone to the new working directory, rewrites the paths of the original machine and links the
+clone's `node_modules`. `repro/run_all.sh` then
 
-1. rebuilds every renderer module from the vendored Spark build and checks the SHA-256 values in `repro/MODULE_SHA256.txt`;
-2. reruns the paired statistics on the published trial tables and compares them with the paper (Table I, Sections V-B and V-D,
-   Table II);
-3. regenerates Figs. 3, 4, 6, 7 and Supplementary Figs. 8–10 and compares them, rasterized, with the published PDFs.
+1. rebuilds every renderer module from the vendored Spark build into `/tmp/dpc_work/build/` and checks the SHA-256 values
+   in `repro/MODULE_SHA256.txt`;
+2. reruns the paired statistics on the published trial tables and requires the paper's values exactly (Table I,
+   Sections V-B and V-D, Table II);
+3. regenerates Figs. 3, 4, 6, 7 and Supplementary Figs. 8–10 and compares them with the published PDFs
+   (`repro/compare_figure.py`). Plotted values must be exactly equal wherever a values file exists. The pages are then
+   classified as `IDENTICAL` (same raster), `FONT_ONLY` (same words at the same positions and every pixel outside the words
+   identical, so only glyph rendering differs, for example with another version of the Arial font) or `CONTENT` (fails).
 
-Expected output is in `repro/EXPECTED_OUTPUT.txt`. Figs. 1, 2 and 5 and the window-level frame-cost analyses need the raw
-per-request logs and captured frames, which are not in this repository; their scripts and plotted values are.
+Expected output: `repro/EXPECTED_OUTPUT.txt`.
 
 ## Reproduce the experiments
 
-1. **Assets.** The four scenes are the public Spark streaming examples. Hobbiton, Cozy Spaceship and Poland:
+1. **Working copy and assets.** `python3 repro/localize.py /tmp/dpc_run`, then place the four scenes in
+   `/tmp/dpc_run/assets/native/`. They are the public Spark streaming examples: Hobbiton, Cozy Spaceship and Poland at
    `https://storage.googleapis.com/forge-dev-public/asundqui/rad/260219/tijerin_w6_hobbiton-lod.rad`,
    `https://storage.googleapis.com/forge-dev-public/asundqui/rad/260217/cozy-spaceship_2-lod.rad`,
-   `https://storage.googleapis.com/forge-dev-public/asundqui/rad/260217/poland-lod.rad`;
-   Coit Tower is `coit-40m-sh1-lod.rad` of Spark's `examples/streaming-lod`. Expected sizes: cozy 131,752,776 B,
-   hobbiton 645,971,032 B, coit 1,280,517,688 B, poland 2,754,086,424 B. Assets are not redistributed here.
-2. **PD-RAD.** `python3 repro/localize.py <workdir> --assets <dir with the .rad files>`, then in the working copy
-   `python3 analysis/repack_rac4.py cozy coit hobbiton poland` and `python3 analysis/verify_rac4_lossless.py`.
-   Expected SHA-256 of the repacked files: `realnet/rac4_sha256.txt`. SGSS and PRoGS sidecars: `analysis/chunk_parents.py`,
-   `chunk_parent_weights.py`, `chunk_bounds.py`, `rank_orders.py` (published outputs in `assets/sidecar/`).
-3. **Modules.** `repro/verify_builds.sh <workdir>` writes every renderer module to `<workdir>/build/`.
-4. **Browser runs.** 1280×720 viewport, fresh profile per trial, one trial at a time. On a new machine start with
-   `portable/`: copy `portable/laptop.config.example.json` to `portable/laptop.config.json` (or run
-   `node scripts/setup_node_deps.mjs --laptop-config`), set the asset paths, copy the built modules to `portable/fork/`, then
-   `node harness/verify_setup.mjs`, the reference queue `queues/queue_lrefs.jsonl`, the trial queues and
-   `python analysis/laptop_gates.py`. The main-host runners take a queue file and a batch name, for example
-   `node harness/run_v6.mjs queues/queue_bw.jsonl bw`; `campaigns/` records the exact sequence used, including the scoring steps.
+   `https://storage.googleapis.com/forge-dev-public/asundqui/rad/260217/poland-lod.rad`; Coit Tower is
+   `coit-40m-sh1-lod.rad` of Spark's `examples/streaming-lod`. Expected sizes: cozy 131,752,776 B, hobbiton 645,971,032 B,
+   coit 1,280,517,688 B, poland 2,754,086,424 B. Assets are not redistributed here.
+2. **PD-RAD.** In `/tmp/dpc_run`: `python3 analysis/repack_rac4.py cozy coit hobbiton poland` (writes `assets/rac4/`) and
+   `python3 analysis/verify_rac4_lossless.py`; expected SHA-256 in `realnet/rac4_sha256.txt`. SGSS and PRoGS sidecars are
+   published in `assets/sidecar/` (generators `analysis/chunk_parents.py`, `chunk_parent_weights.py`, `chunk_bounds.py`,
+   `rank_orders.py`).
+3. **Modules.** `repro/verify_builds.sh /tmp/dpc_run` writes every renderer module to `/tmp/dpc_run/build/`.
+4. **Browser runs, portable harness (Windows or Linux; used for the second client).** In the clone:
+   ```
+   mkdir -p portable/fork && cp /tmp/dpc_run/build/spark.dls-v5-ac41.module.js /tmp/dpc_run/build/spark.od-opt.module.js portable/fork/
+   node scripts/setup_node_deps.mjs --laptop-config      # writes portable/laptop.config.json with absolute paths
+   ```
+   set `assets_native` and `assets_rac4` in `portable/laptop.config.json` (and `cos_base` for cloud runs), then in `portable/`:
+   ```
+   node harness/verify_setup.mjs                          # must print "ok": true
+   node harness/run_laptop.mjs queues/queue_lrefs.jsonl refs
+   node harness/run_laptop.mjs queues/queue_lcanary.jsonl lcanary && python analysis/laptop_gates.py runs/lcanary
+   ```
+   On Windows, run steps 1 to 3 in WSL with a working directory on the Windows file system (for example `/mnt/c/dpc_run`).
+5. **Browser runs, main-host runners (Linux only: they read `/proc` and take a machine-wide lock).** In `/tmp/dpc_run`, a
+   runner takes a queue and a batch name, for example `node harness/run_v6.mjs queues/queue_bw.jsonl bw`; the table above
+   names the runner of every batch and `campaigns/` records the exact sequence used, including the scoring steps.
    Network emulation is a user-space shaper in front of a loopback origin (`harness/server_dyn.mjs`, profiles in
    `harness/nets_v5.json`); real-network runs need an HTTP server with byte-range support (`harness/origins_v3.json`).
 
+All runs use a 1280×720 viewport, a fresh browser profile per trial and one trial at a time.
+
+## Reproducibility limitations
+
+- **Raw data.** Captured frames (about 140 GB) and raw per-request logs (about 7.6 GB) are not publicly released; they are
+  retained by the authors. This repository holds the per-trial and per-condition tables derived from them
+  (`results/MASTER_ALL_TRIALS.csv` lists every trial). Figs. 1, 2 and 5, the window-level frame-cost and page-contribution
+  analyses and rescoring from frames therefore cannot be rerun from this repository; their scripts and plotted values are
+  included.
+- **Missing historical versions.** A few files recorded in the preregistrations by hash were later edited in place and the
+  preregistered versions were not kept: `harness/arms_ext.json` versions `c6a1a9ad…` (batches `abl`, `abl2`, `b3`, `nets`,
+  `h1`, `h2`) and `4dc78c8b…` (`b1`, `b2`, `rn2`), `harness/run_real.mjs` `137b36a5…` (the repository has `366f8fbf…`) and
+  `harness/origins_v3.json` `df05da84…` (the repository has `b262c6fa…`). The build scripts of two modules (`od-nostore`,
+  `b0479ee1…`, and an earlier v3 module, `8d8aafa9…`) and the scripts that produced `results/QC_INVARIANT_CHECK.json` and
+  `gputime/GPU_TIME_PAIRED_RESULTS.csv` were not kept; `QC_INVARIANT_CHECK.json` was compiled by hand. The `u2b` runner
+  (`harness/run_v5.mjs`) has no preregistered hash, as stated in Supplementary Section A.
+- **Supplementary tables.** Supplementary Tables III–VIII were typeset by hand from the outputs named in the table above;
+  no script writes them.
+- **No independent browser-side reproduction yet.** The checks in `repro/` are browser-free. The browser campaigns have not
+  been rerun from this repository on a separate machine; the second-client campaign (`portable/`, Table II) was run from the
+  same code on a different machine. Chrome cannot be pinned through Playwright's `channel: "chrome"`; record the version used.
+
 ## Not included
 
-- Captured frames (about 140 GB) and raw per-request logs (about 7.6 GB); `results/MASTER_ALL_TRIALS.csv` lists every trial.
-- Scene assets and repacked assets (see above), and built renderer modules (rebuilt by `repro/verify_builds.sh`).
+- Raw frames and logs (see above), scene assets and repacked assets, and built renderer modules (rebuilt by
+  `repro/verify_builds.sh`).
 - Manuscript sources and review material.
 
 ## Redactions
@@ -171,4 +216,6 @@ packages are installed from their registries, not redistributed.
 
 ## License
 
-`vendor/spark/` is under the MIT License. A license for the remaining files has not yet been attached by the authors.
+The code written by the DPC authors is under the MIT License (`LICENSE`). Third-party code keeps its own license and
+copyright notice: `vendor/spark/` is under the MIT License of World Labs Technologies, Inc. (`vendor/spark/LICENSE`) and
+embeds three.js (MIT, Three.js Authors); modules built from it carry these notices.

@@ -40,4 +40,13 @@ for root, _, files in os.walk(W):
             t = QUEUE_RE.sub(lambda m: m.group(1) + ('queues/' if m.group(3).startswith('queue_') else 'campaigns/') + m.group(3), t)
         if t != s: open(p, 'w', encoding='utf-8').write(t); n += 1
 os.makedirs(f'{W}/logs', exist_ok=True)
-print(f'working copy {W}: rewrote paths in {n} files; assets expected in {ASSETS}')
+# Node dependencies are not copied: link the clone's node_modules (installed by `npm ci`) and the location from which the
+# main-host runners serve three.js (external/work/spark-main/node_modules), as scripts/setup_node_deps.mjs does in the clone.
+nm = os.path.join(SRC, 'node_modules')
+if os.path.isdir(os.path.join(nm, 'playwright')) and os.path.isdir(os.path.join(nm, 'three')):
+    os.symlink(nm, os.path.join(W, 'node_modules'), target_is_directory=True)
+    os.symlink(os.path.join('..', '..', '..', 'node_modules'), os.path.join(W, 'external', 'work', 'spark-main', 'node_modules'), target_is_directory=True)
+    node_note = f'node_modules linked to {nm}'
+else:
+    node_note = f'node_modules not installed in {SRC}: run `npm ci && node scripts/setup_node_deps.mjs` in {W} before any browser run'
+print(f'working copy {W}: rewrote paths in {n} files; assets expected in {ASSETS}; {node_note}')

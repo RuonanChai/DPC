@@ -1,34 +1,39 @@
 #!/bin/bash
-# Regenerate the figures that are computed from the published tables and compare them, rasterized, with the PDFs in the repository.
+# Regenerate the figures that are computed from the published tables and compare them with the PDFs in the repository.
 #   paper Figs. 3, 4, 7: figures/v6_net (make_fig_design_v6.py, make_v6_stats.py)
 #   paper Fig. 6 (locked) and the earlier v5 versions: figures/v5_net (make_v5_stats.py, make_fig_design.py)
+#   Supplementary Figs. 8-10: supplementary/r16/analysis/supp_r16, compared with figures/supp
 # Figs. 1, 2 and 5 need the raw per-request logs and captured frames, which are not in this repository.
-# usage: repro/regenerate_figures.sh <workdir created by repro/localize.py>
-set -euo pipefail; W=$(cd "$1" && pwd); mkdir -p "$W/figcheck/ref"
-check() {  # dir name
-  local D="$W/figures/$1"; local f="$2"; cp "$D/$f.pdf" "$W/figcheck/ref/$1_$f.pdf"; }
-for f in fig_quality_time fig_baselines fig_operating fig_dpc_design; do check v5_net $f; done
-for f in fig_quality_time fig_operating fig_dpc_design; do check v6_net $f; done
+# repro/compare_figure.py separates the outcomes: plotted values must be exactly equal where a values file exists (no
+# tolerance); IDENTICAL = same raster; FONT_ONLY = same text at the same positions and identical pixels outside the text,
+# i.e. only glyph rendering differs (another Arial version); CONTENT or VALUES fail the check.
+# usage: repro/regenerate_figures.sh <workdir created by repro/localize.py>   (python3 must have matplotlib 3.6.3, scipy, Pillow)
+set -euo pipefail; W=$(cd "$1" && pwd); R="$W/figcheck/ref"; mkdir -p "$R" "$W/figcheck/supp"
+CMP="python3 $W/repro/compare_figure.py"
+for f in fig_quality_time fig_baselines fig_operating fig_dpc_design; do cp "$W/figures/v5_net/$f.pdf" "$R/v5_net_$f.pdf"; done
+for f in fig_quality_time fig_operating fig_dpc_design; do cp "$W/figures/v6_net/$f.pdf" "$R/v6_net_$f.pdf"; done
+for f in fig_quality_time fig_operating; do cp "$W/figures/v6_net/$f.values.json" "$R/v6_net_$f.values.json"; done
+cp "$W/figures/v5_net/v5_values.json" "$R/v5_net_v5_values.json"
 (cd "$W/figures/v5_net" && python3 make_v5_stats.py >/dev/null 2>&1 && python3 make_fig_design.py >/dev/null 2>&1)
 (cd "$W/figures/v6_net" && python3 make_v6_stats.py >/dev/null 2>&1 && python3 make_fig_design_v6.py >/dev/null 2>&1)
 fail=0
-for spec in v6_net:fig_dpc_design:3 v6_net:fig_quality_time:4 v5_net:fig_baselines:6 v6_net:fig_operating:7 v5_net:fig_quality_time:- v5_net:fig_operating:- v5_net:fig_dpc_design:-; do
-  d=${spec%%:*}; r=${spec#*:}; f=${r%%:*}; n=${r#*:}
-  pdftoppm -r 150 -png "$W/figcheck/ref/${d}_$f.pdf" "$W/figcheck/ref_${d}_$f"; pdftoppm -r 150 -png "$W/figures/$d/$f.pdf" "$W/figcheck/new_${d}_$f"
-  a=$(cat "$W"/figcheck/ref_${d}_$f*.png | sha256sum | cut -c1-16); b=$(cat "$W"/figcheck/new_${d}_$f*.png | sha256sum | cut -c1-16)
-  tag=$([ "$n" = "-" ] && echo "earlier version" || echo "paper Fig. $n")
-  if [ "$a" = "$b" ]; then echo "OK   $d/$f ($tag; rasterized pages identical)"; else echo "DIFF $d/$f ($tag)"; fail=1; fi
-done
-# Supplementary Figs. 8-10 (supplementary/r16/analysis/supp_r16), compared with the submitted PDFs in figures/supp
-S="$W/figcheck/supp"; mkdir -p "$S"
+report() {  # label tag ref new [values ref new]
+  local label="$1" tag="$2"; shift 2; local out
+  if out=$($CMP "$@" 2>&1); then echo "OK   $label ($tag; $out)"; else echo "FAIL $label ($tag; $out)"; fail=1; fi; }
+report v6_net/fig_dpc_design "paper Fig. 3" "$R/v6_net_fig_dpc_design.pdf" "$W/figures/v6_net/fig_dpc_design.pdf"
+report v6_net/fig_quality_time "paper Fig. 4" "$R/v6_net_fig_quality_time.pdf" "$W/figures/v6_net/fig_quality_time.pdf" \
+  --values "$R/v6_net_fig_quality_time.values.json" "$W/figures/v6_net/fig_quality_time.values.json"
+report v5_net/fig_baselines "paper Fig. 6" "$R/v5_net_fig_baselines.pdf" "$W/figures/v5_net/fig_baselines.pdf" \
+  --values "$R/v5_net_v5_values.json" "$W/figures/v5_net/v5_values.json"
+report v6_net/fig_operating "paper Fig. 7" "$R/v6_net_fig_operating.pdf" "$W/figures/v6_net/fig_operating.pdf" \
+  --values "$R/v6_net_fig_operating.values.json" "$W/figures/v6_net/fig_operating.values.json"
+for f in fig_quality_time fig_operating fig_dpc_design; do
+  report "v5_net/$f" "earlier version" "$R/v5_net_$f.pdf" "$W/figures/v5_net/$f.pdf"; done
+S="$W/figcheck/supp"
 for spec in fig_lookahead:8 fig_framecost:9 fig_model:10; do
   f=${spec%%:*}; n=${spec#*:}
   if ! (cd "$W/supplementary/r16/analysis/supp_r16" && python3 "$f.py" "$S" >/dev/null 2>&1); then echo "FAIL supp/$f (Supplementary Fig. $n; script error)"; fail=1; continue; fi
-  v=$(cmp -s "$S/supp_$f.values.json" "$W/figures/supp/supp_$f.values.json" && echo "values identical" || echo "values differ")
-  pdftoppm -r 150 -png "$W/figures/supp/supp_$f.pdf" "$W/figcheck/ref_supp_$f"; pdftoppm -r 150 -png "$S/supp_$f.pdf" "$W/figcheck/new_supp_$f"
-  a=$(cat "$W"/figcheck/ref_supp_$f*.png | sha256sum | cut -c1-16); b=$(cat "$W"/figcheck/new_supp_$f*.png | sha256sum | cut -c1-16)
-  if [ "$a" = "$b" ] && [ "$v" = "values identical" ]; then echo "OK   supp/$f (Supplementary Fig. $n; $v, rasterized pages identical)"
-  elif [ "$v" = "values identical" ]; then echo "OK   supp/$f (Supplementary Fig. $n; $v, raster differs: font or renderer)"
-  else echo "DIFF supp/$f (Supplementary Fig. $n; $v)"; fail=1; fi
+  report "supp/$f" "Supplementary Fig. $n" "$W/figures/supp/supp_$f.pdf" "$S/supp_$f.pdf" \
+    --values "$W/figures/supp/supp_$f.values.json" "$S/supp_$f.values.json"
 done
 exit $fail

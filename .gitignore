@@ -7,3 +7,4 @@ __pycache__/
 node_modules/
 /external/work/spark-main/node_modules
 portable/laptop.config.json
+.venv*/

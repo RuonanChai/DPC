@@ -1,1 +1,3 @@
+# Paired statistics (repro/recompute_numbers.py, analysis/pairs.py, analysis/window_sensitivity.py, analysis/laptop/lap_recheck.py).
+# numpy 2.x is required (np.trapezoid). Point PYTHON_STATS at this interpreter.
 numpy>=2.0,<3
